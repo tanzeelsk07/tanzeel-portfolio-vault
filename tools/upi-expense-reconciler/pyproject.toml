@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "upi-expense-reconciler"
+version = "2.0.0"
+description = "Zero-dependency Python + SQLite UPI expense & bank settlement reconciliation engine with 9 anomaly detectors and web UI."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Shaikh Tanzeel Hussain", email = "shaikhtanzeel21@gmail.com" }]
+
+[project.scripts]
+upi-reconcile = "upi_reconciler.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

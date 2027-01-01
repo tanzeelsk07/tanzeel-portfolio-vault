@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "json-schema-self-healer"
+version = "2.0.0"
+description = "Production Python + Web LLM tool-call JSON repair engine with Draft-07/2020-12 schema subset validator and unified diff reporting."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Shaikh Tanzeel Hussain", email = "shaikhtanzeel21@gmail.com" }]
+
+[project.scripts]
+json-heal = "json_healer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
