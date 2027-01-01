@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture-Point Territory Control Device Logic — EXAMPLE Demo VS-07 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Adjust Vanguard and Obsidian players inside the zone to verify contested freeze and capture rates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+</head>
+<body data-demo-id="vs-07" data-demo-domain="UEFN / VERSE" data-demo-title="Capture-Point Territory Control Device Logic">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · VS-07</span>
+      <span class="demo-badge demo-badge--cyan">UEFN / VERSE</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Capture-Point Territory Control Device Logic</h1>
+    <p>Adjust Vanguard and Obsidian players inside the zone to verify contested freeze and capture rates.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative UEFN / Verse simulation created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="demo-grid">
+  <section class="card">
+    <h2>Live Zone Capture Meter</h2>
+    <canvas id="cz" class="stage-canvas" width="760" height="280" aria-label="Capture zone simulator"></canvas>
+    <div class="ctrl-row" style="margin-block-start:12px;">
+      <button class="btn" id="atk-m" type="button">Attackers -</button><strong id="atk-c">2</strong><button class="btn" id="atk-p" type="button">Attackers +</button>
+      <button class="btn" id="def-m" type="button" style="margin-inline-start:18px;">Defenders -</button><strong id="def-c">0</strong><button class="btn" id="def-p" type="button">Defenders +</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Zone State</h2>
+    <div class="status-note" id="cz-st">Capturing...</div>
+  </section>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+let atk=2, def=0, prog=45; const c=document.getElementById('cz'), ctx=c.getContext('2d');
+const bind=(id,fn)=>document.getElementById(id).onclick=()=>{fn();document.getElementById('atk-c').textContent=atk;document.getElementById('def-c').textContent=def;};
+bind('atk-p',()=>atk=Math.min(6,atk+1)); bind('atk-m',()=>atk=Math.max(0,atk-1));
+bind('def-p',()=>def=Math.min(6,def+1)); bind('def-m',()=>def=Math.max(0,def-1));
+setInterval(()=>{
+  const contested=atk>0&&def>0;
+  if(!contested) prog=Math.max(0,Math.min(100,prog+(atk-def)*0.7));
+  ctx.clearRect(0,0,c.width,c.height);
+  const cx=c.width/2, cy=c.height/2;
+  ctx.strokeStyle=contested?'#f2c14e':prog>=100?'#5ce1e6':'#ff6b35'; ctx.lineWidth=10;
+  ctx.beginPath(); ctx.arc(cx,cy,84,0,Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.strokeStyle='#5ce1e6'; ctx.lineWidth=16; ctx.arc(cx,cy,66,-Math.PI/2,-Math.PI/2+(prog/100)*Math.PI*2); ctx.stroke();
+  ctx.fillStyle='#f6f1e7'; ctx.font='22px JetBrains Mono'; ctx.fillText(Math.round(prog)+'%',cx-22,cy+8);
+  document.getElementById('cz-st').textContent=contested?'CONTESTED — Progress frozen (0 drift)':prog>=100?'CAPTURED BY VANGUARD':prog<=0?'HELD BY OBSIDIAN':`SHIFTING (${atk>def?'+Vanguard':'+Obsidian'})`;
+},80);
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niagara GPU Particle Lab & Overdraw Scalability — EXAMPLE Demo UE-06 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Real-time GPU-style particle emitter with live Spawn Rate, Turbulence, Gravity, Velocity, Glow, and Color Ramp sliders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+
+</head>
+<body data-demo-id="ue-06" data-demo-domain="UE5 / C++" data-demo-title="Niagara GPU Particle Lab & Overdraw Scalability">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · UE-06</span>
+      <span class="demo-badge demo-badge--cyan">UE5 / C++</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Niagara GPU Particle Lab & Overdraw Scalability</h1>
+    <p>Real-time GPU-style particle emitter with live Spawn Rate, Turbulence, Gravity, Velocity, Glow, and Color Ramp sliders.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative engineering simulation created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="demo-grid">
+  <section class="card">
+    <h2>Live Niagara Emitter Viewport <span class="demo-badge">60 FPS TARGET</span></h2>
+    <canvas id="n-canvas" class="stage-canvas" width="840" height="472" aria-label="Interactive Niagara particle simulation"></canvas>
+    <div class="metric-bar">
+      <div class="kpi"><strong id="n-active">0</strong><span>Active Particles</span></div>
+      <div class="kpi"><strong id="n-draws">1</strong><span>Instanced Draw Calls</span></div>
+      <div class="kpi"><strong id="n-over">1.2x</strong><span>Est. Overdraw</span></div>
+      <div class="kpi"><strong id="n-tier">EPIC</strong><span>Scalability Tier</span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Scratch Pad Controls</h2>
+    <div style="display:grid;gap:10px;">
+      <label class="field">Spawn Rate: <strong id="lv-spawn">18</strong>/frame<input id="s-spawn" type="range" min="2" max="45" value="18"></label>
+      <label class="field">Turbulence (Curl): <strong id="lv-turb">0.18</strong><input id="s-turb" type="range" min="0" max="60" value="18"></label>
+      <label class="field">Gravity: <strong id="lv-grav">-0.04</strong><input id="s-grav" type="range" min="-20" max="25" value="-4"></label>
+      <label class="field">Initial Velocity: <strong id="lv-vel">3.4</strong><input id="s-vel" type="range" min="10" max="80" value="34"></label>
+      <label class="field">Glow Radius: <strong id="lv-glow">4.2</strong>px<input id="s-glow" type="range" min="15" max="90" value="42"></label>
+      <label class="field">Color Ramp
+        <select id="s-ramp">
+          <option value="ember">Molten Ember (Brass → Orange)</option>
+          <option value="glacier">Glacier Rift (Ivory → Cyan)</option>
+          <option value="aether">Aether Storm (Cyan → Gold)</option>
+        </select>
+      </label>
+    </div>
+    <div class="ctrl-row" style="margin-block-start:12px;">
+      <button class="btn is-active" id="n-pause" type="button">Pause Emitter</button>
+      <button class="btn" id="n-burst" type="button">Emit Radial Burst</button>
+    </div>
+  </section>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const c=document.getElementById('n-canvas'), ctx=c.getContext('2d');
+const RAMPS={ember:['#fff0cc','#f5c878','#ff6b35'],glacier:['#ffffff','#9ff2f5','#5ce1e6'],aether:['#f6f1e7','#5ce1e6','#e8b86d']};
+let ps=[], paused=false, t=0;
+const g=id=>document.getElementById(id);
+function spawn(x,y,burst){
+  const ramp=RAMPS[g('s-ramp').value], vel=Number(g('s-vel').value)/10;
+  const a=burst?Math.random()*Math.PI*2:-Math.PI/2+(Math.random()-0.5)*1.2;
+  const sp=(burst?1.6:0.7)*vel*(0.4+Math.random()*0.9);
+  ps.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:0.008+Math.random()*0.015,s:Math.random()*10,col:ramp[Math.floor(Math.random()*ramp.length)]});
+}
+g('n-burst').onclick=()=>{ for(let i=0;i<90;i++) spawn(c.width/2,c.height*0.58,true); };
+g('n-pause').onclick=()=>{ paused=!paused; g('n-pause').textContent=paused?'Resume Emitter':'Pause Emitter'; g('n-pause').classList.toggle('is-active',!paused); };
+function frame(){
+  if(!paused){
+    t+=0.025;
+    const rate=Number(g('s-spawn').value), turb=Number(g('s-turb').value)/100, grav=Number(g('s-grav').value)/100, glow=Number(g('s-glow').value)/10;
+    g('lv-spawn').textContent=rate; g('lv-turb').textContent=turb.toFixed(2); g('lv-grav').textContent=grav.toFixed(2); g('lv-vel').textContent=(Number(g('s-vel').value)/10).toFixed(1); g('lv-glow').textContent=glow.toFixed(1);
+    for(let i=0;i<rate && ps.length<900;i++) spawn(c.width/2+(Math.random()-0.5)*50,c.height*0.64,false);
+    ctx.fillStyle='rgba(4,7,11,0.22)'; ctx.fillRect(0,0,c.width,c.height);
+    for(let i=ps.length-1;i>=0;i--){
+      const p=ps[i];
+      p.vx+=Math.sin(p.y*0.02+t*2+p.s)*turb*0.4;
+      p.vy+=grav*0.4+Math.cos(p.x*0.015-t)*turb*0.2;
+      p.x+=p.vx; p.y+=p.vy; p.life-=p.decay;
+      if(p.life<=0||p.y<-20||p.y>c.height+20){ps.splice(i,1);continue;}
+      ctx.globalAlpha=p.life; ctx.fillStyle=p.col;
+      ctx.beginPath(); ctx.arc(p.x,p.y,glow*p.life,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    const ov=((ps.length*(glow*4)*(glow*4))/(c.width*c.height)).toFixed(2);
+    g('n-active').textContent=ps.length;
+    g('n-draws').textContent=ps.length>650?'2 (Split)':'1';
+    g('n-over').textContent=ov+'x';
+    g('n-tier').textContent=Number(ov)>2.2?'HEAVY':Number(ov)>1.1?'HIGH':'OPTIMAL';
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

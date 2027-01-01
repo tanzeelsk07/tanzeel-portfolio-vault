@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niagara VFX Art-Direction Gallery — EXAMPLE Demo UX-10 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Switch procedural VFX showcase presets — Solar Slash, Frost Nova, and Arcane Vortex — with live beat timing readouts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+
+</head>
+<body data-demo-id="ux-10" data-demo-domain="UI / UX" data-demo-title="Niagara VFX Art-Direction Gallery">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · UX-10</span>
+      <span class="demo-badge demo-badge--cyan">UI / UX</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Niagara VFX Art-Direction Gallery</h1>
+    <p>Switch procedural VFX showcase presets — Solar Slash, Frost Nova, and Arcane Vortex — with live beat timing readouts.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Original dark-fantasy UI/UX prototype created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="card">
+  <div class="ctrl-row">
+    <button class="btn is-active" data-vx="solar" type="button">Solar Slash</button>
+    <button class="btn" data-vx="frost" type="button">Frost Nova</button>
+    <button class="btn" data-vx="vortex" type="button">Arcane Vortex</button>
+  </div>
+  <canvas id="vxg" class="stage-canvas" width="840" height="360" aria-label="VFX art direction gallery"></canvas>
+  <div class="status-note" id="vx-note" style="margin-block-start:10px;">Solar Slash — Anticipation 120ms · Sweep 90ms · Ember Trail Decay 640ms</div>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const c=document.getElementById('vxg'), ctx=c.getContext('2d'); let mode='solar', t=0;
+const META={solar:'Solar Slash — Anticipation 120ms · Sweep 90ms · Ember Trail Decay 640ms',frost:'Frost Nova — Compression 140ms · Shock Ring 110ms · Crystal Drift 800ms',vortex:'Arcane Vortex — Spiral Lock 200ms · Core Pulse 400ms · Collapse 240ms'};
+document.querySelectorAll('[data-vx]').forEach(b=>b.onclick=()=>{mode=b.dataset.vx;document.querySelectorAll('[data-vx]').forEach(x=>x.classList.toggle('is-active',x===b));document.getElementById('vx-note').textContent=META[mode];});
+function frame(){
+  t+=0.03; ctx.fillStyle='rgba(5,8,13,0.18)'; ctx.fillRect(0,0,c.width,c.height);
+  const cx=c.width/2, cy=c.height/2;
+  if(mode==='solar'){
+    ctx.strokeStyle='#ff6b35'; ctx.lineWidth=6; ctx.beginPath(); ctx.arc(cx,cy,120,t,t+1.6); ctx.stroke();
+    ctx.strokeStyle='#f5c878'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(cx,cy,106,t+0.1,t+1.5); ctx.stroke();
+  } else if(mode==='frost'){
+    const r=((t*65)%160); ctx.strokeStyle='#5ce1e6'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke();
+    for(let i=0;i<12;i++){ const a=(i/12)*Math.PI*2+t*0.2; ctx.fillStyle='#aef4f7'; ctx.fillRect(cx+Math.cos(a)*r,cy+Math.sin(a)*r,4,4); }
+  } else {
+    for(let i=0;i<24;i++){ const a=t*1.8+i*0.35, r=15+i*5.5; ctx.fillStyle=i%2?'#5ce1e6':'#e8b86d'; ctx.beginPath(); ctx.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,2.8,0,Math.PI*2); ctx.fill(); }
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

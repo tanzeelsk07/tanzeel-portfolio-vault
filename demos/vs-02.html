@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persistent Player Loadout & weak_map Schema — EXAMPLE Demo VS-02 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Inspect versioned persistable Verse player records with safe v1 → v2 migration defaults.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+</head>
+<body data-demo-id="vs-02" data-demo-domain="UEFN / VERSE" data-demo-title="Persistent Player Loadout & weak_map Schema">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · VS-02</span>
+      <span class="demo-badge demo-badge--cyan">UEFN / VERSE</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Persistent Player Loadout & weak_map Schema</h1>
+    <p>Inspect versioned persistable Verse player records with safe v1 → v2 migration defaults.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative UEFN / Verse simulation created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="demo-grid">
+  <section class="card">
+    <h2>Simulated Player weak_map Store</h2>
+    <div class="ctrl-row">
+      <button class="btn btn--primary" id="ld-v1" type="button">Load Legacy v1 Player</button>
+      <button class="btn" id="ld-v2" type="button">Load Current v2 Player</button>
+      <button class="btn" id="ld-new" type="button">Load New Player</button>
+    </div>
+    <pre class="code-block" id="ld-out"></pre>
+  </section>
+  <section class="card">
+    <h2>Persistence Safety Note</h2>
+    <div class="status-note status-note--ok" id="ld-note">Choose a record case to run safe migration logic.</div>
+  </section>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const show=(obj,msg)=>{ document.getElementById('ld-out').textContent=JSON.stringify(obj,null,2); document.getElementById('ld-note').textContent=msg; };
+document.getElementById('ld-v1').onclick=()=>show({player:'Player_A',schemaVersion:'1 -> 2 (migrated)',primarySlot:101,relicCharges:3,migratedDefaults:['relicCharges=3']},'Legacy v1 record safely upgraded with non-breaking defaults.');
+document.getElementById('ld-v2').onclick=()=>show({player:'Player_B',schemaVersion:2,primarySlot:204,relicCharges:5},'Current v2 record read directly from weak_map.');
+document.getElementById('ld-new').onclick=()=>show({player:'Player_C',schemaVersion:2,primarySlot:101,relicCharges:3},'New player absent from weak_map — returned default constructor safely.');
+document.getElementById('ld-v2').click();
+</script>
+</body>
+</html>

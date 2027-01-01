@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleport Hub & Matchmaking Queue Integrity Audit — EXAMPLE Demo VS-10 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Test duplicate joins, max-slot overflow, and mid-countdown disconnect recovery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+</head>
+<body data-demo-id="vs-10" data-demo-domain="UEFN / VERSE" data-demo-title="Teleport Hub & Matchmaking Queue Integrity Audit">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · VS-10</span>
+      <span class="demo-badge demo-badge--cyan">UEFN / VERSE</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Teleport Hub & Matchmaking Queue Integrity Audit</h1>
+    <p>Test duplicate joins, max-slot overflow, and mid-countdown disconnect recovery.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative UEFN / Verse simulation created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="card">
+  <h2>Queue Integrity Sandbox</h2>
+  <div class="ctrl-row">
+    <button class="btn btn--primary" id="q-add" type="button">Add Unique Player</button>
+    <button class="btn" id="q-dup" type="button">Try Duplicate Join</button>
+    <button class="btn" id="q-drop" type="button">Disconnect Last</button>
+    <button class="btn" id="q-clr" type="button">Clear</button>
+  </div>
+  <div class="status-note" id="q-log">Queue ready (Cap: 6 slots for demo).</div>
+  <div id="q-slots" style="display:flex;gap:8px;flex-wrap:wrap;margin-block-start:12px;"></div>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+let q=[], seq=1;
+const sync=(msg,cls='')=>{
+  const l=document.getElementById('q-log'); l.textContent=msg; l.className='status-note '+cls;
+  document.getElementById('q-slots').innerHTML=Array.from({length:6},(_,i)=>`<span class="demo-badge ${q[i]?'demo-badge--cyan':''}">${q[i]||'EMPTY'}</span>`).join('');
+};
+document.getElementById('q-add').onclick=()=>{ if(q.length>=6) return sync('REJECTED: Queue full (6/6).','status-note--warn'); const id='P-'+(seq++); q.push(id); sync(`JOINED: ${id} locked slot atomically.`,'status-note--ok'); };
+document.getElementById('q-dup').onclick=()=>{ if(!q.length) return sync('Queue empty.',''); sync(`REJECTED: ${q[0]} already registered — duplicate blocked.`,'status-note--err'); };
+document.getElementById('q-drop').onclick=()=>{ const r=q.pop(); sync(r?`DISCONNECT: ${r} released cleanly — 0 ghost slots.`:'Nothing to remove.',''); };
+document.getElementById('q-clr').onclick=()=>{ q=[]; sync('Cleared queue.'); };
+sync('Queue ready (Cap: 6 slots for demo).');
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Memory Consolidation Graph — EXAMPLE Demo AI-09 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Explore promotion thresholds between Scratchpad, Episodic Log, and Persistent Vector Knowledge tiers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+</head>
+<body data-demo-id="ai-09" data-demo-domain="AI EVALS" data-demo-title="Agent Memory Consolidation Graph">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · AI-09</span>
+      <span class="demo-badge demo-badge--cyan">AI EVALS</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Agent Memory Consolidation Graph</h1>
+    <p>Explore promotion thresholds between Scratchpad, Episodic Log, and Persistent Vector Knowledge tiers.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative Agentic AI &amp; LLM evaluation harness created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="card">
+  <h2>3-Tier Memory Architecture</h2>
+  <div class="ctrl-row">
+    <button class="btn is-active" id="mt-1" type="button">Scratchpad (1 Turn)</button>
+    <button class="btn" id="mt-2" type="button">Episodic Log (Session)</button>
+    <button class="btn" id="mt-3" type="button">Vector Knowledge (Long-Term)</button>
+  </div>
+  <div class="status-note" id="mt-out"></div>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const info={
+  'mt-1':'SCRATCHPAD: Volatile working context holding active file diffs and compiler output for the current reasoning turn. Zero persistence cost.',
+  'mt-2':'EPISODIC LOG: Compact ring buffer summarizing decisions made during this session (e.g., rejected fixes, user constraints) to prevent looping.',
+  'mt-3':'VECTOR KNOWLEDGE: Curated reusable rubrics, UE5 API docs, and regression fixtures indexed for semantic retrieval across sessions.'
+};
+Object.keys(info).forEach(k=>{ document.getElementById(k).onclick=()=>{ Object.keys(info).forEach(x=>document.getElementById(x).classList.toggle('is-active',x===k)); document.getElementById('mt-out').textContent=info[k]; }; });
+document.getElementById('mt-1').click();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "example": true,
+  "id": "vs-08",
+  "title": "Boss Arena Phase Sequencer (suspends)",
+  "uefnMemoryTarget": 100000,
+  "mainSource": "boss_sequencer.verse"
+}

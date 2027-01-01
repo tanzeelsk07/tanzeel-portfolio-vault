@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Companion Loadout App — EXAMPLE Demo UX-07 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Interactive 360px phone frame with toggleable thumb-zone reachability heatmap overlay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+
+</head>
+<body data-demo-id="ux-07" data-demo-domain="UI / UX" data-demo-title="Mobile Companion Loadout App">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · UX-07</span>
+      <span class="demo-badge demo-badge--cyan">UI / UX</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Mobile Companion Loadout App</h1>
+    <p>Interactive 360px phone frame with toggleable thumb-zone reachability heatmap overlay.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Original dark-fantasy UI/UX prototype created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="demo-grid">
+  <section class="card" style="display:flex;justify-content:center;">
+    <div style="position:relative;inline-size:320px;block-size:520px;border:2px solid var(--brass-line-strong);border-radius:20px;background:#0a1019;padding:18px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;">
+      <div id="tz-ov" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 100% 45% at 50% 95%,rgba(93,211,158,0.28),transparent 65%),radial-gradient(ellipse 100% 35% at 50% 10%,rgba(255,107,107,0.25),transparent 70%);" hidden></div>
+      <div><span class="demo-badge">COMPANION · EXAMPLE</span><h3 style="margin-block:10px 4px;font-family:var(--font-display);">Knight Loadout</h3><p style="font-size:0.78rem;color:var(--ink-stone);margin:0;">Tap primary actions in natural thumb reach.</p></div>
+      <div style="display:grid;gap:8px;"><div class="status-note">Slot 1: Cinderwake Blade</div><div class="status-note">Slot 2: Glacier Ward</div><button class="btn btn--primary" type="button">Equip &amp; Sync Loadout</button></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Ergonomics Overlay</h2>
+    <button class="btn" id="tz-btn" type="button">Toggle Thumb-Zone Heatmap</button>
+    <p class="status-note" style="margin-block-start:12px;">Green lower zone = effortless one-hand tap. Red top corners = hard stretch; reserved for passive headers.</p>
+  </section>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+document.getElementById('tz-btn').onclick=()=>{const o=document.getElementById('tz-ov');o.hidden=!o.hidden;};
+</script>
+</body>
+</html>

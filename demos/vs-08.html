@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boss Arena Phase Sequencer (suspends) — EXAMPLE Demo VS-08 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Drag boss HP slider to transition cleanly across Dormant, Cleave, Ember Storm, and Enrage phases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+</head>
+<body data-demo-id="vs-08" data-demo-domain="UEFN / VERSE" data-demo-title="Boss Arena Phase Sequencer (suspends)">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · VS-08</span>
+      <span class="demo-badge demo-badge--cyan">UEFN / VERSE</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Boss Arena Phase Sequencer (suspends)</h1>
+    <p>Drag boss HP slider to transition cleanly across Dormant, Cleave, Ember Storm, and Enrage phases.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative UEFN / Verse simulation created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="card">
+  <h2>Boss Phase State Machine</h2>
+  <label class="field">Boss HP Ratio: <strong id="bh-v">100%</strong><input id="bh" type="range" min="0" max="100" value="100"></label>
+  <div class="metric-bar" id="bp-row"></div>
+  <div class="status-note" id="bp-note"></div>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const PH=['Dormant','Cleave','EmberStorm','Enrage'];
+const NOTES={Dormant:'Waiting on arena gate trigger.',Cleave:'Telegraphed 1.2s wide arc sweep.',EmberStorm:'Radial molten pillars + safe alcove rings.',Enrage:'1.35x tempo + interruptible rune stagger.'};
+function upd(){
+  const hp=+document.getElementById('bh').value; document.getElementById('bh-v').textContent=hp+'%';
+  const cur=hp<=25?'Enrage':hp<=55?'EmberStorm':hp<99?'Cleave':'Dormant';
+  document.getElementById('bp-row').innerHTML=PH.map(p=>`<div class="kpi" style="border-inline-start-color:${p===cur?'var(--ember)':'var(--hairline)'};background:${p===cur?'var(--ember-soft)':'var(--bg-deep)'};"><strong>${p}</strong><span>${p===cur?'ACTIVE':'STANDBY'}</span></div>`).join('');
+  document.getElementById('bp-note').textContent=`Active Phase: ${cur} — ${NOTES[cur]}`;
+}
+document.getElementById('bh').oninput=upd; upd();
+</script>
+</body>
+</html>

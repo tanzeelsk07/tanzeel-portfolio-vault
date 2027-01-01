@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprint-to-C++ Event-Driven Refactor — EXAMPLE Demo UE-04 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Compare per-frame Event Tick polling against FTimerHandle + multicast delegate broadcasts as actor counts scale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+
+</head>
+<body data-demo-id="ue-04" data-demo-domain="UE5 / C++" data-demo-title="Blueprint-to-C++ Event-Driven Refactor">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · UE-04</span>
+      <span class="demo-badge demo-badge--cyan">UE5 / C++</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Blueprint-to-C++ Event-Driven Refactor</h1>
+    <p>Compare per-frame Event Tick polling against FTimerHandle + multicast delegate broadcasts as actor counts scale.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative engineering simulation created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="demo-grid">
+  <section class="card">
+    <h2>Polling vs Event-Driven Call Cost</h2>
+    <label class="field">Active Actors: <strong id="a-cnt">20</strong>
+      <input id="a-range" type="range" min="1" max="200" value="20">
+    </label>
+    <label class="field" style="margin-block-start:10px;">State Changes / Sec (per scene): <strong id="e-cnt">4</strong>
+      <input id="e-range" type="range" min="1" max="30" value="4">
+    </label>
+    <div class="metric-bar">
+      <div class="kpi"><strong id="tick-calls">1,200 /s</strong><span>BP Event Tick (60 Hz)</span></div>
+      <div class="kpi"><strong id="ev-calls">4 /s</strong><span>C++ Delegate Broadcast</span></div>
+      <div class="kpi"><strong id="savings">99.7%</strong><span>Calls Eliminated</span></div>
+    </div>
+    <canvas id="ref-canvas" class="stage-canvas" width="760" height="240" aria-label="Tick vs delegate call bar comparison"></canvas>
+  </section>
+  <section class="card">
+    <h2>Refactor Pattern (Example)</h2>
+    <pre class="code-block">UStaminaRegenComponent::UStaminaRegenComponent() {
+  PrimaryComponentTick.bCanEverTick = false;
+}
+// Broadcast only when stamina mutates:
+OnStaminaChanged.Broadcast(Current, Max);
+GetWorld()-&gt;GetTimerManager().SetTimer(
+  RegenTimer, this, &amp;ThisClass::TickRegenStep,
+  0.1f, true, 0.8f);</pre>
+  </section>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const ar=document.getElementById('a-range'), er=document.getElementById('e-range'), cv=document.getElementById('ref-canvas'), ctx=cv.getContext('2d');
+function upd(){
+  const a=Number(ar.value), e=Number(er.value), t=a*60, pct=((t-e)/Math.max(1,t))*100;
+  document.getElementById('a-cnt').textContent=a;
+  document.getElementById('e-cnt').textContent=e;
+  document.getElementById('tick-calls').textContent=t.toLocaleString()+' /s';
+  document.getElementById('ev-calls').textContent=e+' /s';
+  document.getElementById('savings').textContent=Math.max(0,pct).toFixed(1)+'%';
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const maxV=Math.max(t,1200), w=cv.width-200;
+  ctx.font='13px JetBrains Mono';
+  ctx.fillStyle='#a8b2c2'; ctx.fillText('BP Tick',16,74);
+  ctx.fillStyle='#ff6b35'; ctx.fillRect(140,48,Math.max(6,(t/maxV)*w),42);
+  ctx.fillStyle='#f6f1e7'; ctx.fillText(t+'/s',150+Math.min(w-80,(t/maxV)*w),74);
+  ctx.fillStyle='#a8b2c2'; ctx.fillText('C++ Event',16,154);
+  ctx.fillStyle='#5dd39e'; ctx.fillRect(140,128,Math.max(4,(e/maxV)*w),42);
+  ctx.fillStyle='#f6f1e7'; ctx.fillText(e+'/s',150+Math.min(w-80,(e/maxV)*w),154);
+}
+ar.oninput=upd; er.oninput=upd; upd();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "example": true,
+  "id": "ux-11",
+  "component": "UEFN Floating Island Sightline & Flow Map",
+  "heuristics": [
+    "contrast-aa",
+    "focus-visibility",
+    "clear-hierarchy"
+  ]
+}

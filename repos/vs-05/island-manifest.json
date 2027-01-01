@@ -1,0 +1,7 @@
+{
+  "example": true,
+  "id": "vs-05",
+  "title": "Failable Expression (option / if []) Safety Audit",
+  "uefnMemoryTarget": 100000,
+  "mainSource": "safe_option_audit.verse"
+}

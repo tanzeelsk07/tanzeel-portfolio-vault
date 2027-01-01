@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilingual Technical Annotation Desk (EN / HI) — EXAMPLE Demo AI-11 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Inspect side-by-side English and Hindi annotation pairs for intent labels, nuances, and ambiguity notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+</head>
+<body data-demo-id="ai-11" data-demo-domain="AI EVALS" data-demo-title="Bilingual Technical Annotation Desk (EN / HI)">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · AI-11</span>
+      <span class="demo-badge demo-badge--cyan">AI EVALS</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Bilingual Technical Annotation Desk (EN / HI)</h1>
+    <p>Inspect side-by-side English and Hindi annotation pairs for intent labels, nuances, and ambiguity notes.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative Agentic AI &amp; LLM evaluation harness created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="card">
+  <div class="ctrl-row">
+    <button class="btn is-active" id="bi-1" type="button">Pair 1: Refund Status</button>
+    <button class="btn" id="bi-2" type="button">Pair 2: UE5 Tick Perf</button>
+  </div>
+  <div class="demo-grid demo-grid--equal" id="bi-view"></div>
+  <div class="status-note status-note--ok" id="bi-note" style="margin-block-start:12px;"></div>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const P=[
+  ['Why does my refund still show pending after 5 business days?','5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?','Intent: REFUND_DELAY · Ambiguity: Confirm bank business-day cutoff & whether dispute review paused settlement.'],
+  ['Check whether Event Tick runs every frame on distant actors.','जाँचें कि क्या दूर के एक्टर्स पर हर फ्रेम में Event Tick चल रहा है।','Intent: UE5_PERF_CHECK · Technical fidelity: Retain identifier "Event Tick" untranslated for C++/BP searchability.']
+];
+const show=i=>{
+  document.getElementById('bi-view').innerHTML=`<div class="status-note"><strong>English (EN)</strong><br>${P[i][0]}</div><div class="status-note"><strong>Hindi (HI)</strong><br>${P[i][1]}</div>`;
+  document.getElementById('bi-note').textContent=P[i][2];
+  document.getElementById('bi-1').classList.toggle('is-active',i===0);
+  document.getElementById('bi-2').classList.toggle('is-active',i===1);
+};
+document.getElementById('bi-1').onclick=()=>show(0); document.getElementById('bi-2').onclick=()=>show(1); show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "example": true,
+  "id": "vs-09",
+  "title": "Damage Multiplier & Shield Regen Math Verifier",
+  "uefnMemoryTarget": 100000,
+  "mainSource": "combat_math.verse"
+}

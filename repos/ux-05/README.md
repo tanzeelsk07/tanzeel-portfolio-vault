@@ -1,0 +1,15 @@
+# Forged Design System & WCAG Contrast Checker (`UX-05` — EXAMPLE)
+
+> **EXAMPLE BLUEPRINT NOTICE** — Illustrative reference repository created for the *Shaikh Tanzeel Hussain* demonstration portfolio template. Connect your real GitHub account before publishing externally. No real company employment, certificate IDs, or external URLs are claimed.
+
+
+- **Domain:** UI/UX & Fantasy HUD
+- **Summary:** Dark-fantasy UI/UX component blueprint for Forged Design System & WCAG Contrast Checker.
+- **Live Interactive Demo:** `../../demos/ux-05.html`
+- **Repository Blueprint:** Local static vault inside `repos/ux-05/`
+
+## Contents
+- `tokens.json`
+
+## Integration Notes (Example)
+Copy the source files into your Unreal Engine / UEFN / Python / Web sandbox to experiment with the pattern. All metrics, names, and sample fixtures are illustrative examples created for this portfolio template.

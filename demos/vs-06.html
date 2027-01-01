@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UEFN 100K Island Memory Budget Calculator — EXAMPLE Demo VS-06 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Allocate meshes, textures, Niagara VFX, Verse devices, and audio against UEFN’s 100,000 unit island limit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+</head>
+<body data-demo-id="vs-06" data-demo-domain="UEFN / VERSE" data-demo-title="UEFN 100K Island Memory Budget Calculator">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · VS-06</span>
+      <span class="demo-badge demo-badge--cyan">UEFN / VERSE</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>UEFN 100K Island Memory Budget Calculator</h1>
+    <p>Allocate meshes, textures, Niagara VFX, Verse devices, and audio against UEFN’s 100,000 unit island limit.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative UEFN / Verse simulation created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="demo-grid">
+  <section class="card">
+    <h2>Memory Tier Sliders</h2>
+    <label class="field">Meshes: <strong id="m1v">28,400</strong><input id="m1" type="range" min="0" max="50000" step="200" value="28400"></label>
+    <label class="field" style="margin-block-start:8px;">Textures: <strong id="m2v">22,100</strong><input id="m2" type="range" min="0" max="40000" step="200" value="22100"></label>
+    <label class="field" style="margin-block-start:8px;">Niagara VFX: <strong id="m3v">14,800</strong><input id="m3" type="range" min="0" max="30000" step="200" value="14800"></label>
+    <label class="field" style="margin-block-start:8px;">Devices / Verse: <strong id="m4v">9,200</strong><input id="m4" type="range" min="0" max="20000" step="200" value="9200"></label>
+    <label class="field" style="margin-block-start:8px;">Audio: <strong id="m5v">6,400</strong><input id="m5" type="range" min="0" max="20000" step="200" value="6400"></label>
+  </section>
+  <section class="card">
+    <h2>100,000 Unit Ceiling</h2>
+    <div style="inline-size:100%;block-size:28px;background:var(--bg-deep);border:1px solid var(--hairline-strong);margin-block:14px;">
+      <div id="m-bar" style="block-size:100%;inline-size:80%;background:var(--ok);transition:inline-size 120ms;"></div>
+    </div>
+    <div class="metric-bar">
+      <div class="kpi"><strong id="m-tot">80,900</strong><span>Total Used</span></div>
+      <div class="kpi"><strong id="m-rem">19,100</strong><span>Headroom</span></div>
+    </div>
+    <div class="status-note status-note--ok" id="m-status">Within UEFN publish threshold.</div>
+  </section>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const ids=['m1','m2','m3','m4','m5'];
+function upd(){
+  let tot=0; ids.forEach(i=>{const v=+document.getElementById(i).value; document.getElementById(i+'v').textContent=v.toLocaleString(); tot+=v;});
+  const rem=100000-tot, pct=Math.min(100,(tot/100000)*100);
+  const bar=document.getElementById('m-bar'); bar.style.inlineSize=pct+'%';
+  bar.style.background=tot>100000?'var(--err)':tot>85000?'var(--ember)':'var(--ok)';
+  document.getElementById('m-tot').textContent=tot.toLocaleString();
+  document.getElementById('m-rem').textContent=rem.toLocaleString();
+  const s=document.getElementById('m-status');
+  s.className='status-note '+(tot>100000?'status-note--err':tot>85000?'status-note--warn':'status-note--ok');
+  s.textContent=tot>100000?'OVER LIMIT: Cannot publish island until memory drops <= 100,000 units.':tot>85000?'WARNING: Above 85% — consider texture pool trim & HLODs.':'PASS: Healthy publish headroom remaining.';
+}
+ids.forEach(i=>document.getElementById(i).oninput=upd); upd();
+</script>
+</body>
+</html>

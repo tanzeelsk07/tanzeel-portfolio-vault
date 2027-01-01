@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic AI Command Deck Interface — EXAMPLE Demo UX-06 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Inspect progressive disclosure across a 4-stage pipeline deck: Ingest → Static Check → Rubric Judge → Approval Gate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+
+</head>
+<body data-demo-id="ux-06" data-demo-domain="UI / UX" data-demo-title="Agentic AI Command Deck Interface">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · UX-06</span>
+      <span class="demo-badge demo-badge--cyan">UI / UX</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Agentic AI Command Deck Interface</h1>
+    <p>Inspect progressive disclosure across a 4-stage pipeline deck: Ingest → Static Check → Rubric Judge → Approval Gate.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Original dark-fantasy UI/UX prototype created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="card">
+  <div class="ctrl-row" id="cd-nodes"></div>
+  <div class="status-note status-note--ok" id="cd-detail" style="margin-block-start:12px;"></div>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const N=[
+  ['1. Ingest','Reads UE5 C++ diff & Build.cs dependencies without executing untrusted binaries.'],
+  ['2. Static Check','Runs deterministic regex/AST checks for raw UObject*, sync loads, and thread races.'],
+  ['3. Rubric Judge','Scores candidate fixes against 4 weighted criteria and generates minimal patch rationale.'],
+  ['4. Approval Gate','Human reviewer approves, edits, or requests revision before dataset merge.']
+];
+let s=0;
+function draw(){
+  document.getElementById('cd-nodes').innerHTML=N.map(([t],i)=>`<button class="btn ${i===s?'is-active':''}" type="button" data-s="${i}">${t}</button>`).join('');
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{s=+b.dataset.s;draw();});
+  document.getElementById('cd-detail').textContent=N[s][0]+' — '+N[s][1];
+}
+draw();
+</script>
+</body>
+</html>

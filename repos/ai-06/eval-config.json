@@ -1,0 +1,10 @@
+{
+  "example": true,
+  "evalId": "ai-06",
+  "determinism": "seed=42",
+  "metrics": [
+    "accuracy",
+    "grounding",
+    "rubric_fidelity"
+  ]
+}

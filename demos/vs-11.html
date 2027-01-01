@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial Audio Zone & Reverb Attenuation Map — EXAMPLE Demo VS-11 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Drag or click inside the map to move the listener between CavernForge and OpenRift reverb zones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+</head>
+<body data-demo-id="vs-11" data-demo-domain="UEFN / VERSE" data-demo-title="Spatial Audio Zone & Reverb Attenuation Map">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · VS-11</span>
+      <span class="demo-badge demo-badge--cyan">UEFN / VERSE</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Spatial Audio Zone & Reverb Attenuation Map</h1>
+    <p>Drag or click inside the map to move the listener between CavernForge and OpenRift reverb zones.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative UEFN / Verse simulation created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="demo-grid">
+  <section class="card">
+    <h2>Interactive Acoustic Map (Click/Move)</h2>
+    <canvas id="au" class="stage-canvas" width="760" height="360" aria-label="Spatial audio attenuation map"></canvas>
+  </section>
+  <section class="card">
+    <h2>Live Reverb Mix</h2>
+    <div class="metric-bar">
+      <div class="kpi"><strong id="au-f">0%</strong><span>CavernStone Wet</span></div>
+      <div class="kpi"><strong id="au-r">0%</strong><span>OpenSky Wet</span></div>
+    </div>
+  </section>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const c=document.getElementById('au'), ctx=c.getContext('2d');
+let lx=380, ly=180;
+const zones=[{n:'CavernStone',x:230,y:185,r1:55,r2:165,col:'#ff6b35'},{n:'OpenSky',x:540,y:175,r1:50,r2:160,col:'#5ce1e6'}];
+function wet(z){ const d=Math.hypot(lx-z.x,ly-z.y); if(d<=z.r1) return 1; if(d>=z.r2) return 0; return 1-(d-z.r1)/(z.r2-z.r1); }
+function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
+  zones.forEach(z=>{
+    ctx.strokeStyle=z.col; ctx.globalAlpha=0.35; ctx.setLineDash([5,5]);
+    ctx.beginPath(); ctx.arc(z.x,z.y,z.r2,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle=z.col; ctx.globalAlpha=0.14; ctx.beginPath(); ctx.arc(z.x,z.y,z.r1,0,Math.PI*2); ctx.fill();
+    ctx.globalAlpha=1; ctx.fillStyle='#f6f1e7'; ctx.font='12px JetBrains Mono'; ctx.fillText(z.n,z.x-38,z.y-z.r1-8);
+  });
+  ctx.fillStyle='#f5c878'; ctx.beginPath(); ctx.arc(lx,ly,8,0,Math.PI*2); ctx.fill();
+  document.getElementById('au-f').textContent=Math.round(wet(zones[0])*100)+'%';
+  document.getElementById('au-r').textContent=Math.round(wet(zones[1])*100)+'%';
+}
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(); lx=(e.clientX-r.left)*(c.width/r.width); ly=(e.clientY-r.top)*(c.height/r.height); draw();});
+draw();
+</script>
+</body>
+</html>

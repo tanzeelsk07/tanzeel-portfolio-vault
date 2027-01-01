@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Budget, Latency & Cost-Per-Task Optimizer — EXAMPLE Demo AI-10 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Tune batch size, prompt tokens, output tokens, and prompt cache hit ratio to estimate example eval spend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+</head>
+<body data-demo-id="ai-10" data-demo-domain="AI EVALS" data-demo-title="Token Budget, Latency & Cost-Per-Task Optimizer">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · AI-10</span>
+      <span class="demo-badge demo-badge--cyan">AI EVALS</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Token Budget, Latency & Cost-Per-Task Optimizer</h1>
+    <p>Tune batch size, prompt tokens, output tokens, and prompt cache hit ratio to estimate example eval spend.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative Agentic AI &amp; LLM evaluation harness created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="card">
+  <div class="ctrl-grid">
+    <label class="field">Eval Cases <input id="tb-n" type="number" value="500"></label>
+    <label class="field">Input Tokens / Case <input id="tb-in" type="number" value="1800"></label>
+    <label class="field">Output Tokens / Case <input id="tb-out" type="number" value="420"></label>
+    <label class="field">Cache Hit Rate: <strong id="tb-cv">60%</strong><input id="tb-c" type="range" min="0" max="95" value="60"></label>
+  </div>
+  <div class="metric-bar">
+    <div class="kpi"><strong id="tb-cost">$0.00</strong><span>Est. Batch Cost (Example)</span></div>
+    <div class="kpi"><strong id="tb-tok">0</strong><span>Total Billable Input Tok</span></div>
+    <div class="kpi"><strong id="tb-save">0%</strong><span>Savings vs Uncached</span></div>
+  </div>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+function calc(){
+  const n=Math.max(1,+document.getElementById('tb-n').value||1), tin=+document.getElementById('tb-in').value||0, tout=+document.getElementById('tb-out').value||0, ch=+document.getElementById('tb-c').value/100;
+  document.getElementById('tb-cv').textContent=Math.round(ch*100)+'%';
+  const base=(n*tin/1e6)*2.0 + (n*tout/1e6)*8.0;
+  const effIn=n*tin*(1-ch*0.75);
+  const cost=(effIn/1e6)*2.0 + (n*tout/1e6)*8.0;
+  document.getElementById('tb-cost').textContent='$'+cost.toFixed(2);
+  document.getElementById('tb-tok').textContent=Math.round(effIn).toLocaleString();
+  document.getElementById('tb-save').textContent=Math.round((1-cost/Math.max(0.001,base))*100)+'%';
+}
+['tb-n','tb-in','tb-out','tb-c'].forEach(i=>document.getElementById(i).oninput=calc); calc();
+</script>
+</body>
+</html>

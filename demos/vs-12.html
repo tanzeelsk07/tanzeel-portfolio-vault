@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verse UI Shop Modal — Validation & Error-Handling Review — EXAMPLE Demo VS-12 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Test double-click lockouts, insufficient gold, and full-bag rollback cases inside an example shop UI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+</head>
+<body data-demo-id="vs-12" data-demo-domain="UEFN / VERSE" data-demo-title="Verse UI Shop Modal — Validation & Error-Handling Review">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · VS-12</span>
+      <span class="demo-badge demo-badge--cyan">UEFN / VERSE</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Verse UI Shop Modal — Validation & Error-Handling Review</h1>
+    <p>Test double-click lockouts, insufficient gold, and full-bag rollback cases inside an example shop UI.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative UEFN / Verse simulation created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="card">
+  <h2>Idempotent Transaction Tester</h2>
+  <div class="metric-bar">
+    <div class="kpi"><strong id="sh-gold">250</strong><span>Gold Balance</span></div>
+    <div class="kpi"><strong id="sh-bag">2 / 3</strong><span>Inventory Slots</span></div>
+    <div class="kpi"><strong id="sh-lock">READY</strong><span>InFlight Guard</span></div>
+  </div>
+  <div class="ctrl-row">
+    <button class="btn btn--primary" id="sh-buy" type="button">Buy Obsidian Blade (150 Gold)</button>
+    <button class="btn" id="sh-dbl" type="button">Simulate Rapid Double-Click</button>
+    <button class="btn" id="sh-rst" type="button">Reset Wallet</button>
+  </div>
+  <div class="status-note" id="sh-msg">Ready to test purchase validations.</div>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+let gold=250, bag=2, cap=3, inflight=false;
+const msg=(t,cls='')=>{ const m=document.getElementById('sh-msg'); m.textContent=t; m.className='status-note '+cls; document.getElementById('sh-gold').textContent=gold; document.getElementById('sh-bag').textContent=bag+' / '+cap; document.getElementById('sh-lock').textContent=inflight?'LOCKED':'READY'; };
+const buy=()=>{
+  if(inflight) return msg('BLOCKED (DuplicateClick): Transaction already in flight.','status-note--warn');
+  if(bag>=cap) return msg('REJECTED (InventoryFull): Free 1 slot before purchasing.','status-note--err');
+  if(gold<150) return msg('REJECTED (InsufficientGold): Need 150 Gold (have '+gold+').','status-note--err');
+  inflight=true; msg('Processing...');
+  setTimeout(()=>{ gold-=150; bag++; inflight=false; msg('PURCHASED: Obsidian Blade added cleanly.','status-note--ok'); }, 350);
+};
+document.getElementById('sh-buy').onclick=buy;
+document.getElementById('sh-dbl').onclick=()=>{ buy(); buy(); };
+document.getElementById('sh-rst').onclick=()=>{ gold=250; bag=2; inflight=false; msg('Reset wallet & bag.'); };
+</script>
+</body>
+</html>

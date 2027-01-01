@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool-Calling JSON Schema Self-Healing Validator — EXAMPLE Demo AI-02 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Edit raw JSON tool-call payloads, detect missing keys or syntax errors, and apply one-click repair.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+</head>
+<body data-demo-id="ai-02" data-demo-domain="AI EVALS" data-demo-title="Tool-Calling JSON Schema Self-Healing Validator">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · AI-02</span>
+      <span class="demo-badge demo-badge--cyan">AI EVALS</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Tool-Calling JSON Schema Self-Healing Validator</h1>
+    <p>Edit raw JSON tool-call payloads, detect missing keys or syntax errors, and apply one-click repair.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative Agentic AI &amp; LLM evaluation harness created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="demo-grid">
+  <section class="card">
+    <h2>Editable Payload</h2>
+    <label class="field">Tool Call JSON<textarea id="js-in" rows="9">{
+  "tool": "flag_ue5_defect",
+  "severity": "CRITICAL",
+  "line": "14",
+}</textarea></label>
+    <div class="ctrl-row" style="margin-block-start:10px;">
+      <button class="btn btn--primary" id="js-val" type="button">Validate Schema</button>
+      <button class="btn" id="js-fix" type="button">Auto-Repair</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Validation Report</h2>
+    <div class="status-note" id="js-out">Click Validate Schema to inspect payload.</div>
+  </section>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const inp=document.getElementById('js-in'), out=document.getElementById('js-out');
+function check(){
+  try{
+    const d=JSON.parse(inp.value); const errs=[];
+    if(typeof d.tool!=='string') errs.push('tool must be string');
+    if(typeof d.severity!=='string') errs.push('severity must be string');
+    if(typeof d.line!=='number') errs.push('line must be integer number');
+    if(typeof d.fix!=='string') errs.push('missing required key "fix"');
+    out.className='status-note '+(errs.length?'status-note--warn':'status-note--ok');
+    out.textContent=errs.length?'SCHEMA ERRORS: '+errs.join(' · '):'VALID: All required fields and types match tool schema.';
+  }catch(e){ out.className='status-note status-note--err'; out.textContent='JSON SYNTAX ERROR: '+e.message; }
+}
+document.getElementById('js-val').onclick=check;
+document.getElementById('js-fix').onclick=()=>{
+  let s=inp.value.replace(/,\s*}/g,'\n}').replace(/"line":\s*"(\d+)"/g,'"line": $1');
+  try{ const d=JSON.parse(s); if(!d.fix) d.fix='Replace raw pointer with TWeakObjectPtr<AActor>'; inp.value=JSON.stringify(d,null,2); }catch{}
+  check();
+};
+check();
+</script>
+</body>
+</html>

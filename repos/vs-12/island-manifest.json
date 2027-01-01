@@ -1,0 +1,7 @@
+{
+  "example": true,
+  "id": "vs-12",
+  "title": "Verse UI Shop Modal \u2014 Validation & Error-Handling Review",
+  "uefnMemoryTarget": 100000,
+  "mainSource": "shop_transaction.verse"
+}

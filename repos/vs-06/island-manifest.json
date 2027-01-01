@@ -1,0 +1,7 @@
+{
+  "example": true,
+  "id": "vs-06",
+  "title": "UEFN 100K Island Memory Budget Calculator",
+  "uefnMemoryTarget": 100000,
+  "mainSource": "memory_budget.json"
+}

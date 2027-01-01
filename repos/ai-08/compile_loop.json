@@ -1,0 +1,20 @@
+{
+  "example": true,
+  "iterations": [
+    {
+      "step": 1,
+      "error": "C2065: 'FScopedPredictionWindow' undeclared identifier",
+      "patch": "Add #include \"GameplayPrediction.h\""
+    },
+    {
+      "step": 2,
+      "error": "LNK2019: unresolved external UAbilitySystemComponent",
+      "patch": "Add GameplayAbilities to Build.cs"
+    },
+    {
+      "step": 3,
+      "error": null,
+      "status": "BUILD SUCCEEDED (Example)"
+    }
+  ]
+}

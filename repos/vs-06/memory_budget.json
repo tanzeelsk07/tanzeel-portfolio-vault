@@ -1,0 +1,11 @@
+{
+  "example": true,
+  "ceilingUnits": 100000,
+  "tiers": {
+    "meshes": 28400,
+    "textures": 22100,
+    "vfxNiagara": 14800,
+    "devicesVerse": 9200,
+    "audio": 6400
+  }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before/After Diegetic Error Modal Redesign — EXAMPLE Demo UX-04 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Toggle between a raw cryptic engine error dialog and an actionable dark-fantasy UX redesign.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+
+</head>
+<body data-demo-id="ux-04" data-demo-domain="UI / UX" data-demo-title="Before/After Diegetic Error Modal Redesign">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · UX-04</span>
+      <span class="demo-badge demo-badge--cyan">UI / UX</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Before/After Diegetic Error Modal Redesign</h1>
+    <p>Toggle between a raw cryptic engine error dialog and an actionable dark-fantasy UX redesign.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Original dark-fantasy UI/UX prototype created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="card">
+  <div class="ctrl-row">
+    <button class="btn" id="er-bef" type="button">Before: Raw Error Code</button>
+    <button class="btn is-active" id="er-aft" type="button">After: Actionable Diegetic Modal</button>
+  </div>
+  <div id="er-view" style="max-inline-size:560px;margin-block-start:14px;"></div>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const show=after=>{
+  document.getElementById('er-bef').classList.toggle('is-active',!after);
+  document.getElementById('er-aft').classList.toggle('is-active',after);
+  document.getElementById('er-view').innerHTML=after
+    ? `<div class="card" style="border-color:var(--brass-line-strong);"><h3>Connection to Citadel Relay Lost</h3><p style="color:var(--ink-stone);font-size:0.88rem;">Your last checkpoint (Chamber IV) was saved locally 18 seconds ago. Progress is safe.</p><div class="ctrl-row" style="margin:0;"><button class="btn btn--primary" type="button">Reconnect Now</button><button class="btn" type="button">Continue Offline</button></div><p style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-dim);margin-top:10px;">Diagnostic Code: NET_TIMEOUT_408 (Copyable for support)</p></div>`
+    : `<div class="card" style="border-color:var(--err);font-family:monospace;"><h3>FATAL ERROR 0x80070422</h3><p>ERR_SOCKET_DROP. Session terminated.</p><button class="btn" type="button">OK</button></div>`;
+};
+document.getElementById('er-bef').onclick=()=>show(false);
+document.getElementById('er-aft').onclick=()=>show(true);
+show(true);
+</script>
+</body>
+</html>

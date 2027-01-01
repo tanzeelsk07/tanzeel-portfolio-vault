@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40-Case Synthetic Regression Eval Matrix — EXAMPLE Demo AI-06 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Click any of the 40 synthetic test cases (28 passed, 12 planted bugs caught) to inspect fixture details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+</head>
+<body data-demo-id="ai-06" data-demo-domain="AI EVALS" data-demo-title="40-Case Synthetic Regression Eval Matrix">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · AI-06</span>
+      <span class="demo-badge demo-badge--cyan">AI EVALS</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>40-Case Synthetic Regression Eval Matrix</h1>
+    <p>Click any of the 40 synthetic test cases (28 passed, 12 planted bugs caught) to inspect fixture details.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative Agentic AI &amp; LLM evaluation harness created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="card">
+  <h2>40-Case Eval Grid <span class="demo-badge">28 PASSED · 12 PLANTED BUGS FLAGGED</span></h2>
+  <div id="mx-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;margin-block:14px;"></div>
+  <div class="status-note" id="mx-info">Select any cell (TC-01 through TC-40) to inspect golden comparison notes.</div>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const bugs=new Set([3,7,11,14,18,21,24,27,30,33,36,39]);
+const cats=['Policy Grounding','UE5 C++ API','Verse Syntax','Refund Timeline','Duplicate Row','Edge-Case Null'];
+document.getElementById('mx-grid').innerHTML=Array.from({length:40},(_,i)=>{
+  const id=i+1, fl=bugs.has(id);
+  return `<button type="button" class="btn ${fl?'btn--err':'btn--ok'}" data-id="${id}" style="padding:8px 4px;font-size:0.7rem;">TC-${String(id).padStart(2,'0')}</button>`;
+}).join('');
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
+  const id=+b.dataset.id, fl=bugs.has(id), cat=cats[(id-1)%cats.length];
+  const el=document.getElementById('mx-info');
+  el.className='status-note '+(fl?'status-note--warn':'status-note--ok');
+  el.textContent=`TC-${String(id).padStart(2,'0')} [${cat}] — `+(fl?'FLAGGED PLANTED BUG: Model missed exception/guard or hallucinated state; caught by deterministic Python check (Example).':'PASSED: Output matched golden fixture with zero regressions (Example).');
+});
+</script>
+</body>
+</html>

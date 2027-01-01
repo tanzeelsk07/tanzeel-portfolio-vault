@@ -1,0 +1,7 @@
+{
+  "example": true,
+  "id": "vs-10",
+  "title": "Teleport Hub & Matchmaking Queue Integrity Audit",
+  "uefnMemoryTarget": 100000,
+  "mainSource": "queue_guard.verse"
+}

@@ -1,0 +1,29 @@
+{
+  "example": true,
+  "cases": [
+    {
+      "id": "wb-1",
+      "domain": "UE5 C++",
+      "severity": "CRITICAL",
+      "defect": "Non-UPROPERTY raw pointer"
+    },
+    {
+      "id": "wb-2",
+      "domain": "UE5 Anim",
+      "severity": "HIGH",
+      "defect": "Unsafe UObject call on worker thread"
+    },
+    {
+      "id": "wb-3",
+      "domain": "UE5 IO",
+      "severity": "MEDIUM",
+      "defect": "Blocking LoadSynchronous mid-combat"
+    },
+    {
+      "id": "wb-4",
+      "domain": "Verse",
+      "severity": "HIGH",
+      "defect": "Detached spawn{} tasks without race:"
+    }
+  ]
+}

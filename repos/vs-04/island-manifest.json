@@ -1,0 +1,7 @@
+{
+  "example": true,
+  "id": "vs-04",
+  "title": "Custom Verse UI HUD & Elimination Feed (canvas)",
+  "uefnMemoryTarget": 100000,
+  "mainSource": "elim_feed_hud.verse"
+}

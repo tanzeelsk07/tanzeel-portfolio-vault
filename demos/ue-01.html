@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAS Melee Combo & Prediction Key Audit — EXAMPLE Demo UE-01 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Toggle between buggy unscoped activation and fixed FScopedPredictionWindow across simulated network RTT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+
+</head>
+<body data-demo-id="ue-01" data-demo-domain="UE5 / C++" data-demo-title="GAS Melee Combo & Prediction Key Audit">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · UE-01</span>
+      <span class="demo-badge demo-badge--cyan">UE5 / C++</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>GAS Melee Combo & Prediction Key Audit</h1>
+    <p>Toggle between buggy unscoped activation and fixed FScopedPredictionWindow across simulated network RTT.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative engineering simulation created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="demo-grid">
+  <section class="card">
+    <h2>Prediction Audit Simulator</h2>
+    <div class="ctrl-row">
+      <button class="btn is-active" id="mode-fixed" type="button">Fixed: FScopedPredictionWindow</button>
+      <button class="btn" id="mode-buggy" type="button">Buggy: Unscoped Activation</button>
+      <button class="btn btn--primary" id="btn-swing" type="button">Trigger Melee Combo</button>
+      <button class="btn" id="btn-reset" type="button">Reset</button>
+    </div>
+    <div class="ctrl-grid">
+      <label class="field">Simulated RTT: <strong id="rtt-val">180 ms</strong>
+        <input id="rtt-range" type="range" min="20" max="420" value="180">
+      </label>
+    </div>
+    <div class="metric-bar">
+      <div class="kpi"><strong id="kpi-client">Combo 0</strong><span>Client Predicted</span></div>
+      <div class="kpi"><strong id="kpi-server">Combo 0</strong><span>Server Authoritative</span></div>
+      <div class="kpi"><strong id="kpi-desync">0</strong><span>Desync Events</span></div>
+    </div>
+    <pre class="code-block" id="net-log" style="max-block-size:210px;overflow:auto;">Ready. Click "Trigger Melee Combo" to test activation under latency.</pre>
+  </section>
+  <section class="card">
+    <h2>C++ Diff Summary (Example)</h2>
+    <pre class="code-block">- ComboIndex = (ComboIndex + 1) % ComboMontages.Num();
+- PlayMontage(ComboMontages[ComboIndex]); // No commit/scope!
++ if (!CommitAbility(Handle, ActorInfo, ActivationInfo))
++ { EndAbility(Handle, ActorInfo, ActivationInfo, true, true); return; }
++ FScopedPredictionWindow ScopedWindow(ASC, IsPredictingClient());
++ UAnimMontage* M = ComboMontages[ComboIndex];
++ ComboIndex = (ComboIndex + 1) % ComboMontages.Num();</pre>
+    <p class="status-note status-note--ok" style="margin-block-start:12px;">Fixed mode validates <code>CommitAbility()</code> before incrementing state and binds <code>OnCancelled</code> / <code>OnInterrupted</code> to reset <code>ComboIndex = 0</code>.</p>
+  </section>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+let mode = 'fixed', clientIdx = 0, serverIdx = 0, desyncs = 0;
+const log = document.getElementById('net-log');
+const rttRange = document.getElementById('rtt-range');
+const updateKpi = () => {
+  document.getElementById('kpi-client').textContent = 'Combo ' + clientIdx;
+  document.getElementById('kpi-server').textContent = 'Combo ' + serverIdx;
+  document.getElementById('kpi-desync').textContent = String(desyncs);
+  document.getElementById('rtt-val').textContent = rttRange.value + ' ms';
+};
+const addLog = (msg) => { log.textContent = (msg + '\n' + log.textContent).slice(0, 1400); };
+rttRange.addEventListener('input', updateKpi);
+document.getElementById('mode-fixed').onclick = (e) => { mode='fixed'; e.target.classList.add('is-active'); document.getElementById('mode-buggy').classList.remove('is-active'); addLog('[MODE] Switched to Fixed (FScopedPredictionWindow).'); };
+document.getElementById('mode-buggy').onclick = (e) => { mode='buggy'; e.target.classList.add('is-active'); document.getElementById('mode-fixed').classList.remove('is-active'); addLog('[MODE] Switched to Buggy (Unscoped).'); };
+document.getElementById('btn-reset').onclick = () => { clientIdx=0; serverIdx=0; desyncs=0; log.textContent='Reset.'; updateKpi(); };
+document.getElementById('btn-swing').onclick = () => {
+  const rtt = Number(rttRange.value);
+  const nextClient = (clientIdx + 1) % 3;
+  clientIdx = nextClient;
+  updateKpi();
+  const reject = mode === 'buggy' && rtt >= 150;
+  addLog(`[CLIENT] LocalPredicted -> Combo ${nextClient} (RTT ${rtt}ms)`);
+  setTimeout(() => {
+    if (reject) {
+      desyncs++;
+      addLog(`[SERVER] REJECTED Combo ${nextClient} (stale key) — DESYNC! Server still Combo ${serverIdx}.`);
+    } else {
+      serverIdx = nextClient;
+      addLog(`[SERVER] Validated & replicated Combo ${serverIdx} via scoped prediction key.`);
+    }
+    updateKpi();
+  }, Math.min(600, rtt));
+};
+updateKpi();
+</script>
+</body>
+</html>

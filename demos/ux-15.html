@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinematic Main Menu & Audio/Accessibility Settings — EXAMPLE Demo UX-15 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Tabbed AAA settings architecture covering Display, Audio Mix, Controls, and Accessibility.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+
+</head>
+<body data-demo-id="ux-15" data-demo-domain="UI / UX" data-demo-title="Cinematic Main Menu & Audio/Accessibility Settings">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · UX-15</span>
+      <span class="demo-badge demo-badge--cyan">UI / UX</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Cinematic Main Menu & Audio/Accessibility Settings</h1>
+    <p>Tabbed AAA settings architecture covering Display, Audio Mix, Controls, and Accessibility.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Original dark-fantasy UI/UX prototype created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="card">
+  <div class="ctrl-row" id="st-tabs"></div>
+  <div id="st-pane"></div>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const P={
+  Display:`<label class="field">Brightness: <strong>55%</strong><input type="range" min="10" max="100" value="55"></label><label class="status-note" style="margin-top:8px;"><input type="checkbox" checked> Lumen GI (Dynamic)</label>`,
+  Audio:`<label class="field">Master Volume: <strong>80%</strong><input type="range" min="0" max="100" value="80"></label><label class="field" style="margin-top:8px;">Dialogue Mix: <strong>100%</strong><input type="range" min="0" max="100" value="100"></label>`,
+  Controls:`<div class="status-note">Input Buffer: 150ms · Gamepad Layout: Forged Standard · Invert Y: Off</div>`,
+  Accessibility:`<label class="status-note"><input type="checkbox" checked> High-Contrast Brass Focus Rings</label><label class="status-note" style="margin-top:8px;"><input type="checkbox" checked> Respect prefers-reduced-motion</label>`
+};
+let cur='Display';
+function draw(){
+  document.getElementById('st-tabs').innerHTML=Object.keys(P).map(k=>`<button type="button" class="btn ${k===cur?'is-active':''}" data-k="${k}">${k}</button>`).join('');
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{cur=b.dataset.k;draw();});
+  document.getElementById('st-pane').innerHTML=`<div style="display:grid;gap:10px;margin-top:12px;">${P[cur]}</div>`;
+}
+draw();
+</script>
+</body>
+</html>

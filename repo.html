@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repository Vault Explorer (EXAMPLE) | Shaikh Tanzeel Hussain</title>
+  <meta name="description" content="GitHub-style local EXAMPLE repository explorer for all 51 UE5, UEFN/Verse, Agentic AI, and UI/UX source blueprints with syntax highlighting, line numbers, copy, and ZIP downloads.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpolygon points='18,2 32,10 32,26 18,34 4,26 4,10' fill='%230c131d' stroke='%23e8b86d' stroke-width='2'/%3E%3Ccircle cx='18' cy='18' r='4' fill='%235ce1e6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .repo-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: safe center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 20px;
+      margin-block: 18px;
+    }
+    .repo-select {
+      background: var(--bg-code);
+      border: 1px solid var(--brass-line);
+      color: var(--ink-ivory);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 8px 12px;
+      border-radius: 2px;
+      max-inline-size: min(440px, 100%);
+    }
+    .repo-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      margin-block-end: 40px;
+    }
+    .file-tree {
+      padding: 14px;
+    }
+    .file-tree h2 {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin: 0 0 10px;
+      padding-block-end: 8px;
+      border-block-end: 1px solid var(--hairline);
+    }
+    .file-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      inline-size: 100%;
+      text-align: start;
+      padding: 8px 10px;
+      margin-block-end: 4px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      color: var(--ink-stone);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+      word-break: break-all;
+    }
+    .file-btn:hover { background: rgba(255,255,255,0.04); color: var(--ink-ivory); }
+    .file-btn[aria-selected="true"] {
+      background: var(--brass-soft);
+      border-color: var(--brass-line-strong);
+      color: var(--brass-bright);
+    }
+    .code-pane { overflow: hidden; }
+    .code-pane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #0a1019;
+      border-block-end: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .code-lines {
+      margin: 0;
+      padding: 14px 0;
+      background: var(--bg-code);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.6;
+    }
+    .code-row {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      padding-inline-end: 18px;
+    }
+    .code-row:hover { background: rgba(232, 184, 109, 0.045); }
+    .ln {
+      user-select: none;
+      text-align: end;
+      padding-inline-end: 14px;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .lc { white-space: pre; color: #e4ebf4; }
+    .tok-kw { color: #ff9d76; font-weight: 500; }
+    .tok-str { color: #8de6b8; }
+    .tok-com { color: #6e7d94; font-style: italic; }
+    .tok-typ { color: #5ce1e6; }
+    .tok-num { color: #f5c878; }
+    @media (max-width: 920px) { .repo-shell { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a href="#main-title" class="skip-link">Skip to repository explorer</a>
+  <div class="example-strip" role="note">
+    <div class="container">
+      <span class="example-stamp">EXAMPLE REPOSITORY VAULT</span>
+      <span><strong>Local Example Repository Blueprint</strong> — connect a real GitHub account to publish this repository live. Zero fabricated external GitHub URLs.</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html#vault">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+          <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#0c131d" stroke="#e8b86d" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="3.5" fill="#5ce1e6"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">REPO VAULT EXPLORER</span>
+          <span class="brand-sub">EXAMPLE · 51 LOCAL BLUEPRINTS</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn--ghost btn--sm" href="index.html#vault">← Back to Vault</a>
+        <a class="btn btn--primary btn--sm" href="resume.html">Example Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block:24px 56px;">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-block-end:8px;">
+      <span class="example-stamp">EXAMPLE</span>
+      <span class="example-stamp example-stamp--cyan" id="repo-domain-badge">DOMAIN</span>
+      <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-stone);" id="repo-path-label">repos/ue-01/</span>
+    </div>
+    <h1 id="main-title" class="section-title" tabindex="-1">Repository Explorer</h1>
+    <p class="section-desc" id="repo-desc" style="margin-block-end:10px;"></p>
+
+    <section class="panel panel--ornate repo-bar" aria-label="Repository controls">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-inline-size:0;">
+        <label for="repo-picker" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-stone);">Switch Blueprint:</label>
+        <select id="repo-picker" class="repo-select"></select>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn--primary btn--sm" id="repo-demo-link" href="demos/ue-01.html">Live Demo →</a>
+        <a class="btn btn--cyan btn--sm" id="repo-zip-link" href="downloads/ue-01.zip" download>Download ZIP ↓</a>
+      </div>
+    </section>
+
+    <div class="repo-shell">
+      <aside class="panel file-tree" aria-label="Repository files">
+        <h2>Files (<span id="file-count">0</span>) · EXAMPLE</h2>
+        <div id="file-list" role="tablist" aria-orientation="vertical"></div>
+      </aside>
+
+      <section class="panel code-pane" aria-label="File viewer">
+        <div class="code-pane-head">
+          <span id="active-file-name" style="color:var(--brass-bright);">README.md</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="active-file-meta" style="color:var(--ink-dim);">0 lines</span>
+            <button type="button" class="btn btn--sm btn--ghost" id="copy-btn">Copy Source</button>
+          </div>
+        </div>
+        <div class="code-lines" id="code-view"></div>
+      </section>
+    </div>
+
+    <div class="panel panel--ornate" style="padding:14px 16px;margin-block-start:16px;border-inline-start:2px solid var(--cyan);font-size:0.84rem;color:#dce3ee;">
+      <strong>Local Example Repository Blueprint:</strong> Connect your real GitHub account to push <code>repos/&lt;id&gt;/</code> live. See <code>README.md</code> for step-by-step instructions. All code shown here is original template source stored verbatim inside <code>repos-data.js</code> and packaged in <code>downloads/&lt;id&gt;.zip</code>.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="example-stamp">EXAMPLE REPOSITORY EXPLORER</span>
+      <p class="footer-disclaimer">EXAMPLE PORTFOLIO — Shaikh Tanzeel Hussain (Template). Local blueprint browser — no fake GitHub URLs or external claims.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="repos-data.js"></script>
+  <script>
+  (() => {
+    const D = window.PORTFOLIO_DATA;
+    const R = window.REPOS_DATA || {};
+    const esc = (s) => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+
+    function highlightLine(raw, fname) {
+      let s = esc(raw);
+      if (fname.endsWith('.md')) return s;
+      const trimmed = raw.trim();
+      if (trimmed.startsWith('//') || trimmed.startsWith('#') || trimmed.startsWith(';')) {
+        return `<span class="tok-com">${s}</span>`;
+      }
+      s = s.replace(/(&quot;[^&]*&quot;|"[^"]*")/g, '<span class="tok-str">$1</span>');
+      s = s.replace(/\b(UPROPERTY|UFUNCTION|UCLASS|USTRUCT|GENERATED_BODY|class|struct|public|protected|private|void|bool|float|int32|uint8|uint16|return|if|else|for|while|const|override|virtual|using|def|from|import|race|sync|spawn|set|var|enum|option|logic|suspends|transacts|true|false|nullptr|function|let|export)\b/g, '<span class="tok-kw">$1</span>');
+      s = s.replace(/\b(TObjectPtr|TWeakObjectPtr|TSoftObjectPtr|TArray|TSharedPtr|FVector|FGameplayTag|FTimerHandle|FStreamableManager|FScopedPredictionWindow|UNiagaraSystem|UAnimMontage|AActor|APawn|UObject|weak_map|creative_device|player)\b/g, '<span class="tok-typ">$1</span>');
+      s = s.replace(/\b(\d+(?:\.\d+)?f?)\b/g, '<span class="tok-num">$1</span>');
+      return s;
+    }
+
+    const params = new URLSearchParams(location.search);
+    let currentId = params.get('id') || 'ue-01';
+    if (!R[currentId]) currentId = 'ue-01';
+
+    const picker = document.getElementById('repo-picker');
+    picker.innerHTML = D.proofs.map(p => `<option value="${esc(p.id)}">${esc(p.id.toUpperCase())} — ${esc(p.title)}</option>`).join('');
+    picker.addEventListener('change', () => {
+      currentId = picker.value;
+      const url = new URL(location.href);
+      url.searchParams.set('id', currentId);
+      history.replaceState({}, '', url);
+      loadRepo(currentId);
+    });
+
+    let activeFile = '';
+    function renderFile(repoFiles, fname) {
+      activeFile = fname;
+      const text = repoFiles[fname] || '';
+      const lines = text.split('\n');
+      document.getElementById('active-file-name').textContent = fname;
+      document.getElementById('active-file-meta').textContent = `${lines.length} lines · ${text.length} bytes`;
+      document.getElementById('code-view').innerHTML = lines.map((ln, idx) =>
+        `<div class="code-row"><span class="ln">${idx + 1}</span><span class="lc">${highlightLine(ln, fname) || ' '}</span></div>`
+      ).join('');
+      document.querySelectorAll('.file-btn').forEach(b => b.setAttribute('aria-selected', String(b.dataset.file === fname)));
+    }
+
+    function loadRepo(id) {
+      const meta = D.proofs.find(p => p.id === id) || D.proofs[0];
+      const files = R[id] || {};
+      const keys = Object.keys(files);
+      picker.value = id;
+      document.title = `${id.toUpperCase()} — ${meta.title} | EXAMPLE Repo Explorer`;
+      document.getElementById('main-title').textContent = `${meta.id.toUpperCase()}: ${meta.title} (Example)`;
+      document.getElementById('repo-desc').textContent = meta.summary;
+      document.getElementById('repo-domain-badge').textContent = meta.domainLabel;
+      document.getElementById('repo-path-label').textContent = `repos/${id}/`;
+      document.getElementById('repo-demo-link').href = `demos/${id}.html`;
+      document.getElementById('repo-zip-link').href = `downloads/${id}.zip`;
+      document.getElementById('file-count').textContent = String(keys.length);
+      const list = document.getElementById('file-list');
+      list.innerHTML = keys.map(k => `<button type="button" role="tab" class="file-btn" data-file="${esc(k)}">📄 ${esc(k)}</button>`).join('');
+      list.querySelectorAll('.file-btn').forEach(btn => btn.addEventListener('click', () => renderFile(files, btn.dataset.file)));
+      if (keys.length) renderFile(files, keys[0]);
+    }
+
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      const text = (R[currentId] || {})[activeFile] || '';
+      const btn = document.getElementById('copy-btn');
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied ✓';
+      } catch {
+        btn.textContent = 'Select manually';
+      }
+      setTimeout(() => { btn.textContent = 'Copy Source'; }, 1400);
+    });
+
+    loadRepo(currentId);
+  })();
+  </script>
+</body>
+</html>

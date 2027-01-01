@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UEFN Floating Island Sightline & Flow Map — EXAMPLE Demo UX-11 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Toggle level-design focal anchors, sightline vectors, and rotation flow cues over our bespoke floating island vista.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+
+</head>
+<body data-demo-id="ux-11" data-demo-domain="UI / UX" data-demo-title="UEFN Floating Island Sightline & Flow Map">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · UX-11</span>
+      <span class="demo-badge demo-badge--cyan">UI / UX</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>UEFN Floating Island Sightline & Flow Map</h1>
+    <p>Toggle level-design focal anchors, sightline vectors, and rotation flow cues over our bespoke floating island vista.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Original dark-fantasy UI/UX prototype created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="card">
+  <div class="ctrl-row">
+    <label class="btn is-active"><input type="checkbox" id="sl-line" checked> Sightline Vectors</label>
+    <label class="btn is-active"><input type="checkbox" id="sl-foc" checked> Focal Anchors</label>
+    <label class="btn"><input type="checkbox" id="sl-chk"> Choke Callouts</label>
+  </div>
+  <div style="position:relative;aspect-ratio:16/9;overflow:clip;border:1px solid var(--brass-line);">
+    <img src="../assets/uefn-island.jpg" alt="Floating obsidian island sanctuary" style="inline-size:100%;block-size:100%;object-fit:cover;">
+    <svg viewBox="0 0 1280 720" style="position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;">
+      <g id="svg-line" stroke="#5ce1e6" stroke-width="3" stroke-dasharray="10 8" fill="none"><path d="M220 560 L540 310 L980 280"/><path d="M760 610 L620 420 L540 310"/></g>
+      <g id="svg-foc" fill="none" stroke="#f5c878" stroke-width="3"><circle cx="540" cy="310" r="46"/><circle cx="150" cy="240" r="28"/><circle cx="1100" cy="250" r="28"/></g>
+      <g id="svg-chk" hidden><rect x="650" y="390" width="170" height="44" fill="rgba(6,9,14,0.88)" stroke="#ff6b35"/><text x="664" y="417" fill="#ffb091" font-family="JetBrains Mono" font-size="16">CHOKE: BRIDGE</text></g>
+    </svg>
+  </div>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const sync=()=>{
+  document.getElementById('svg-line').style.display=document.getElementById('sl-line').checked?'inline':'none';
+  document.getElementById('svg-foc').style.display=document.getElementById('sl-foc').checked?'inline':'none';
+  document.getElementById('svg-chk').style.display=document.getElementById('sl-chk').checked?'inline':'none';
+};
+['sl-line','sl-foc','sl-chk'].forEach(i=>document.getElementById(i).onchange=sync); sync();
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tick-Budget & Frame-Time Profiler (16.6ms → 9.4ms) — EXAMPLE Demo UE-02 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Toggle Unreal Engine optimization passes to watch GameThread, RenderThread, and RHI fit inside a 60 FPS budget.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+
+</head>
+<body data-demo-id="ue-02" data-demo-domain="UE5 / C++" data-demo-title="Tick-Budget & Frame-Time Profiler (16.6ms → 9.4ms)">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · UE-02</span>
+      <span class="demo-badge demo-badge--cyan">UE5 / C++</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Tick-Budget & Frame-Time Profiler (16.6ms → 9.4ms)</h1>
+    <p>Toggle Unreal Engine optimization passes to watch GameThread, RenderThread, and RHI fit inside a 60 FPS budget.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative engineering simulation created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="demo-grid">
+  <section class="card">
+    <h2>Live Frame-Time Bar Breakdown (Example)</h2>
+    <canvas id="prof-canvas" class="stage-canvas" width="760" height="360" aria-label="Frame time profiler bars"></canvas>
+    <div class="metric-bar">
+      <div class="kpi"><strong id="p-total">16.6 ms</strong><span>Total Frame Time</span></div>
+      <div class="kpi"><strong id="p-fps">60 FPS</strong><span>Projected Rate</span></div>
+      <div class="kpi"><strong id="p-budget">TIGHT</strong><span>Budget Status</span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Optimization Toggles</h2>
+    <div style="display:grid;gap:10px;">
+      <label class="status-note" style="cursor:pointer;"><input type="checkbox" id="opt-tick"> Distance Tick Tiers (<code>0.25s</code> far actors) — <strong>-3.1 ms Game</strong></label>
+      <label class="status-note" style="cursor:pointer;"><input type="checkbox" id="opt-events"> Replace BP Polling with Delegates — <strong>-2.1 ms Game</strong></label>
+      <label class="status-note" style="cursor:pointer;"><input type="checkbox" id="opt-niagara"> Niagara Culling &amp; Quad Cap — <strong>-1.2 ms Render</strong></label>
+      <label class="status-note" style="cursor:pointer;"><input type="checkbox" id="opt-lumen"> Lumen Probe Downsample 16 — <strong>-0.8 ms RHI</strong></label>
+    </div>
+    <p class="status-note status-note--warn" style="margin-block-start:12px;">All timings are illustrative <strong>EXAMPLE</strong> telemetry modeling how a 16.6ms tight baseline drops to 9.4ms with headroom for VFX spikes.</p>
+  </section>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+const c = document.getElementById('prof-canvas'), ctx = c.getContext('2d');
+const ids = ['opt-tick','opt-events','opt-niagara','opt-lumen'];
+function draw() {
+  const g = 9.8 - (document.getElementById('opt-tick').checked?3.1:0) - (document.getElementById('opt-events').checked?2.1:0);
+  const r = 4.9 - (document.getElementById('opt-niagara').checked?1.2:0) - (document.getElementById('opt-lumen').checked?0.3:0);
+  const h = 1.9 - (document.getElementById('opt-lumen').checked?0.5:0);
+  const tot = Math.max(2, g+r+h);
+  document.getElementById('p-total').textContent = tot.toFixed(1) + ' ms';
+  document.getElementById('p-fps').textContent = Math.min(120, Math.round(1000/tot)) + ' FPS';
+  document.getElementById('p-budget').textContent = tot <= 11 ? 'HEADROOM' : tot <= 16.67 ? 'TIGHT' : 'OVER';
+  ctx.clearRect(0,0,c.width,c.height);
+  const maxMs = 20, pad = 120, w = c.width - pad - 40;
+  const rows = [
+    ['GameThread', g, '#ff6b35'],
+    ['RenderThread', r, '#e8b86d'],
+    ['RHI Thread', h, '#5ce1e6'],
+    ['Total Frame', tot, tot <= 12 ? '#5dd39e' : '#ff8c61'],
+  ];
+  const bx = pad + (16.67/maxMs)*w;
+  ctx.strokeStyle = 'rgba(255,107,107,0.75)'; ctx.setLineDash([5,5]);
+  ctx.beginPath(); ctx.moveTo(bx, 24); ctx.lineTo(bx, 315); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#ff8c61'; ctx.font = '12px JetBrains Mono'; ctx.fillText('16.67ms (60Hz)', bx-48, 336);
+  rows.forEach(([name, val, col], i) => {
+    const y = 48 + i*66;
+    ctx.fillStyle = '#a8b2c2'; ctx.font = '13px JetBrains Mono'; ctx.fillText(name, 16, y+22);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(pad, y, w, 34);
+    ctx.fillStyle = col; ctx.fillRect(pad, y, Math.max(4, (val/maxMs)*w), 34);
+    ctx.fillStyle = '#f6f1e7'; ctx.fillText(val.toFixed(1)+' ms', pad + Math.min(w-70, (val/maxMs)*w + 8), y+22);
+  });
+}
+ids.forEach(id => document.getElementById(id).addEventListener('change', draw));
+draw();
+</script>
+</body>
+</html>

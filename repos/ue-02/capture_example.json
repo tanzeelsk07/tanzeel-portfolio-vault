@@ -1,0 +1,16 @@
+{
+  "note": "Illustrative EXAMPLE frame capture data \u2014 not hardware telemetry",
+  "targetBudgetMs": 16.67,
+  "baselineMs": {
+    "gameThread": 9.8,
+    "renderThread": 4.9,
+    "rhi": 1.9,
+    "total": 16.6
+  },
+  "optimizedMs": {
+    "gameThread": 4.6,
+    "renderThread": 3.4,
+    "rhi": 1.4,
+    "total": 9.4
+  }
+}

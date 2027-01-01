@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nanite Foliage & Lumen GI Atmosphere Lab — EXAMPLE Demo UE-11 | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="EXAMPLE standalone interactive demo: Dynamic lighting plate combining bespoke UE5 citadel art with interactive sun elevation, brazier warmth, and volumetric fog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo-shell.css">
+
+</head>
+<body data-demo-id="ue-11" data-demo-domain="UE5 / C++" data-demo-title="Nanite Foliage & Lumen GI Atmosphere Lab">
+<main class="demo-main">
+  <header class="demo-hero">
+    <div class="demo-meta-row">
+      <span class="demo-badge">EXAMPLE · UE-11</span>
+      <span class="demo-badge demo-badge--cyan">UE5 / C++</span>
+      <span>Standalone Interactive Build (Template)</span>
+    </div>
+    <h1>Nanite Foliage & Lumen GI Atmosphere Lab</h1>
+    <p>Dynamic lighting plate combining bespoke UE5 citadel art with interactive sun elevation, brazier warmth, and volumetric fog.</p>
+    <p class="demo-disclaimer">EXAMPLE DEMO — Illustrative engineering simulation created for Shaikh Tanzeel Hussain's portfolio template.</p>
+  </header>
+  <div class="demo-grid">
+  <section class="card">
+    <h2>Interactive Citadel Lighting Rig</h2>
+    <div style="position:relative;overflow:clip;border:1px solid var(--brass-line);border-radius:2px;">
+      <img id="cit-img" src="../assets/ue5-citadel.jpg" alt="Dark fantasy obsidian citadel render" style="inline-size:100%;aspect-ratio:16/9;object-fit:cover;">
+      <div id="cit-sun" style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;"></div>
+      <div id="cit-fog" style="position:absolute;inset:0;pointer-events:none;"></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Lumen &amp; Atmosphere Controls</h2>
+    <label class="field">Sun Elevation: <strong id="el-v">18°</strong><input id="el" type="range" min="2" max="70" value="18"></label>
+    <label class="field" style="margin-block-start:10px;">Brazier Ember Glow: <strong id="br-v">65%</strong><input id="br" type="range" min="0" max="100" value="65"></label>
+    <label class="field" style="margin-block-start:10px;">Volumetric Fog Density: <strong id="fg-v">32%</strong><input id="fg" type="range" min="0" max="85" value="32"></label>
+    <div class="metric-bar" style="margin-block-start:14px;">
+      <div class="kpi"><strong id="nan-cl">42.8K</strong><span>Nanite Clusters</span></div>
+      <div class="kpi"><strong id="lum-ms">2.4 ms</strong><span>Lumen Probe Est.</span></div>
+    </div>
+  </section>
+</div>
+</main>
+<script src="demo-shell.js"></script>
+<script>
+function upd(){
+  const el=+document.getElementById('el').value, br=+document.getElementById('br').value, fg=+document.getElementById('fg').value;
+  document.getElementById('el-v').textContent=el+'°';
+  document.getElementById('br-v').textContent=br+'%';
+  document.getElementById('fg-v').textContent=fg+'%';
+  const img=document.getElementById('cit-img');
+  img.style.filter=`brightness(${0.65+(el/100)*0.75}) contrast(${1.02+(br/400)})`;
+  document.getElementById('cit-sun').style.background=`radial-gradient(ellipse 65% 55% at 62% 72%, rgba(255,107,53,${br/180}), transparent 70%), radial-gradient(ellipse 50% 40% at 25% ${Math.max(10,60-el*0.6)}%, rgba(92,225,230,${0.12+(el/280)}), transparent 68%)`;
+  document.getElementById('cit-fog').style.background=`linear-gradient(180deg, rgba(16,28,44,${fg/180}) 0%, rgba(12,19,29,${fg/140}) 100%)`;
+  document.getElementById('lum-ms').textContent=(1.4+fg*0.025).toFixed(1)+' ms';
+}
+['el','br','fg'].forEach(i=>document.getElementById(i).oninput=upd);
+upd();
+</script>
+</body>
+</html>
