@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Schema Self-Healer | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="Repair malformed LLM JSON tool-call outputs and validate against JSON Schema live in browser or via healer.py Python CLI.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06090e;--slate:#0c131d;--panel:#111a27;--code:#070b11;--ink:#f6f1e7;--muted:#a8b2c2;--brass:#e8b86d;--cyan:#5ce1e6;--ok:#5dd39e;--err:#ff6b6b;--line:rgba(168,178,194,.16);--bline:rgba(232,184,109,.35);--fd:'Cinzel',Georgia,serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.5}
+a{color:var(--brass);text-decoration:none}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:rgba(6,9,14,.92);border-bottom:1px solid var(--bline)}
+.brand{font-family:var(--fd);font-size:1.05rem}.badge{font-family:var(--fm);font-size:.68rem;padding:3px 8px;border:1px solid var(--bline);color:var(--brass);border-radius:2px}
+.btn{padding:7px 13px;font-family:var(--fm);font-size:.75rem;border:1px solid var(--line);background:var(--slate);color:var(--ink);border-radius:2px;cursor:pointer}
+.btn:hover{border-color:var(--brass);color:var(--brass)}.btn-p{background:linear-gradient(180deg,#f0c476,#c99746);color:#06090e;border-color:var(--brass);font-weight:600}
+main{width:min(1280px,calc(100% - 32px));margin:24px auto 48px}
+h1{font-family:var(--fd);margin:0 0 6px;font-size:clamp(1.5rem,2.6vw,2.1rem)}.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.card h2{font-family:var(--fd);font-size:.96rem;color:var(--brass);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+textarea{width:100%;min-height:200px;background:var(--code);color:#e4ebf4;border:1px solid var(--line);border-radius:2px;padding:10px;font-family:var(--font-m,var(--fm));font-size:.75rem;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.note{padding:10px 12px;border-left:3px solid var(--cyan);background:var(--slate);font-family:var(--fm);font-size:.78rem;margin-top:10px}
+.note.ok{border-left-color:var(--ok)}.note.err{border-left-color:var(--err)}
+ul{margin:8px 0 0;padding-left:18px;font-family:var(--fm);font-size:.76rem}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="brand">JSON SCHEMA SELF-HEALER</span><span class="badge">PYTHON CLI + LIVE WEB APP</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn" href="https://github.com/tanzeelsk07/tanzeel-portfolio-vault">← Portfolio Vault</a>
+    <a class="btn" href="https://github.com/tanzeelsk07/json-schema-self-healer">GitHub Source (healer.py)</a>
+  </div>
+</header>
+<main>
+  <h1>LLM Tool-Call JSON Repair &amp; Schema Validator</h1>
+  <p class="sub">Automatically strips markdown fences, comments, trailing commas, smart quotes, Python literals (<code>True/False/None</code>), unquoted keys, and unclosed braces — then validates against your JSON Schema. Mirrors <code>healer.py</code>.</p>
+
+  <div class="row">
+    <button class="btn" id="pre-ue5" type="button">Preset: UE5 Bug Report</button>
+    <button class="btn" id="pre-tool" type="button">Preset: Agent Tool Call</button>
+    <button class="btn" id="pre-sql" type="button">Preset: Broken SQL Eval</button>
+    <button class="btn btn-p" id="btn-heal" type="button">Heal &amp; Validate</button>
+    <button class="btn" id="btn-copy" type="button">Copy Repaired JSON</button>
+    <button class="btn" id="btn-dl" type="button">Download .json</button>
+  </div>
+
+  <div class="grid">
+    <section class="card"><h2>Raw / Broken LLM Output</h2><textarea id="raw-in"></textarea></section>
+    <section class="card"><h2>Target JSON Schema</h2><textarea id="sch-in"></textarea></section>
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <section class="card">
+      <h2>Repaired JSON Output</h2>
+      <textarea id="out-json" readonly></textarea>
+      <div id="status" class="note">Ready.</div>
+    </section>
+    <section class="card">
+      <h2>Repairs Applied &amp; Schema Errors</h2>
+      <h3 style="font-size:.82rem;color:var(--ok);margin:4px 0">Auto-Repairs</h3>
+      <ul id="repair-list"></ul>
+      <h3 style="font-size:.82rem;color:var(--err);margin:14px 0 4px">Schema Validation Diagnostics</h3>
+      <ul id="err-list"></ul>
+    </section>
+  </div>
+</main>
+<script>
+const PRESETS = {
+  ue5: {
+    raw: "```json\n// AI-generated output with common bugs\n{\n  tool: 'flag_ue5_defect',\n  severity: 'CRITICAL',\n  line: 42,\n  verified: True,\n  notes: None,\n",
+    schema: JSON.stringify({type:'object',required:['tool','severity','line','verified'],properties:{tool:{type:'string'},severity:{type:'string',enum:['CRITICAL','HIGH','MEDIUM','LOW']},line:{type:'integer',minimum:1,maximum:10000},verified:{type:'boolean'},notes:{type:'null'}}}, null, 2)
+  },
+  tool: {
+    raw: "{\n  “action”: “fetch_invoices”,\n  limit: 25,\n  include_pending: True,\n  tags: ['upi', 'refund',],\n}",
+    schema: JSON.stringify({type:'object',required:['action','limit','include_pending'],properties:{action:{type:'string'},limit:{type:'integer',minimum:1,maximum:100},include_pending:{type:'boolean'},tags:{type:'array',items:{type:'string'}}}}, null, 2)
+  },
+  sql: {
+    raw: "```json\n{ query_id: 'SQL-17', null_safe: False, score: 1.4, }\n```",
+    schema: JSON.stringify({type:'object',required:['query_id','null_safe','score'],properties:{query_id:{type:'string',pattern:'^SQL-\\d+$'},null_safe:{type:'boolean'},score:{type:'number',minimum:0,maximum:1}}}, null, 2)
+  }
+};
+
+function repair(raw) {
+  const repairs = []; let s = raw.trim();
+  const f = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (f) { s = f[1].trim(); repairs.push('Stripped markdown code fence'); }
+  if (/[“”‘’]/.test(s)) { s = s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'"); repairs.push('Normalized smart quotes'); }
+  const c = s.replace(/^\s*\/\/.*$/gm,'').replace(/\/\*[\s\S]*?\*\//g,'');
+  if (c !== s) { s = c; repairs.push('Removed JS/C comments'); }
+  for (const [re, rep, lbl] of [[/\bTrue\b/g,'true','Python True → true'],[/\bFalse\b/g,'false','Python False → false'],[/\bNone\b/g,'null','Python None → null']]) {
+    const n = s.replace(re, rep); if (n !== s) { s = n; repairs.push(lbl); }
+  }
+  if (s.includes("'")) { const n = s.replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, (_, m) => JSON.stringify(m)); if (n !== s) { s = n; repairs.push('Converted single quotes to double quotes'); } }
+  const k = s.replace(/([{\s,])([A-Za-z_][A-Za-z0-9_]*)\s*:/g, '$1"$2":');
+  if (k !== s) { s = k; repairs.push('Quoted bare object keys'); }
+  const t = s.replace(/,\s*([}\]])/g, '$1');
+  if (t !== s) { s = t; repairs.push('Removed trailing commas'); }
+  const os = (s.match(/\[/g)||[]).length - (s.match(/\]/g)||[]).length;
+  if (os > 0) { s += ']'.repeat(os); repairs.push(`Closed ${os} missing ']' bracket(s)`); }
+  const oc = (s.match(/\{/g)||[]).length - (s.match(/\}/g)||[]).length;
+  if (oc > 0) { s += '}'.repeat(oc); repairs.push(`Closed ${oc} missing '}' brace(s)`); }
+  return {s, repairs};
+}
+
+function validate(data, sch, path='$') {
+  const errs = [];
+  const t = sch.type;
+  if (t) {
+    const ok = t==='object' ? (data && typeof data==='object' && !Array.isArray(data)) :
+               t==='array' ? Array.isArray(data) :
+               t==='integer' ? (typeof data==='number' && Number.isInteger(data)) :
+               t==='number' ? (typeof data==='number' && !Number.isNaN(data)) :
+               t==='null' ? data===null : typeof data===t;
+    if (!ok) { errs.push(`${path}: expected ${t}, got ${data===null?'null':Array.isArray(data)?'array':typeof data}`); return errs; }
+  }
+  if (sch.enum && !sch.enum.includes(data)) errs.push(`${path}: ${JSON.stringify(data)} not in enum ${JSON.stringify(sch.enum)}`);
+  if (typeof data==='number') {
+    if (sch.minimum!==undefined && data<sch.minimum) errs.push(`${path}: ${data} < minimum ${sch.minimum}`);
+    if (sch.maximum!==undefined && data>sch.maximum) errs.push(`${path}: ${data} > maximum ${sch.maximum}`);
+  }
+  if (typeof data==='string' && sch.pattern && !(new RegExp(sch.pattern)).test(data)) errs.push(`${path}: does not match /${sch.pattern}/`);
+  if (data && typeof data==='object' && !Array.isArray(data)) {
+    (sch.required||[]).forEach(r => { if (!(r in data)) errs.push(`${path}: missing required key '${r}'`); });
+    Object.entries(sch.properties||{}).forEach(([k,sub]) => { if (k in data) errs.push(...validate(data[k], sub, `${path}.${k}`)); });
+  }
+  if (Array.isArray(data) && sch.items) data.forEach((it,i) => errs.push(...validate(it, sch.items, `${path}[${i}]`)));
+  return errs;
+}
+
+function run() {
+  const {s, repairs} = repair(document.getElementById('raw-in').value);
+  document.getElementById('repair-list').innerHTML = repairs.map(r => `<li>${r}</li>`).join('') || '<li>No syntax repairs needed.</li>';
+  const st = document.getElementById('status'), er = document.getElementById('err-list');
+  let parsed;
+  try { parsed = JSON.parse(s); }
+  catch (e) {
+    document.getElementById('out-json').value = s;
+    st.className = 'note err'; st.textContent = 'PARSE ERROR: ' + e.message;
+    er.innerHTML = `<li>${e.message}</li>`; return;
+  }
+  document.getElementById('out-json').value = JSON.stringify(parsed, null, 2);
+  let errs = [];
+  try {
+    const schema = JSON.parse(document.getElementById('sch-in').value);
+    errs = validate(parsed, schema);
+  } catch (e) { errs = ['Invalid Schema JSON: ' + e.message]; }
+  st.className = 'note ' + (errs.length ? 'err' : 'ok');
+  st.textContent = errs.length ? `REPAIRED JSON, BUT ${errs.length} SCHEMA VIOLATION(S) FOUND.` : `VALID — Repaired (${repairs.length} fixes) & passed JSON Schema.`;
+  er.innerHTML = errs.map(x => `<li>${x}</li>`).join('') || '<li style="color:var(--ok)">Zero schema errors.</li>';
+}
+
+function load(k) { document.getElementById('raw-in').value = PRESETS[k].raw; document.getElementById('sch-in').value = PRESETS[k].schema; run(); }
+document.getElementById('pre-ue5').onclick = () => load('ue5');
+document.getElementById('pre-tool').onclick = () => load('tool');
+document.getElementById('pre-sql').onclick = () => load('sql');
+document.getElementById('btn-heal').onclick = run;
+document.getElementById('btn-copy').onclick = () => navigator.clipboard?.writeText(document.getElementById('out-json').value);
+document.getElementById('btn-dl').onclick = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([document.getElementById('out-json').value],{type:'application/json'})); a.download='repaired.json'; a.click(); };
+load('ue5');
+</script>
+</body>
+</html>

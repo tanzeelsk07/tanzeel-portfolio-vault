@@ -1,32 +1,28 @@
 # Shaikh Tanzeel Hussain — Portfolio & 51-Demo Technical Vault
 
-[![Demos](https://img.shields.io/badge/Live_Demos-51_Interactive-e8b86d?style=flat-square)](https://tanzeelsk07.github.io/tanzeel-portfolio-vault/)
-[![Repos](https://img.shields.io/badge/Blueprints-51_Local_Repos-5ce1e6?style=flat-square)](./repos)
+[![Live Vault](https://img.shields.io/badge/Live_Vault-GitHub_Pages-e8b86d?style=flat-square)](https://tanzeelsk07.github.io/tanzeel-portfolio-vault/)
+[![Companion Repos](https://img.shields.io/badge/Flagship_Repos-14_Public-5ce1e6?style=flat-square)](https://github.com/tanzeelsk07?tab=repositories)
 [![License](https://img.shields.io/badge/License-MIT-5dd39e?style=flat-square)](./LICENSE)
 
-Zero-build, self-contained dark-fantasy engineering portfolio (`Obsidian × Gilded Brass × Molten Ember × Arcane Cyan`) combining **verified resume history** (36 months of AI training & software engineering across Turing, iMerit, Scale AI, Surge AI, and Appen) with **51 original interactive showcase builds** across UE5 C++, UEFN/Verse, Agentic AI Evaluation, and UI/UX.
+Zero-build dark-fantasy engineering portfolio combining **verified resume history** (36 months of AI training & software engineering across Turing, iMerit, Scale AI, Surge AI, and Appen) with **51 original interactive showcase builds** (`demos/`), **51 blueprint repos** (`repos/`), and **51 ZIPs** (`downloads/`).
 
-> **Attribution:** Profile history, education, certifications, coursework, and the 3 resume projects reflect the candidate's resume PDF. All 51 UE5/UEFN/AI/UI-UX demos (`demos/`), blueprint repos (`repos/`), and ZIP downloads (`downloads/`) are clearly labeled **EXAMPLE showcase builds** created for this portfolio vault. (Personal phone number omitted from the public web copy.)
+## Companion Real-World & Showcase Repositories (13)
 
-## Highlights
-- **`index.html`** — Real-time 3D-projected runic astrolabe hero canvas (`vfx.js`) with **Ember Forge / Glacier Rift / Aether Storm** presets, click shockwaves, Pause/Resume Motion, Role Fit Spotlight (`15/15` mapped), inline AI C++ Evaluation Workbench, Niagara Mini-Lab, 40-case regression matrix, searchable 51-proof vault, 5-role experience deck, skills, and credentials.
-- **`resume.html`** — Print-ready 3-page resume (`Print / Save as PDF`).
-- **`repo.html?id=<id>`** — GitHub-style local repository explorer with file tree, syntax highlighting, line numbers, Copy Source, and ZIP downloads.
-- **`demos/` (51 pages)** · **`repos/` (51 source blueprints)** · **`downloads/` (51 ZIPs)** · **`assets/` (5 bespoke dark-fantasy key-art plates)**.
+### Real-World Python CLI + Live Web Apps (Live Inside This Vault under `tools/`!)
+- [`tools/upi-expense-reconciler/`](./tools/upi-expense-reconciler/) · [Live App](https://tanzeelsk07.github.io/tanzeel-portfolio-vault/tools/upi-expense-reconciler/) — Python/SQLite CSV settlement reconciler detecting 7 discrepancy classes + unit tests.
+- [`tools/json-schema-self-healer/`](./tools/json-schema-self-healer/) · [Live App](https://tanzeelsk07.github.io/tanzeel-portfolio-vault/tools/json-schema-self-healer/) — Repairs malformed LLM JSON & validates JSON Schema + unit tests.
+- [`tools/rag-citation-policy-auditor/`](./tools/rag-citation-policy-auditor/) · [Live App](https://tanzeelsk07.github.io/tanzeel-portfolio-vault/tools/rag-citation-policy-auditor/) — Sentence-level claim grounding & missing-exception verifier + unit tests.
+- [`tools/wcag-design-token-studio/`](./tools/wcag-design-token-studio/) · [Live App](https://tanzeelsk07.github.io/tanzeel-portfolio-vault/tools/wcag-design-token-studio/) — Live N×N WCAG 2.2 contrast matrix, CVD filters, CSS/Tailwind/W3C exports + `wcag_audit.py`.
 
-## Companion Flagship Repositories
-- [`ue5-gas-melee-prediction-audit`](https://github.com/tanzeelsk07/ue5-gas-melee-prediction-audit)
-- [`ue5-perf-profiler-async-streaming`](https://github.com/tanzeelsk07/ue5-perf-profiler-async-streaming)
-- [`ue5-niagara-gpu-particle-lab`](https://github.com/tanzeelsk07/ue5-niagara-gpu-particle-lab)
-- [`ue5-ai-code-eval-workbench`](https://github.com/tanzeelsk07/ue5-ai-code-eval-workbench)
-- [`uefn-verse-concurrency-lab`](https://github.com/tanzeelsk07/uefn-verse-concurrency-lab)
-- [`ai-40-case-regression-eval-harness`](https://github.com/tanzeelsk07/ai-40-case-regression-eval-harness)
-- [`fantasy-boss-combat-hud`](https://github.com/tanzeelsk07/fantasy-boss-combat-hud)
-- [`astral-constellation-skill-tree`](https://github.com/tanzeelsk07/astral-constellation-skill-tree)
-- [`radial-ability-wheel-cvd-kit`](https://github.com/tanzeelsk07/radial-ability-wheel-cvd-kit)
+### UE5, UEFN / Verse & AI Evaluation Workbenches
+- [`ue5-ai-code-eval-workbench`](https://github.com/tanzeelsk07/ue5-ai-code-eval-workbench) · [Live App](https://tanzeelsk07.github.io/ue5-ai-code-eval-workbench/) — 6-case review workbench + custom static scanner (`eval_rubric.py`).
+- [`ai-40-case-regression-eval-harness`](https://github.com/tanzeelsk07/ai-40-case-regression-eval-harness) · [Live App](https://tanzeelsk07.github.io/ai-40-case-regression-eval-harness/) — 40-case matrix CLI (`run_matrix.py`), F1 confusion matrix & API scanner.
+- [`ue5-gas-melee-prediction-audit`](https://github.com/tanzeelsk07/ue5-gas-melee-prediction-audit) · [Live App](https://tanzeelsk07.github.io/ue5-gas-melee-prediction-audit/) — Animated netcode sim + compilable C++20 test (`tests/prediction_sim.cpp`).
+- [`ue5-perf-profiler-async-streaming`](https://github.com/tanzeelsk07/ue5-perf-profiler-async-streaming) · [Live App](https://tanzeelsk07.github.io/ue5-perf-profiler-async-streaming/) — Profiler + streaming kit + `profile_analyzer.py`.
+- [`ue5-niagara-gpu-particle-lab`](https://github.com/tanzeelsk07/ue5-niagara-gpu-particle-lab) · [Live App](https://tanzeelsk07.github.io/ue5-niagara-gpu-particle-lab/) — Drag-to-move emitter, 5 presets, PNG & `.hlsl` download.
+- [`uefn-verse-concurrency-lab`](https://github.com/tanzeelsk07/uefn-verse-concurrency-lab) · [Live App](https://tanzeelsk07.github.io/uefn-verse-concurrency-lab/) — 3-tab Verse suite + `verse_lint.py` Python linter.
 
-## Local Preview
-```bash
-python3 -m http.server 8080
-# Open http://localhost:8080/index.html
-```
+### Playable Dark-Fantasy UI/UX Showcases
+- [`fantasy-boss-combat-hud`](https://github.com/tanzeelsk07/fantasy-boss-combat-hud) · [Live App](https://tanzeelsk07.github.io/fantasy-boss-combat-hud/) — Playable boss encounter (`Q/E/R/F/Space`) + HUD anatomy lab.
+- [`astral-constellation-skill-tree`](https://github.com/tanzeelsk07/astral-constellation-skill-tree) · [Live App](https://tanzeelsk07.github.io/astral-constellation-skill-tree/) — 12-node zoom/pan build planner with refund & JSON export.
+- [`radial-ability-wheel-cvd-kit`](https://github.com/tanzeelsk07/radial-ability-wheel-cvd-kit) · [Live App](https://tanzeelsk07.github.io/radial-ability-wheel-cvd-kit/) — Animated SVG cooldown arcs (`1–6`) + CVD simulator.

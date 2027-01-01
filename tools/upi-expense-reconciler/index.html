@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPI Expense &amp; Bank Settlement Reconciler | Shaikh Tanzeel Hussain</title>
+<meta name="description" content="Real-world browser + Python/SQLite UPI and bank settlement reconciler detecting duplicate debits, reversed refunds, pending mismatches, rounding errors, and monthly rollups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06090e;--slate:#0c131d;--panel:#111a27;--code:#070b11;--ink:#f6f1e7;--muted:#a8b2c2;--brass:#e8b86d;--cyan:#5ce1e6;--ok:#5dd39e;--warn:#f2c14e;--err:#ff6b6b;--ember:#ff6b35;--line:rgba(168,178,194,.16);--bline:rgba(232,184,109,.35);--font-d:'Cinzel',Georgia,serif;--font-b:'Inter',system-ui,sans-serif;--font-m:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-b);background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--brass);text-decoration:none}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:rgba(6,9,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--bline)}
+.brand{font-family:var(--font-d);font-size:1.05rem;letter-spacing:.05em;color:var(--ink)}
+.badge{font-family:var(--font-m);font-size:.68rem;padding:3px 8px;border:1px solid var(--bline);color:var(--brass);border-radius:2px;background:rgba(232,184,109,.1)}
+.btn{padding:7px 13px;font-family:var(--font-m);font-size:.75rem;border:1px solid var(--line);background:var(--slate);color:var(--ink);border-radius:2px;cursor:pointer}
+.btn:hover{border-color:var(--brass);color:var(--brass)}
+.btn-p{background:linear-gradient(180deg,#f0c476,#c99746);color:#06090e;border-color:var(--brass);font-weight:600}
+.btn-p:hover{color:#06090e;filter:brightness(1.06)}
+main{width:min(1280px,calc(100% - 32px));margin:24px auto 48px}
+h1{font-family:var(--font-d);font-size:clamp(1.5rem,2.6vw,2.1rem);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:74ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.card h2{font-family:var(--font-d);font-size:.98rem;color:var(--brass);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+textarea{width:100%;min-height:170px;background:var(--code);color:#e4ebf4;border:1px solid var(--line);border-radius:2px;padding:10px;font-family:var(--font-m);font-size:.73rem;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+label.fld{font-family:var(--font-m);font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+input[type=number],input[type=file]{background:var(--code);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:5px 8px;font-family:var(--font-m);font-size:.75rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--slate);border:1px solid var(--line);border-left:3px solid var(--brass);padding:10px 12px;border-radius:2px}
+.kpi strong{display:block;font-family:var(--font-m);font-size:1.18rem}
+.kpi span{font-size:.72rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.79rem;font-family:var(--font-m)}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--brass);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;background:rgba(6,9,14,.5)}
+.sev{display:inline-block;padding:2px 6px;font-size:.66rem;border-radius:2px;font-weight:600}
+.CRITICAL{background:rgba(255,107,107,.2);color:#ffb3b3;border:1px solid var(--err)}
+.HIGH{background:rgba(255,107,53,.2);color:#ffb091;border:1px solid var(--ember)}
+.MEDIUM{background:rgba(242,193,78,.18);color:var(--warn);border:1px solid var(--warn)}
+.LOW{background:rgba(92,225,230,.15);color:var(--cyan);border:1px solid var(--cyan)}
+.bar-row{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;font-family:var(--font-m);font-size:.75rem;margin:7px 0}
+.bar-bg{height:16px;background:var(--code);border:1px solid var(--line)}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--brass))}
+.tbl-wrap{overflow-x:auto}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <span class="brand">UPI EXPENSE RECONCILER</span>
+    <span class="badge">PYTHON CLI + LIVE WEB APP</span>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn" href="https://github.com/tanzeelsk07/tanzeel-portfolio-vault">← Portfolio Vault</a>
+    <a class="btn" href="https://github.com/tanzeelsk07/upi-expense-reconciler">GitHub Source (reconciler.py)</a>
+  </div>
+</header>
+
+<main>
+  <h1>UPI &amp; Bank Settlement Reconciler</h1>
+  <p class="sub">Upload or paste your own UPI ledger CSV and Bank Settlement CSV to immediately detect duplicate debits, reversed-but-settled charges, pending-vs-settled mismatches, rounding differences, and missing/orphan rows. Mirrors the zero-dependency <code>reconciler.py</code> Python + SQLite CLI 1:1.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. UPI Expense Ledger CSV <label class="btn" style="font-size:.7rem">Upload CSV <input id="upi-file" type="file" accept=".csv,text/csv" hidden></label></h2>
+      <textarea id="upi-in" aria-label="UPI ledger CSV input"></textarea>
+    </section>
+    <section class="card">
+      <h2>2. Bank Settlement CSV <label class="btn" style="font-size:.7rem">Upload CSV <input id="bank-file" type="file" accept=".csv,text/csv" hidden></label></h2>
+      <textarea id="bank-in" aria-label="Bank settlement CSV input"></textarea>
+    </section>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="row" style="margin-bottom:0;justify-content:space-between">
+      <div class="row" style="margin-bottom:0">
+        <label class="fld">Duplicate Window (min) <input id="win" type="number" min="1" max="1440" value="30" style="width:74px"></label>
+        <label class="fld">Rounding Tol (₹) <input id="tol" type="number" step="0.01" min="0" value="0.05" style="width:74px"></label>
+        <button class="btn btn-p" id="btn-run" type="button">Run Reconciliation</button>
+        <button class="btn" id="btn-sample" type="button">Load Sample Data</button>
+      </div>
+      <div class="row" style="margin-bottom:0">
+        <button class="btn" id="exp-csv" type="button">Export Findings CSV</button>
+        <button class="btn" id="exp-json" type="button">Export JSON</button>
+        <button class="btn" id="exp-md" type="button">Export Markdown</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>Flagged Mismatches &amp; Exceptions
+      <select id="sev-filter" class="btn" aria-label="Filter by severity">
+        <option value="ALL">All Severities</option>
+        <option value="CRITICAL">CRITICAL</option>
+        <option value="HIGH">HIGH</option>
+        <option value="MEDIUM">MEDIUM</option>
+        <option value="LOW">LOW</option>
+      </select>
+    </h2>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>Severity</th><th>Code</th><th>Tx ID</th><th>Ref ID</th><th>Detail</th></tr></thead><tbody id="find-body"></tbody></table>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card"><h2>Monthly Net Spend (₹)</h2><div id="monthly-chart"></div></section>
+    <section class="card"><h2>Category Breakdown (₹)</h2><div id="cat-chart"></div></section>
+  </div>
+</main>
+
+<script>
+const SAMPLE_UPI = `tx_id,ref_id,date,merchant,category,type,status,amount
+UPI-001,REF-1001,2026-10-02 09:15,FreshMart Grocery,Groceries,DEBIT,COMPLETED,842.50
+UPI-002,REF-1002,2026-10-02 09:22,FreshMart Grocery,Groceries,DEBIT,COMPLETED,842.50
+UPI-003,REF-1003,2026-10-05 14:10,Metro Rail Pass,Transport,DEBIT,COMPLETED,450.00
+UPI-004,REF-1004,2026-10-08 18:40,Cloud Books India,Education,DEBIT,COMPLETED,1299.00
+UPI-005,REF-1005,2026-10-12 11:05,QuickCab Ride,Transport,DEBIT,REVERSED,285.00
+UPI-006,REF-1006,2026-10-14 20:00,Cafe Roast,Dining,DEBIT,COMPLETED,349.98
+UPI-007,REF-1007,2026-10-19 13:30,Cloud Books India,Education,REFUND,COMPLETED,300.00
+UPI-008,REF-1008,2026-11-01 10:12,FiberNet ISP,Utilities,DEBIT,COMPLETED,999.00
+UPI-009,REF-1009,2026-11-03 16:45,Pixel Store,Software,DEBIT,COMPLETED,549.00
+UPI-010,REF-1010,2026-11-07 19:20,Bistro Nine,Dining,DEBIT,COMPLETED,615.00`;
+
+const SAMPLE_BANK = `bank_id,ref_id,date,status,amount
+BNK-501,REF-1001,2026-10-02,SETTLED,842.50
+BNK-502,REF-1002,2026-10-02,SETTLED,842.50
+BNK-503,REF-1003,2026-10-05,SETTLED,450.00
+BNK-504,REF-1004,2026-10-09,PENDING,1299.00
+BNK-505,REF-1005,2026-10-12,SETTLED,285.00
+BNK-506,REF-1006,2026-10-14,SETTLED,350.00
+BNK-507,REF-1007,2026-10-19,SETTLED,300.00
+BNK-508,REF-1008,2026-11-01,SETTLED,999.00
+BNK-509,REF-1009,2026-11-03,SETTLED,569.00
+BNK-510,REF-1099,2026-11-09,SETTLED,120.00`;
+
+function parseCSV(text) {
+  const lines = text.trim().split(/\r?\n/).filter(Boolean);
+  if (lines.length < 2) return [];
+  const headers = lines[0].split(',').map(h => h.trim());
+  return lines.slice(1).map(ln => {
+    const vals = ln.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(v => v.trim().replace(/^"|"$/g, ''));
+    const obj = {};
+    headers.forEach((h, i) => obj[h] = vals[i] || '');
+    return obj;
+  });
+}
+const amt = v => Math.round((parseFloat(String(v || '0').replace(/[₹,]/g, '')) || 0) * 100) / 100;
+const parseDt = s => new Date(String(s).replace(' ', 'T'));
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+
+let lastReport = null;
+
+function reconcile() {
+  const upi = parseCSV(document.getElementById('upi-in').value);
+  const bank = parseCSV(document.getElementById('bank-in').value);
+  const win = Math.max(1, Number(document.getElementById('win').value) || 30);
+  const tol = Math.max(0, Number(document.getElementById('tol').value) || 0.05);
+  const bankByRef = {};
+  bank.forEach(b => { if (b.ref_id) bankByRef[b.ref_id] = b; });
+
+  const findings = [], recent = [], monthly = {}, cats = {}, seenRefs = new Set();
+  let gross = 0, refunds = 0, clean = 0;
+
+  for (const r of upi) {
+    const a = amt(r.amount), dt = parseDt(r.date), t = (r.type || 'DEBIT').toUpperCase(), st = (r.status || 'COMPLETED').toUpperCase();
+    const mk = (r.date || '').slice(0, 7) || 'Unknown', cat = r.category || 'Uncategorized';
+    if (['COMPLETED','SETTLED','SUCCESS'].includes(st)) {
+      if (t === 'REFUND') { refunds += a; monthly[mk] = (monthly[mk] || 0) - a; cats[cat] = (cats[cat] || 0) - a; }
+      else { gross += a; monthly[mk] = (monthly[mk] || 0) + a; cats[cat] = (cats[cat] || 0) + a; }
+    }
+    if (t === 'DEBIT' && !['FAILED','REVERSED'].includes(st)) {
+      const hit = recent.find(p => p.m.toLowerCase() === (r.merchant || '').toLowerCase() && Math.abs(p.a - a) < 0.005 && Math.abs(dt - p.dt) / 60000 <= win);
+      if (hit) findings.push({severity:'HIGH', code:'DUPLICATE_DEBIT', tx_id:r.tx_id, ref_id:r.ref_id, detail:`Matches ${hit.id} (${r.merchant}, ₹${a.toFixed(2)}) within ${Math.round(Math.abs(dt - hit.dt)/60000)} min.`});
+      recent.push({m:r.merchant || '', a, dt, id:r.tx_id});
+    }
+    const b = bankByRef[r.ref_id];
+    if (b) {
+      seenRefs.add(r.ref_id);
+      const bs = (b.status || '').toUpperCase(), ba = amt(b.amount), diff = Math.round(Math.abs(a - ba) * 100) / 100;
+      if (['COMPLETED','SETTLED','SUCCESS'].includes(st) && ['PENDING','PROCESSING','HOLD'].includes(bs))
+        findings.push({severity:'CRITICAL', code:'PENDING_VS_SETTLED', tx_id:r.tx_id, ref_id:r.ref_id, detail:`App reports ${st}, bank settlement is still ${bs}.`});
+      else if (st === 'REVERSED' && ['SETTLED','COMPLETED'].includes(bs))
+        findings.push({severity:'HIGH', code:'REVERSAL_STILL_DEBITED', tx_id:r.tx_id, ref_id:r.ref_id, detail:`App shows REVERSED, bank still ${bs} (₹${ba.toFixed(2)}).`});
+      else if (diff > tol)
+        findings.push({severity:'MEDIUM', code:'AMOUNT_MISMATCH', tx_id:r.tx_id, ref_id:r.ref_id, detail:`UPI ₹${a.toFixed(2)} vs Bank ₹${ba.toFixed(2)} (delta ₹${diff.toFixed(2)}).`});
+      else if (diff > 0)
+        findings.push({severity:'LOW', code:'ROUNDING_DIFF', tx_id:r.tx_id, ref_id:r.ref_id, detail:`Sub-tolerance rounding delta ₹${diff.toFixed(2)}.`});
+      else clean++;
+    } else if (r.ref_id && ['COMPLETED','SETTLED','SUCCESS'].includes(st)) {
+      findings.push({severity:'HIGH', code:'MISSING_IN_BANK', tx_id:r.tx_id, ref_id:r.ref_id, detail:`No matching settlement for ${r.ref_id} (₹${a.toFixed(2)}, ${r.merchant}).`});
+    }
+  }
+  for (const [ref, b] of Object.entries(bankByRef)) {
+    if (!seenRefs.has(ref)) findings.push({severity:'MEDIUM', code:'ORPHAN_BANK_ENTRY', tx_id:b.bank_id, ref_id:ref, detail:`Bank entry ₹${amt(b.amount).toFixed(2)} missing from UPI ledger.`});
+  }
+
+  lastReport = {summary:{upi_rows:upi.length,bank_rows:bank.length,clean_matches:clean,findings_count:findings.length,gross_spend:Math.round(gross*100)/100,total_refunds:Math.round(refunds*100)/100,net_spend:Math.round((gross-refunds)*100)/100},monthly_totals:monthly,category_totals:cats,findings};
+  renderReport();
+}
+
+function renderBars(elId, obj) {
+  const entries = Object.entries(obj).sort((a,b) => b[1]-a[1]);
+  const max = Math.max(1, ...entries.map(e => Math.abs(e[1])));
+  document.getElementById(elId).innerHTML = entries.map(([k,v]) =>
+    `<div class="bar-row"><span>${esc(k)}</span><div class="bar-bg"><div class="bar-fill" style="width:${Math.max(2,Math.abs(v)/max*100)}%"></div></div><span style="text-align:right">₹${v.toFixed(2)}</span></div>`
+  ).join('') || '<p style="color:var(--muted);font-size:.8rem">No settled rows yet.</p>';
+}
+
+function renderReport() {
+  if (!lastReport) return;
+  const s = lastReport.summary;
+  document.getElementById('kpis').innerHTML = [
+    [s.upi_rows + ' / ' + s.bank_rows, 'UPI / Bank Rows'],
+    [s.clean_matches, 'Clean Matches'],
+    [s.findings_count, 'Exceptions Flagged'],
+    ['₹' + s.gross_spend.toFixed(2), 'Gross Spend'],
+    ['₹' + s.total_refunds.toFixed(2), 'Refunds'],
+    ['₹' + s.net_spend.toFixed(2), 'Net Spend'],
+  ].map(([v,l]) => `<div class="kpi"><strong>${v}</strong><span>${l}</span></div>`).join('');
+
+  const sev = document.getElementById('sev-filter').value;
+  const rows = lastReport.findings.filter(f => sev === 'ALL' || f.severity === sev);
+  document.getElementById('find-body').innerHTML = rows.map(f =>
+    `<tr><td><span class="sev ${f.severity}">${f.severity}</span></td><td>${esc(f.code)}</td><td>${esc(f.tx_id)}</td><td>${esc(f.ref_id)}</td><td>${esc(f.detail)}</td></tr>`
+  ).join('') || '<tr><td colspan="5" style="color:var(--ok)">Zero findings match filter.</td></tr>';
+  renderBars('monthly-chart', lastReport.monthly_totals);
+  renderBars('cat-chart', lastReport.category_totals);
+}
+
+function dl(name, content, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], {type}));
+  a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+document.getElementById('exp-json').onclick = () => lastReport && dl('reconciliation-report.json', JSON.stringify(lastReport, null, 2), 'application/json');
+document.getElementById('exp-csv').onclick = () => {
+  if (!lastReport) return;
+  const csv = ['severity,code,tx_id,ref_id,detail', ...lastReport.findings.map(f => [f.severity,f.code,f.tx_id,f.ref_id,`"${f.detail.replaceAll('"','""')}"`].join(','))].join('\n');
+  dl('reconciliation-findings.csv', csv, 'text/csv');
+};
+document.getElementById('exp-md').onclick = () => {
+  if (!lastReport) return;
+  const s = lastReport.summary;
+  const md = [`# UPI Reconciliation Report`, `- Clean: ${s.clean_matches} | Flagged: ${s.findings_count} | Net: ₹${s.net_spend.toFixed(2)}`, '', '| Severity | Code | Tx | Ref | Detail |', '| :--- | :--- | :--- | :--- | :--- |', ...lastReport.findings.map(f => `| \`${f.severity}\` | \`${f.code}\` | ${f.tx_id} | ${f.ref_id} | ${f.detail} |`)].join('\n');
+  dl('reconciliation-report.md', md, 'text/markdown');
+};
+['upi-file','bank-file'].forEach((id, i) => {
+  document.getElementById(id).onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader(); r.onload = () => { document.getElementById(i===0?'upi-in':'bank-in').value = r.result; reconcile(); }; r.readAsText(f);
+  };
+});
+document.getElementById('btn-run').onclick = reconcile;
+document.getElementById('sev-filter').onchange = renderReport;
+document.getElementById('btn-sample').onclick = () => { document.getElementById('upi-in').value = SAMPLE_UPI; document.getElementById('bank-in').value = SAMPLE_BANK; reconcile(); };
+document.getElementById('btn-sample').click();
+</script>
+</body>
+</html>
