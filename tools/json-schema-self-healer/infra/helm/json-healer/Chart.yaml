@@ -1,0 +1,12 @@
+apiVersion: v2
+name: json-healer
+description: Deterministic LLM JSON lexer, Draft 2020-12 schema healer, RFC 6902 patcher, and coding-AI evaluator.
+type: application
+version: 3.0.0
+appVersion: "3.0.0"
+keywords:
+  - llm
+  - json-schema
+  - fastapi
+  - rfc6902
+  - evaluation

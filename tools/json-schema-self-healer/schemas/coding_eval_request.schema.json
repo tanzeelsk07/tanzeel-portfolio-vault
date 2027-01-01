@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "CodingEvalSampleSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "sample_id": {
+          "title": "Sample Id",
+          "type": "string"
+        },
+        "preset": {
+          "default": "defect_report",
+          "title": "Preset",
+          "type": "string"
+        },
+        "taxonomy": {
+          "default": "unknown",
+          "title": "Taxonomy",
+          "type": "string"
+        },
+        "candidates": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Candidates",
+          "type": "array"
+        },
+        "policy": {
+          "$ref": "#/$defs/HealingPolicy",
+          "default": "strict"
+        }
+      },
+      "required": [
+        "sample_id",
+        "candidates"
+      ],
+      "title": "CodingEvalSampleSchema",
+      "type": "object"
+    },
+    "HealingPolicy": {
+      "enum": [
+        "strict",
+        "permissive"
+      ],
+      "title": "HealingPolicy",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "samples": {
+      "items": {
+        "$ref": "#/$defs/CodingEvalSampleSchema"
+      },
+      "maxItems": 2000,
+      "minItems": 1,
+      "title": "Samples",
+      "type": "array"
+    },
+    "k_values": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "K Values",
+      "type": "array"
+    }
+  },
+  "required": [
+    "samples"
+  ],
+  "title": "CodingEvalBatchRequest",
+  "type": "object"
+}

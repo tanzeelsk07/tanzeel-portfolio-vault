@@ -1,0 +1,52 @@
+{
+  "$defs": {
+    "HealingPolicy": {
+      "enum": [
+        "strict",
+        "permissive"
+      ],
+      "title": "HealingPolicy",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "raw": {
+      "maxLength": 2000000,
+      "title": "Raw",
+      "type": "string"
+    },
+    "schema": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Schema"
+    },
+    "policy": {
+      "$ref": "#/$defs/HealingPolicy",
+      "default": "strict"
+    },
+    "include_diff": {
+      "default": true,
+      "title": "Include Diff",
+      "type": "boolean"
+    },
+    "include_patch": {
+      "default": true,
+      "title": "Include Patch",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "raw"
+  ],
+  "title": "HealRequest",
+  "type": "object"
+}

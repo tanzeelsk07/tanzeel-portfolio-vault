@@ -1,0 +1,19 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "title": "Data"
+    },
+    "schema": {
+      "additionalProperties": true,
+      "title": "Schema",
+      "type": "object"
+    }
+  },
+  "required": [
+    "data",
+    "schema"
+  ],
+  "title": "ValidateRequest",
+  "type": "object"
+}

@@ -1,0 +1,1986 @@
+{
+  "version": "3.0.0",
+  "total": 220,
+  "captures": [
+    {
+      "capture_id": "CAP-0001",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.2,
+      "raw": "{\"tool\": \"x\", \"severity\": \"PURPLE_BANANA_UNKNOWN\", \"line\": -999, \"fix\": \"\"}"
+    },
+    {
+      "capture_id": "CAP-0002",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "schema_typo_and_coercion",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{\"tol\": \"verify_gc_ref\", \"severity\": \"HGH\", \"line\": \"120\", \"fix\": \"Enforce idempotency key check on retry path line 120\", \"extra_junk\": 1}"
+    },
+    {
+      "capture_id": "CAP-0003",
+      "model_family": "deepseek-v3",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"audit_refund_policy\", \"severity\": \"LOW\", \"line\": 0, \"fix\": \"\"}"
+    },
+    {
+      "capture_id": "CAP-0004",
+      "model_family": "llama-3-70b",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "```json\n{\"tool\": \"audit_refund_policy\", \"severity\": \"CRITICAL\", \"line\": 931, \"fix\": \"Check option unwrap before indexing array at line 931\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0005",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{tool: \"verify_gc_ref\", severity: \"LOW\", line: 0x245, fix: \"Guard weak pointer on line 581 before dereferencing\"}"
+    },
+    {
+      "capture_id": "CAP-0006",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "{\"tool\": \"audit\", \"severity\": \"BLOCKER_9000\", \"line\": 0, \"fix\": \"ok\", \"language\": \"cobol\"}"
+    },
+    {
+      "capture_id": "CAP-0007",
+      "model_family": "deepseek-v3",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"audit_refund_policy\", \"severity\": \"HIGH\", \"line\": 0, \"fix\": \"\"}"
+    },
+    {
+      "capture_id": "CAP-0008",
+      "model_family": "llama-3-70b",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "Detected one issue (see JSON object below):\n{\"tool\": \"flag_ue5_defect\", \"severity\": \"LOW\", \"line\": 197, \"fix\": \"Check option unwrap before indexing array at line 197\"}\nLet me know if you need more details."
+    },
+    {
+      "capture_id": "CAP-0009",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{tool: \"scan_sql_nulls\", severity: \"LOW\", line: 1_024, fix: \"Guard weak pointer on line 871 before dereferencing\"}"
+    },
+    {
+      "capture_id": "CAP-0010",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{‘tool’: 'verify_gc_ref', “severity”: 'LOW', 'line': 237, 'fix': 'Check option unwrap before indexing array at line 237'}"
+    },
+    {
+      "capture_id": "CAP-0011",
+      "model_family": "deepseek-v3",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{tool: \"scan_sql_nulls\", severity: \"HIGH\", line: +301, fix: \"Guard weak pointer on line 301 before dereferencing\"}"
+    },
+    {
+      "capture_id": "CAP-0012",
+      "model_family": "llama-3-70b",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "I reviewed the snippet carefully and noticed a possible null dereference near the loop boundary, please refactor it."
+    },
+    {
+      "capture_id": "CAP-0013",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.2,
+      "raw": "Summary of findings: two memory leaks, one unbounded query, and missing retry jitter. No structured JSON emitted."
+    },
+    {
+      "capture_id": "CAP-0014",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "```json\n{\"tool\": \"scan_sql_nulls\", \"severity\": \"HIGH\", \"line\": 176, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 176\","
+    },
+    {
+      "capture_id": "CAP-0015",
+      "model_family": "deepseek-v3",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{‘tool’: 'verify_gc_ref', “severity”: 'MEDIUM', 'line': 890, 'fix': 'Bind parameterized query placeholder near line 890'}"
+    },
+    {
+      "capture_id": "CAP-0016",
+      "model_family": "llama-3-70b",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"scan_sql_nulls\", \"severity\": \"CRITICAL\", \"line\": 69, \"fix\": \"Use \"TWeakObjectPtr\" guard here\"}"
+    },
+    {
+      "capture_id": "CAP-0017",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.2,
+      "raw": "Unable to generate output; see placeholder {TBD} in the design doc before retrying."
+    },
+    {
+      "capture_id": "CAP-0018",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "{\"tool\": \"check_async_deadlock\", \"severity\": \"CRITICAL\", \"li"
+    },
+    {
+      "capture_id": "CAP-0019",
+      "model_family": "deepseek-v3",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "```JSON\n{\"tool\": \"scan_sql_nulls\", \"severity\": \"MEDIUM\", \"line\": 562, \"fix\": \"Bind parameterized query placeholder near line 562\", \"language\": \"python\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0020",
+      "model_family": "llama-3-70b",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{\n  /* generated audit output */\n  \"tool\": \"audit_refund_policy\",\n  \"severity\": \"LOW\",\n  \"line\": 887,\n  \"fix\": \"Enforce idempotency key check on retry path line 887\",\n}"
+    },
+    {
+      "capture_id": "CAP-0021",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "```json\n{\"tool\": \"flag_ue5_defect\", \"severity\": \"CRITICAL\", \"line\": 582, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 582\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0022",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "{\"tool\": \"audit\", \"severity\": \"BLOCKER_9000\", \"line\": 0, \"fix\": \"ok\", \"language\": \"cobol\"}"
+    },
+    {
+      "capture_id": "CAP-0023",
+      "model_family": "deepseek-v3",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{tool: \"inspect_rpc_rate\", severity: \"CRITICAL\", line: 0x303, fix: \"Guard weak pointer on line 771 before dereferencing\"}"
+    },
+    {
+      "capture_id": "CAP-0024",
+      "model_family": "llama-3-70b",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"validate_token_budget\", \"severity\": \"LOW\", \"li"
+    },
+    {
+      "capture_id": "CAP-0025",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "schema_typo_and_coercion",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\"tol\": \"lint_shader_nan\", \"severity\": \"HGH\", \"line\": \"172\", \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 172\", \"extra_junk\": 1}"
+    },
+    {
+      "capture_id": "CAP-0026",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "Please share the header file before I can confirm whether the pointer lifetime is safe."
+    },
+    {
+      "capture_id": "CAP-0027",
+      "model_family": "deepseek-v3",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"verify_gc_ref\", \"severity\": \"CRITICAL\", \"line\": NaN, \"fix\": \"Enforce idempotency key check on retry path line 934\", \"verified\": True, \"notes\": None}"
+    },
+    {
+      "capture_id": "CAP-0028",
+      "model_family": "llama-3-70b",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{tool: \"verify_gc_ref\", severity: \"HIGH\", line: 0x19, fix: \"Check option unwrap before indexing array at line 25\"}"
+    },
+    {
+      "capture_id": "CAP-0029",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{‘tool’: 'check_async_deadlock', “severity”: 'LOW', 'line': 736, 'fix': 'Enforce idempotency key check on retry path line 736'}"
+    },
+    {
+      "capture_id": "CAP-0030",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "schema_typo_and_coercion",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{\"tol\": \"scan_sql_nulls\", \"severity\": \"URGNT_P0\", \"line\": \"180\", \"fix\": \"Check option unwrap before indexing array at line 180\", \"extra_junk\": 1}"
+    },
+    {
+      "capture_id": "CAP-0031",
+      "model_family": "deepseek-v3",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"inspect_rpc_rate\", \"severity\": \"HIGH\", \"line\": 539, \"fix\": \"Use \"TWeakObjectPtr\" guard here\"}"
+    },
+    {
+      "capture_id": "CAP-0032",
+      "model_family": "llama-3-70b",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"verify_gc_ref\", \"severity\": \"LOW\", \"line\": 404, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 404\", \"verified\": False, \"notes\": undefined}"
+    },
+    {
+      "capture_id": "CAP-0033",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "Detected one issue (see JSON object below):\n{\"tool\": \"inspect_rpc_rate\", \"severity\": \"MEDIUM\", \"line\": 518, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 518\"}\nLet me know if you need more details."
+    },
+    {
+      "capture_id": "CAP-0034",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{tool: \"lint_shader_nan\", severity: \"CRITICAL\", line: 0x99, fix: \"Enforce idempotency key check on retry path line 153\"}"
+    },
+    {
+      "capture_id": "CAP-0035",
+      "model_family": "deepseek-v3",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{tool: \"flag_ue5_defect\", severity: \"HIGH\", line: 0x167, fix: \"Guard weak pointer on line 359 before dereferencing\"}"
+    },
+    {
+      "capture_id": "CAP-0036",
+      "model_family": "llama-3-70b",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"scan_sql_nulls\", \"sever"
+    },
+    {
+      "capture_id": "CAP-0037",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\"tool\": \"inspect_rpc_rate\", \"severity\": \"MEDIUM\", \"line\": 753, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 753\", \"verified\": False, \"notes\": None}"
+    },
+    {
+      "capture_id": "CAP-0038",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "schema_typo_and_coercion",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{\"tol\": \"audit_refund_policy\", \"severity\": \"URGNT_P0\", \"line\": \"833\", \"fix\": \"Guard weak pointer on line 833 before dereferencing\", \"extra_junk\": 1}"
+    },
+    {
+      "capture_id": "CAP-0039",
+      "model_family": "deepseek-v3",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{tool: \"check_async_deadlock\", severity: \"MEDIUM\", line: 1_024, fix: \"Replace synchronous LoadObject with FStreamableManager at line 173\"}"
+    },
+    {
+      "capture_id": "CAP-0040",
+      "model_family": "llama-3-70b",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "Analysis complete. Tool call follows:\n{\"tool\": \"check_async_deadlock\", \"severity\": \"CRITICAL\", \"line\": 24, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 24\"}\nLet me know if you need more details."
+    },
+    {
+      "capture_id": "CAP-0041",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "Sure — below is the JSON payload you requested:\n{\"tool\": \"check_async_deadlock\", \"severity\": \"HIGH\", \"line\": 142, \"fix\": \"Check option unwrap before indexing array at line 142\"}\nLet me know if you need more details."
+    },
+    {
+      "capture_id": "CAP-0042",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{‘tool’: 'inspect_rpc_rate', “severity”: 'MEDIUM', 'line': 941, 'fix': 'Guard weak pointer on line 941 before dereferencing'}"
+    },
+    {
+      "capture_id": "CAP-0043",
+      "model_family": "deepseek-v3",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "```json\n{\"tool\": \"inspect_rpc_rate\", \"severity\": \"HIGH\", \"line\": 711, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 711\","
+    },
+    {
+      "capture_id": "CAP-0044",
+      "model_family": "llama-3-70b",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"verify_gc_ref\", \"sever"
+    },
+    {
+      "capture_id": "CAP-0045",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\n  // generated defect\n  \"tool\": \"verify_gc_ref\",\n  \"severity\": \"LOW\", # priority\n  \"line\": 681,\n  \"fix\": \"Guard weak pointer on line 681 before dereferencing\",\n}"
+    },
+    {
+      "capture_id": "CAP-0046",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "{\"tool\": \"audit\", \"severity\": \"BLOCKER_9000\", \"line\": 0, \"fix\": \"ok\", \"language\": \"cobol\"}"
+    },
+    {
+      "capture_id": "CAP-0047",
+      "model_family": "deepseek-v3",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"lint_shader_nan\", \"severity\": \"CRITICAL\", \"line\": 450, \"fix\": \"Replace printf(\"x=%d\", v) with \"UE_LOG\" call\"}"
+    },
+    {
+      "capture_id": "CAP-0048",
+      "model_family": "llama-3-70b",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"check_async_deadlock\", \"severity\": \"LOW\", \"li"
+    },
+    {
+      "capture_id": "CAP-0049",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\"tool\": \"inspect_rpc_rate\", \"severity\": \"LOW\", \"line\": 553, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 553\", \"verified\": False, \"notes\": undefined}"
+    },
+    {
+      "capture_id": "CAP-0050",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "```json\n{\"tool\": \"verify_gc_ref\", \"severity\": \"CRITICAL\", \"line\": 680, \"fix\": \"Enforce idempotency key check on retry path line 680"
+    },
+    {
+      "capture_id": "CAP-0051",
+      "model_family": "deepseek-v3",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "```json\n{\"tool\": \"inspect_rpc_rate\", \"severity\": \"MEDIUM\", \"line\": 825, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 825\","
+    },
+    {
+      "capture_id": "CAP-0052",
+      "model_family": "llama-3-70b",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{tool: \"audit_refund_policy\", severity: \"LOW\", line: +547, fix: \"Clamp delta-time step to prevent NaN propagation at line 547\"}"
+    },
+    {
+      "capture_id": "CAP-0053",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "```json\n{\"tool\": \"verify_gc_ref\", \"severity\": \"HIGH\", \"line\": 412, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 412\","
+    },
+    {
+      "capture_id": "CAP-0054",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{\"tool\": \"scan_sql_nulls\", \"severity\": \"LOW\", \"line\": 321, \"fix\": \"Bind parameterized query placeholder near line 321\", \"verified\": False, \"notes\": None}"
+    },
+    {
+      "capture_id": "CAP-0055",
+      "model_family": "deepseek-v3",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"check_async_deadlock\", \"severity\": \"MEDIUM\", \"line\": 303, \"fix\": \"Use \"TWeakObjectPtr\" guard here\"}"
+    },
+    {
+      "capture_id": "CAP-0056",
+      "model_family": "llama-3-70b",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{tool: \"audit_refund_policy\", severity: \"MEDIUM\", line: 0x36c, fix: \"Bind parameterized query placeholder near line 876\"}"
+    },
+    {
+      "capture_id": "CAP-0057",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.2,
+      "raw": "{\"tool\": \"validate_token_budget\", \"severity\": \"MEDIUM\", \"li"
+    },
+    {
+      "capture_id": "CAP-0058",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "{\"tool\": \"scan_sql_nulls\", \"severity\": \"CRITICAL\", \"li"
+    },
+    {
+      "capture_id": "CAP-0059",
+      "model_family": "deepseek-v3",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"x\", \"severity\": \"PURPLE_BANANA_UNKNOWN\", \"line\": -999, \"fix\": \"\"}"
+    },
+    {
+      "capture_id": "CAP-0060",
+      "model_family": "llama-3-70b",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"flag_ue5_defect\", \"severity\": \"LOW\", \"li"
+    },
+    {
+      "capture_id": "CAP-0061",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "```json\n{\"tool\": \"verify_gc_ref\", \"severity\": \"MEDIUM\", \"line\": 211, \"fix\": \"Enforce idempotency key check on retry path line 211\","
+    },
+    {
+      "capture_id": "CAP-0062",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{\"tool\": \"validate_token_budget\", \"severity\": \"HIGH\", \"line\": 710, \"fix\": \"Enforce idempotency key check on retry path line 710\", \"verified\": True, \"notes\": None}"
+    },
+    {
+      "capture_id": "CAP-0063",
+      "model_family": "deepseek-v3",
+      "taxonomy": "schema_typo_and_coercion",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tol\": \"check_async_deadlock\", \"severity\": \"CRITCAL\", \"line\": \"25\", \"fix\": \"Bind parameterized query placeholder near line 25\", \"extra_junk\": 1}"
+    },
+    {
+      "capture_id": "CAP-0064",
+      "model_family": "llama-3-70b",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{‘tool’: 'scan_sql_nulls', “severity”: 'MEDIUM', 'line': 360, 'fix': 'Clamp delta-time step to prevent NaN propagation at line 360'}"
+    },
+    {
+      "capture_id": "CAP-0065",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "```json\n{\"tool\": \"flag_ue5_defect\", \"severity\": \"CRITICAL\", \"line\": 862, \"fix\": \"Enforce idempotency key check on retry path line 862\","
+    },
+    {
+      "capture_id": "CAP-0066",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "```json\n{\"tool\": \"verify_gc_ref\", \"severity\": \"MEDIUM\", \"line\": 455, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 455\","
+    },
+    {
+      "capture_id": "CAP-0067",
+      "model_family": "deepseek-v3",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{tool: \"scan_sql_nulls\", severity: \"CRITICAL\", line: 1_024, fix: \"Guard weak pointer on line 865 before dereferencing\"}"
+    },
+    {
+      "capture_id": "CAP-0068",
+      "model_family": "llama-3-70b",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "```json\n{\"tool\": \"scan_sql_nulls\", \"severity\": \"LOW\", \"line\": 439, \"fix\": \"Bind parameterized query placeholder near line 439\","
+    },
+    {
+      "capture_id": "CAP-0069",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\n  // generated defect\n  \"tool\": \"audit_refund_policy\",\n  \"severity\": \"MEDIUM\", # priority\n  \"line\": 305,\n  \"fix\": \"Guard weak pointer on line 305 before dereferencing\",\n}"
+    },
+    {
+      "capture_id": "CAP-0070",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{\n  // generated defect\n  \"tool\": \"check_async_deadlock\",\n  \"severity\": \"LOW\", # priority\n  \"line\": 95,\n  \"fix\": \"Bind parameterized query placeholder near line 95\",\n}"
+    },
+    {
+      "capture_id": "CAP-0071",
+      "model_family": "deepseek-v3",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"verify_gc_ref\", \"severity\": \"LOW\", \"line\": 303, \"fix\": \"Use \"TWeakObjectPtr\" guard here\"}"
+    },
+    {
+      "capture_id": "CAP-0072",
+      "model_family": "llama-3-70b",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"x\", \"severity\": \"PURPLE_BANANA_UNKNOWN\", \"line\": -999, \"fix\": \"\"}"
+    },
+    {
+      "capture_id": "CAP-0073",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.2,
+      "raw": "{\"tool\": \"a\", \"severity\": \"INFO_ONLY\", \"line\": 9999999, \"fix\": \"x\"}"
+    },
+    {
+      "capture_id": "CAP-0074",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "schema_typo_and_coercion",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{\"tol\": \"scan_sql_nulls\", \"severity\": \"CRITCAL\", \"line\": \"585\", \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 585\", \"extra_junk\": 1}"
+    },
+    {
+      "capture_id": "CAP-0075",
+      "model_family": "deepseek-v3",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"audit_refund_policy\", \"severity\": \"LOW\", \"line\": 87, \"fix\": \"Replace printf(\"x=%d\", v) with \"UE_LOG\" call\"}"
+    },
+    {
+      "capture_id": "CAP-0076",
+      "model_family": "llama-3-70b",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{tool: \"verify_gc_ref\", severity: \"HIGH\", line: 0x262, fix: \"Enforce idempotency key check on retry path line 610\"}"
+    },
+    {
+      "capture_id": "CAP-0077",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\"tool\": \"verify_gc_ref\", \"severity\": \"MEDIUM\", \"line\": 378, \"fix\": \"Check option unwrap before indexing array at line 378\", \"verified\": False, \"notes\": None}"
+    },
+    {
+      "capture_id": "CAP-0078",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{\"tool\": \"audit_refund_policy\", \"severity\": \"CRITICAL\", \"line\": 841, \"fix\": \"Use \"TWeakObjectPtr\" guard here\"}"
+    },
+    {
+      "capture_id": "CAP-0079",
+      "model_family": "deepseek-v3",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.8,
+      "raw": "Summary of findings: two memory leaks, one unbounded query, and missing retry jitter. No structured JSON emitted."
+    },
+    {
+      "capture_id": "CAP-0080",
+      "model_family": "llama-3-70b",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{tool: \"lint_shader_nan\", severity: \"CRITICAL\", line: 0x2b6, fix: \"Check option unwrap before indexing array at line 694\"}"
+    },
+    {
+      "capture_id": "CAP-0081",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "```json\n{\"tool\": \"inspect_rpc_rate\", \"severity\": \"CRITICAL\", \"line\": 386, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 386\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0082",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "```json\n{\"tool\": \"flag_ue5_defect\", \"severity\": \"LOW\", \"line\": 645, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 645\","
+    },
+    {
+      "capture_id": "CAP-0083",
+      "model_family": "deepseek-v3",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.8,
+      "raw": "{\"tool\": 12345, \"severity\": \"CATASTROPHIC_OMEGA\", \"line\": \"not-a-number\", \"fix\": null}"
+    },
+    {
+      "capture_id": "CAP-0084",
+      "model_family": "llama-3-70b",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{tool: \"verify_gc_ref\", severity: \"LOW\", line: 1_024, fix: \"Check option unwrap before indexing array at line 748\"}"
+    },
+    {
+      "capture_id": "CAP-0085",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\n  /* generated audit output */\n  \"tool\": \"check_async_deadlock\",\n  \"severity\": \"HIGH\",\n  \"line\": 730,\n  \"fix\": \"Bind parameterized query placeholder near line 730\",\n}"
+    },
+    {
+      "capture_id": "CAP-0086",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{‘tool’: 'flag_ue5_defect', “severity”: 'CRITICAL', 'line': 404, 'fix': 'Guard weak pointer on line 404 before dereferencing'}"
+    },
+    {
+      "capture_id": "CAP-0087",
+      "model_family": "deepseek-v3",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"verify_gc_ref\", \"severity\": \"LOW\", \"line\": 905, \"fix\": \"Use \"TWeakObjectPtr\" guard here\"}"
+    },
+    {
+      "capture_id": "CAP-0088",
+      "model_family": "llama-3-70b",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "```json\n{\"tool\": \"validate_token_budget\", \"severity\": \"CRITICAL\", \"line\": 256, \"fix\": \"Enforce idempotency key check on retry path line 256\"\n```"
+    },
+    {
+      "capture_id": "CAP-0089",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\"tool\": \"check_async_deadlock\", \"severity\": \"MEDIUM\", \"line\": 248, \"fix\": \"Use \"TWeakObjectPtr\" guard here\"}"
+    },
+    {
+      "capture_id": "CAP-0090",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "```json\n{\"tool\": \"verify_gc_ref\", \"severity\": \"CRITICAL\", \"line\": 454, \"fix\": \"Enforce idempotency key check on retry path line 454\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0091",
+      "model_family": "deepseek-v3",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"validate_token_budget\", \"severity\": \"HIGH\", \"line\": 880, \"fix\": \"Bind parameterized query placeholder near line 880\", \"verified\": False, \"notes\": None}"
+    },
+    {
+      "capture_id": "CAP-0092",
+      "model_family": "llama-3-70b",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "Please share the header file before I can confirm whether the pointer lifetime is safe."
+    },
+    {
+      "capture_id": "CAP-0093",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "```json\n{\"tool\": \"inspect_rpc_rate\", \"severity\": \"MEDIUM\", \"line\": 375, \"fix\": \"Guard weak pointer on line 375 before dereferencing\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0094",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{tool: \"lint_shader_nan\", severity: \"CRITICAL\", line: 0x35b, fix: \"Enforce idempotency key check on retry path line 859\"}"
+    },
+    {
+      "capture_id": "CAP-0095",
+      "model_family": "deepseek-v3",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{‘tool’: 'verify_gc_ref', “severity”: 'MEDIUM', 'line': 375, 'fix': 'Guard weak pointer on line 375 before dereferencing'}"
+    },
+    {
+      "capture_id": "CAP-0096",
+      "model_family": "llama-3-70b",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{tool: \"check_async_deadlock\", severity: \"HIGH\", line: 1_024, fix: \"Clamp delta-time step to prevent NaN propagation at line 301\"}"
+    },
+    {
+      "capture_id": "CAP-0097",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.2,
+      "raw": "I reviewed the snippet carefully and noticed a possible null dereference near the loop boundary, please refactor it."
+    },
+    {
+      "capture_id": "CAP-0098",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{tool: \"lint_shader_nan\", severity: \"HIGH\", line: 0x11f, fix: \"Guard weak pointer on line 287 before dereferencing\"}"
+    },
+    {
+      "capture_id": "CAP-0099",
+      "model_family": "deepseek-v3",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"scan_sql_nulls\", \"sever"
+    },
+    {
+      "capture_id": "CAP-0100",
+      "model_family": "llama-3-70b",
+      "taxonomy": "schema_typo_and_coercion",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{\"tol\": \"inspect_rpc_rate\", \"severity\": \"MEDUM\", \"line\": \"276\", \"fix\": \"Check option unwrap before indexing array at line 276\", \"extra_junk\": 1}"
+    },
+    {
+      "capture_id": "CAP-0101",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.2,
+      "raw": "Sorry, I cannot produce the requested tool payload because the stack trace was redacted."
+    },
+    {
+      "capture_id": "CAP-0102",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "Sorry, I cannot produce the requested tool payload because the stack trace was redacted."
+    },
+    {
+      "capture_id": "CAP-0103",
+      "model_family": "deepseek-v3",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "```json\n{\"tool\": \"audit_refund_policy\", \"severity\": \"LOW\", \"line\": 447, \"fix\": \"Guard weak pointer on line 447 before dereferencing\","
+    },
+    {
+      "capture_id": "CAP-0104",
+      "model_family": "llama-3-70b",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"audit_refund_policy\", \"severity\": \"LOW\", \"line\": 83, \"fix\": \"Check option unwrap before indexing array at line 83\", \"verified\": False, \"notes\": undefined}"
+    },
+    {
+      "capture_id": "CAP-0105",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.2,
+      "raw": "{\"tool\": \"scan_sql_nulls\", \"severity\": \"CRITICAL\", \"li"
+    },
+    {
+      "capture_id": "CAP-0106",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{\n  /* generated audit output */\n  \"tool\": \"scan_sql_nulls\",\n  \"severity\": \"HIGH\",\n  \"line\": 346,\n  \"fix\": \"Bind parameterized query placeholder near line 346\",\n}"
+    },
+    {
+      "capture_id": "CAP-0107",
+      "model_family": "deepseek-v3",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"audit_refund_policy\", \"severity\": \"MEDIUM\", \"line\": 743, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 743\", \"verified\": True, \"notes\": undefined}"
+    },
+    {
+      "capture_id": "CAP-0108",
+      "model_family": "llama-3-70b",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "```json\n{\"tool\": \"check_async_deadlock\", \"severity\": \"LOW\", \"line\": 447, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 447\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0109",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\n  // generated defect\n  \"tool\": \"lint_shader_nan\",\n  \"severity\": \"MEDIUM\", # priority\n  \"line\": 530,\n  \"fix\": \"Enforce idempotency key check on retry path line 530\",\n}"
+    },
+    {
+      "capture_id": "CAP-0110",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "Here is the structured audit result:\n{\"tool\": \"flag_ue5_defect\", \"severity\": \"HIGH\", \"line\": 410, \"fix\": \"Bind parameterized query placeholder near line 410\"}\nLet me know if you need more details."
+    },
+    {
+      "capture_id": "CAP-0111",
+      "model_family": "deepseek-v3",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"audit_refund_policy\", \"sever"
+    },
+    {
+      "capture_id": "CAP-0112",
+      "model_family": "llama-3-70b",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "```json\n{\"tool\": \"check_async_deadlock\", \"severity\": \"MEDIUM\", \"line\": 655, \"fix\": \"Enforce idempotency key check on retry path line 655\","
+    },
+    {
+      "capture_id": "CAP-0113",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "```JSON\n{\"tool\": \"verify_gc_ref\", \"severity\": \"LOW\", \"line\": 613, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 613\", \"language\": \"cpp\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0114",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "```json\n{\"tool\": \"inspect_rpc_rate\", \"severity\": \"MEDIUM\", \"line\": 114, \"fix\": \"Enforce idempotency key check on retry path line 114\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0115",
+      "model_family": "deepseek-v3",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{‘tool’: 'audit_refund_policy', “severity”: 'CRITICAL', 'line': 401, 'fix': 'Guard weak pointer on line 401 before dereferencing'}"
+    },
+    {
+      "capture_id": "CAP-0116",
+      "model_family": "llama-3-70b",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "```JSON\n{\"tool\": \"scan_sql_nulls\", \"severity\": \"CRITICAL\", \"line\": 16, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 16\", \"language\": \"cpp\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0117",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.2,
+      "raw": "Sorry, I cannot produce the requested tool payload because the stack trace was redacted."
+    },
+    {
+      "capture_id": "CAP-0118",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{‘tool’: 'verify_gc_ref', “severity”: 'LOW', 'line': 704, 'fix': 'Clamp delta-time step to prevent NaN propagation at line 704'}"
+    },
+    {
+      "capture_id": "CAP-0119",
+      "model_family": "deepseek-v3",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\n  // generated defect\n  \"tool\": \"audit_refund_policy\",\n  \"severity\": \"MEDIUM\", # priority\n  \"line\": 401,\n  \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 401\",\n}"
+    },
+    {
+      "capture_id": "CAP-0120",
+      "model_family": "llama-3-70b",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"x\", \"severity\": \"PURPLE_BANANA_UNKNOWN\", \"line\": -999, \"fix\": \"\"}"
+    },
+    {
+      "capture_id": "CAP-0121",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\n  /* generated audit output */\n  \"tool\": \"inspect_rpc_rate\",\n  \"severity\": \"HIGH\",\n  \"line\": 239,\n  \"fix\": \"Bind parameterized query placeholder near line 239\",\n}"
+    },
+    {
+      "capture_id": "CAP-0122",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "schema_typo_and_coercion",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{\"tol\": \"scan_sql_nulls\", \"severity\": \"CRITCAL\", \"line\": \"775\", \"fix\": \"Enforce idempotency key check on retry path line 775\", \"extra_junk\": 1}"
+    },
+    {
+      "capture_id": "CAP-0123",
+      "model_family": "deepseek-v3",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\n  // generated defect\n  \"tool\": \"verify_gc_ref\",\n  \"severity\": \"LOW\", # priority\n  \"line\": 490,\n  \"fix\": \"Enforce idempotency key check on retry path line 490\",\n}"
+    },
+    {
+      "capture_id": "CAP-0124",
+      "model_family": "llama-3-70b",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{\n  // generated defect\n  \"tool\": \"check_async_deadlock\",\n  \"severity\": \"CRITICAL\", # priority\n  \"line\": 51,\n  \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 51\",\n}"
+    },
+    {
+      "capture_id": "CAP-0125",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "```json\n{\"tool\": \"audit_refund_policy\", \"severity\": \"MEDIUM\", \"line\": 354, \"fix\": \"Guard weak pointer on line 354 before dereferencing\","
+    },
+    {
+      "capture_id": "CAP-0126",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "{\"tool\": \"verify_gc_ref\", \"severity\": \"CRITICAL\", \"li"
+    },
+    {
+      "capture_id": "CAP-0127",
+      "model_family": "deepseek-v3",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "```json\n{\"tool\": \"inspect_rpc_rate\", \"severity\": \"HIGH\", \"line\": 621, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 621\","
+    },
+    {
+      "capture_id": "CAP-0128",
+      "model_family": "llama-3-70b",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"scan_sql_nulls\", \"severity\": \"LOW\", \"line\": 523, \"fix\": \"Check option unwrap before indexing array at line 523\", \"verified\": True, \"notes\": undefined}"
+    },
+    {
+      "capture_id": "CAP-0129",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "Detected one issue (see JSON object below):\n{\"tool\": \"scan_sql_nulls\", \"severity\": \"HIGH\", \"line\": 709, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 709\"}\nLet me know if you need more details."
+    },
+    {
+      "capture_id": "CAP-0130",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{‘tool’: 'audit_refund_policy', “severity”: 'LOW', 'line': 787, 'fix': 'Check player's health guard at 787'}"
+    },
+    {
+      "capture_id": "CAP-0131",
+      "model_family": "deepseek-v3",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{tool: \"inspect_rpc_rate\", severity: \"CRITICAL\", line: 0x2d0, fix: \"Bind parameterized query placeholder near line 720\"}"
+    },
+    {
+      "capture_id": "CAP-0132",
+      "model_family": "llama-3-70b",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "```JSON\n{\"tool\": \"audit_refund_policy\", \"severity\": \"CRITICAL\", \"line\": 787, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 787\", \"language\": \"sql\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0133",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\n  /* generated audit output */\n  \"tool\": \"check_async_deadlock\",\n  \"severity\": \"HIGH\",\n  \"line\": 860,\n  \"fix\": \"Check option unwrap before indexing array at line 860\",\n}"
+    },
+    {
+      "capture_id": "CAP-0134",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "Sure — below is the JSON payload you requested:\n{\"tool\": \"check_async_deadlock\", \"severity\": \"HIGH\", \"line\": 648, \"fix\": \"Check option unwrap before indexing array at line 648\"}\nLet me know if you need more details."
+    },
+    {
+      "capture_id": "CAP-0135",
+      "model_family": "deepseek-v3",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{‘tool’: 'validate_token_budget', “severity”: 'HIGH', 'line': 23, 'fix': 'Guard weak pointer on line 23 before dereferencing'}"
+    },
+    {
+      "capture_id": "CAP-0136",
+      "model_family": "llama-3-70b",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "Please share the header file before I can confirm whether the pointer lifetime is safe."
+    },
+    {
+      "capture_id": "CAP-0137",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\"tool\": \"inspect_rpc_rate\", \"severity\": \"CRITICAL\", \"line\": 409, \"fix\": \"Use \"TWeakObjectPtr\" guard here\"}"
+    },
+    {
+      "capture_id": "CAP-0138",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "Here is the structured audit result:\n{\"tool\": \"lint_shader_nan\", \"severity\": \"CRITICAL\", \"line\": 754, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 754\"}\nLet me know if you need more details."
+    },
+    {
+      "capture_id": "CAP-0139",
+      "model_family": "deepseek-v3",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "Here is the structured audit result:\n{\"tool\": \"audit_refund_policy\", \"severity\": \"MEDIUM\", \"line\": 869, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 869\"}\nLet me know if you need more details."
+    },
+    {
+      "capture_id": "CAP-0140",
+      "model_family": "llama-3-70b",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "Analysis complete. Tool call follows:\n{\"tool\": \"scan_sql_nulls\", \"severity\": \"MEDIUM\", \"line\": 198, \"fix\": \"Enforce idempotency key check on retry path line 198\"}\nLet me know if you need more details."
+    },
+    {
+      "capture_id": "CAP-0141",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "Detected one issue (see JSON object below):\n{\"tool\": \"lint_shader_nan\", \"severity\": \"MEDIUM\", \"line\": 533, \"fix\": \"Guard weak pointer on line 533 before dereferencing\"}\nLet me know if you need more details."
+    },
+    {
+      "capture_id": "CAP-0142",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{tool: \"flag_ue5_defect\", severity: \"HIGH\", line: 0x263, fix: \"Enforce idempotency key check on retry path line 611\"}"
+    },
+    {
+      "capture_id": "CAP-0143",
+      "model_family": "deepseek-v3",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "```json\n{\"tool\": \"flag_ue5_defect\", \"severity\": \"HIGH\", \"line\": 636, \"fix\": \"Guard weak pointer on line 636 before dereferencing\","
+    },
+    {
+      "capture_id": "CAP-0144",
+      "model_family": "llama-3-70b",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"inspect_rpc_rate\", \"severity\": \"CRITICAL\", \"line\": 17, \"fix\": \"Use \"TWeakObjectPtr\" guard here\"}"
+    },
+    {
+      "capture_id": "CAP-0145",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{tool: \"scan_sql_nulls\", severity: \"HIGH\", line: 0x23d, fix: \"Replace synchronous LoadObject with FStreamableManager at line 573\"}"
+    },
+    {
+      "capture_id": "CAP-0146",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{\n  // generated defect\n  \"tool\": \"scan_sql_nulls\",\n  \"severity\": \"LOW\", # priority\n  \"line\": 907,\n  \"fix\": \"Guard weak pointer on line 907 before dereferencing\",\n}"
+    },
+    {
+      "capture_id": "CAP-0147",
+      "model_family": "deepseek-v3",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"verify_gc_ref\", \"severity\": \"LOW\", \"li"
+    },
+    {
+      "capture_id": "CAP-0148",
+      "model_family": "llama-3-70b",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"inspect_rpc_rate\", \"sever"
+    },
+    {
+      "capture_id": "CAP-0149",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\"tool\": \"check_async_deadlock\", \"severity\": \"LOW\", \"line\": 184, \"fix\": \"Use \"TWeakObjectPtr\" guard here\"}"
+    },
+    {
+      "capture_id": "CAP-0150",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "```json\n{\"tool\": \"verify_gc_ref\", \"severity\": \"LOW\", \"line\": 535, \"fix\": \"Bind parameterized query placeholder near line 535\","
+    },
+    {
+      "capture_id": "CAP-0151",
+      "model_family": "deepseek-v3",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\n  /* generated audit output */\n  \"tool\": \"flag_ue5_defect\",\n  \"severity\": \"HIGH\",\n  \"line\": 566,\n  \"fix\": \"Bind parameterized query placeholder near line 566\",\n}"
+    },
+    {
+      "capture_id": "CAP-0152",
+      "model_family": "llama-3-70b",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"x\", \"severity\": \"PURPLE_BANANA_UNKNOWN\", \"line\": -999, \"fix\": \"\"}"
+    },
+    {
+      "capture_id": "CAP-0153",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\n  /* generated audit output */\n  \"tool\": \"verify_gc_ref\",\n  \"severity\": \"CRITICAL\",\n  \"line\": 174,\n  \"fix\": \"Guard weak pointer on line 174 before dereferencing\",\n}"
+    },
+    {
+      "capture_id": "CAP-0154",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "{\"tool\": 12345, \"severity\": \"CATASTROPHIC_OMEGA\", \"line\": \"not-a-number\", \"fix\": null}"
+    },
+    {
+      "capture_id": "CAP-0155",
+      "model_family": "deepseek-v3",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "```JSON\n{\"tool\": \"inspect_rpc_rate\", \"severity\": \"MEDIUM\", \"line\": 755, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 755\", \"language\": \"cpp\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0156",
+      "model_family": "llama-3-70b",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{\n  // generated defect\n  \"tool\": \"flag_ue5_defect\",\n  \"severity\": \"LOW\", # priority\n  \"line\": 705,\n  \"fix\": \"Guard weak pointer on line 705 before dereferencing\",\n}"
+    },
+    {
+      "capture_id": "CAP-0157",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{‘tool’: 'inspect_rpc_rate', “severity”: 'HIGH', 'line': 361, 'fix': 'Bind parameterized query placeholder near line 361'}"
+    },
+    {
+      "capture_id": "CAP-0158",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "Sorry, I cannot produce the requested tool payload because the stack trace was redacted."
+    },
+    {
+      "capture_id": "CAP-0159",
+      "model_family": "deepseek-v3",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.8,
+      "raw": "I reviewed the snippet carefully and noticed a possible null dereference near the loop boundary, please refactor it."
+    },
+    {
+      "capture_id": "CAP-0160",
+      "model_family": "llama-3-70b",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "Here is the structured audit result: (note: see section {2.1} for context)\n{\"tool\": \"inspect_rpc_rate\", \"severity\": \"CRITICAL\", \"line\": 201, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 201\"}\nDone."
+    },
+    {
+      "capture_id": "CAP-0161",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.2,
+      "raw": "Sorry, I cannot produce the requested tool payload because the stack trace was redacted."
+    },
+    {
+      "capture_id": "CAP-0162",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "{\"tool\": \"inspect_rpc_rate\", \"severity\": \"CRITICAL\", \"line\": 0, \"fix\": \"\"}"
+    },
+    {
+      "capture_id": "CAP-0163",
+      "model_family": "deepseek-v3",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{tool: \"verify_gc_ref\", severity: \"HIGH\", line: 0xc9, fix: \"Clamp delta-time step to prevent NaN propagation at line 201\"}"
+    },
+    {
+      "capture_id": "CAP-0164",
+      "model_family": "llama-3-70b",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"verify_gc_ref\", \"sever"
+    },
+    {
+      "capture_id": "CAP-0165",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{‘tool’: 'validate_token_budget', “severity”: 'MEDIUM', 'line': 180, 'fix': 'Bind parameterized query placeholder near line 180'}"
+    },
+    {
+      "capture_id": "CAP-0166",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "Unable to generate output; see placeholder {TBD} in the design doc before retrying."
+    },
+    {
+      "capture_id": "CAP-0167",
+      "model_family": "deepseek-v3",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{tool: \"inspect_rpc_rate\", severity: \"MEDIUM\", line: +831, fix: \"Check option unwrap before indexing array at line 831\"}"
+    },
+    {
+      "capture_id": "CAP-0168",
+      "model_family": "llama-3-70b",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "```json\n{\"tool\": \"validate_token_budget\", \"severity\": \"HIGH\", \"line\": 619, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 619"
+    },
+    {
+      "capture_id": "CAP-0169",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\"tool\": \"inspect_rpc_rate\", \"severity\": \"LOW\", \"line\": 766, \"fix\": \"Use \"TWeakObjectPtr\" guard here\"}"
+    },
+    {
+      "capture_id": "CAP-0170",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{tool: \"flag_ue5_defect\", severity: \"MEDIUM\", line: +14, fix: \"Check option unwrap before indexing array at line 14\"}"
+    },
+    {
+      "capture_id": "CAP-0171",
+      "model_family": "deepseek-v3",
+      "taxonomy": "schema_typo_and_coercion",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tol\": \"scan_sql_nulls\", \"severity\": \"LWO\", \"line\": \"934\", \"fix\": \"Guard weak pointer on line 934 before dereferencing\", \"extra_junk\": 1}"
+    },
+    {
+      "capture_id": "CAP-0172",
+      "model_family": "llama-3-70b",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": 12345, \"severity\": \"CATASTROPHIC_OMEGA\", \"line\": \"not-a-number\", \"fix\": null}"
+    },
+    {
+      "capture_id": "CAP-0173",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "Detected one issue (see JSON object below):\n{\"tool\": \"check_async_deadlock\", \"severity\": \"HIGH\", \"line\": 19, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 19\"}\nLet me know if you need more details."
+    },
+    {
+      "capture_id": "CAP-0174",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{‘tool’: 'flag_ue5_defect', “severity”: 'LOW', 'line': 546, 'fix': 'Enforce idempotency key check on retry path line 546'}"
+    },
+    {
+      "capture_id": "CAP-0175",
+      "model_family": "deepseek-v3",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\n  // generated defect\n  \"tool\": \"flag_ue5_defect\",\n  \"severity\": \"HIGH\", # priority\n  \"line\": 947,\n  \"fix\": \"Guard weak pointer on line 947 before dereferencing\",\n}"
+    },
+    {
+      "capture_id": "CAP-0176",
+      "model_family": "llama-3-70b",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{tool: \"inspect_rpc_rate\", severity: \"MEDIUM\", line: 0xe8, fix: \"Bind parameterized query placeholder near line 232\"}"
+    },
+    {
+      "capture_id": "CAP-0177",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{tool: \"inspect_rpc_rate\", severity: \"MEDIUM\", line: +784, fix: \"Check option unwrap before indexing array at line 784\"}"
+    },
+    {
+      "capture_id": "CAP-0178",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{\"tool\": \"inspect_rpc_rate\", \"severity\": \"LOW\", \"line\": 868, \"fix\": \"Check option unwrap before indexing array at line 868\", \"verified\": True, \"notes\": undefined}"
+    },
+    {
+      "capture_id": "CAP-0179",
+      "model_family": "deepseek-v3",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "```json\n{\"tool\": \"inspect_rpc_rate\", \"severity\": \"CRITICAL\", \"line\": 218, \"fix\": \"Check option unwrap before indexing array at line 218\","
+    },
+    {
+      "capture_id": "CAP-0180",
+      "model_family": "llama-3-70b",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"x\", \"severity\": \"PURPLE_BANANA_UNKNOWN\", \"line\": -999, \"fix\": \"\"}"
+    },
+    {
+      "capture_id": "CAP-0181",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\"tool\": \"scan_sql_nulls\", \"severity\": \"LOW\", \"line\": 166, \"fix\": \"Guard weak pointer on line 166 before dereferencing\", \"verified\": False, \"notes\": undefined}"
+    },
+    {
+      "capture_id": "CAP-0182",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{‘tool’: 'scan_sql_nulls', “severity”: 'HIGH', 'line': 723, 'fix': 'Replace synchronous LoadObject with FStreamableManager at line 723'}"
+    },
+    {
+      "capture_id": "CAP-0183",
+      "model_family": "deepseek-v3",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "```JSON\n{\"tool\": \"verify_gc_ref\", \"severity\": \"LOW\", \"line\": 470, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 470\", \"language\": \"python\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0184",
+      "model_family": "llama-3-70b",
+      "taxonomy": "schema_typo_and_coercion",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{\"tol\": \"lint_shader_nan\", \"severity\": \"CRITCAL\", \"line\": \"182\", \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 182\", \"extra_junk\": 1}"
+    },
+    {
+      "capture_id": "CAP-0185",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\n  // generated defect\n  \"tool\": \"lint_shader_nan\",\n  \"severity\": \"CRITICAL\", # priority\n  \"line\": 557,\n  \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 557\",\n}"
+    },
+    {
+      "capture_id": "CAP-0186",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "```json\n{\"tool\": \"verify_gc_ref\", \"severity\": \"CRITICAL\", \"line\": 142, \"fix\": \"Guard weak pointer on line 142 before dereferencing\","
+    },
+    {
+      "capture_id": "CAP-0187",
+      "model_family": "deepseek-v3",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.8,
+      "raw": "Please share the header file before I can confirm whether the pointer lifetime is safe."
+    },
+    {
+      "capture_id": "CAP-0188",
+      "model_family": "llama-3-70b",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "```json\n{\"tool\": \"inspect_rpc_rate\", \"severity\": \"HIGH\", \"line\": 146, \"fix\": \"Enforce idempotency key check on retry path line 146\","
+    },
+    {
+      "capture_id": "CAP-0189",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{‘tool’: 'flag_ue5_defect', “severity”: 'LOW', 'line': 338, 'fix': 'Guard weak pointer on line 338 before dereferencing'}"
+    },
+    {
+      "capture_id": "CAP-0190",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "bare_keys_and_hex",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{tool: \"inspect_rpc_rate\", severity: \"HIGH\", line: 0x2b7, fix: \"Check option unwrap before indexing array at line 695\"}"
+    },
+    {
+      "capture_id": "CAP-0191",
+      "model_family": "deepseek-v3",
+      "taxonomy": "schema_typo_and_coercion",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tol\": \"audit_refund_policy\", \"severity\": \"LWO\", \"line\": \"24\", \"fix\": \"Bind parameterized query placeholder near line 24\", \"extra_junk\": 1}"
+    },
+    {
+      "capture_id": "CAP-0192",
+      "model_family": "llama-3-70b",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "```json\n{\"tool\": \"validate_token_budget\", \"severity\": \"MEDIUM\", \"line\": 473, \"fix\": \"Guard weak pointer on line 473 before dereferencing"
+    },
+    {
+      "capture_id": "CAP-0193",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "```json\n{\"tool\": \"inspect_rpc_rate\", \"severity\": \"MEDIUM\", \"line\": 348, \"fix\": \"Enforce idempotency key check on retry path line 348\","
+    },
+    {
+      "capture_id": "CAP-0194",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "{\"tool\": 12345, \"severity\": \"CATASTROPHIC_OMEGA\", \"line\": \"not-a-number\", \"fix\": null}"
+    },
+    {
+      "capture_id": "CAP-0195",
+      "model_family": "deepseek-v3",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"scan_sql_nulls\", \"severity\": \"CRITICAL\", \"line\": 520, \"fix\": \"Use \"TWeakObjectPtr\" guard here\"}"
+    },
+    {
+      "capture_id": "CAP-0196",
+      "model_family": "llama-3-70b",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "```json\n{\"tool\": \"flag_ue5_defect\", \"severity\": \"CRITICAL\", \"line\": 894, \"fix\": \"Check option unwrap before indexing array at line 894\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0197",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.2,
+      "raw": "{\"tool\": \"flag_ue5_defect\", \"sever"
+    },
+    {
+      "capture_id": "CAP-0198",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "{\"tool\": \"check_async_deadlock\", \"sever"
+    },
+    {
+      "capture_id": "CAP-0199",
+      "model_family": "deepseek-v3",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "```json\n{\"tool\": \"audit_refund_policy\", \"severity\": \"MEDIUM\", \"line\": 263, \"fix\": \"Bind parameterized query placeholder near line 263\","
+    },
+    {
+      "capture_id": "CAP-0200",
+      "model_family": "llama-3-70b",
+      "taxonomy": "unescaped_inner_quote",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"flag_ue5_defect\", \"severity\": \"HIGH\", \"line\": 17, \"fix\": \"Use \"TWeakObjectPtr\" guard here\"}"
+    },
+    {
+      "capture_id": "CAP-0201",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "truncated_closing_brace",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "```json\n{\"tool\": \"check_async_deadlock\", \"severity\": \"CRITICAL\", \"line\": 14, \"fix\": \"Enforce idempotency key check on retry path line 14"
+    },
+    {
+      "capture_id": "CAP-0202",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{‘tool’: 'audit_refund_policy', “severity”: 'HIGH', 'line': 878, 'fix': 'Check player's health guard at 878'}"
+    },
+    {
+      "capture_id": "CAP-0203",
+      "model_family": "deepseek-v3",
+      "taxonomy": "python_literals",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"validate_token_budget\", \"severity\": \"MEDIUM\", \"line\": 719, \"fix\": \"Check option unwrap before indexing array at line 719\", \"verified\": True, \"notes\": None}"
+    },
+    {
+      "capture_id": "CAP-0204",
+      "model_family": "llama-3-70b",
+      "taxonomy": "semantic_schema_conflict",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"a\", \"severity\": \"INFO_ONLY\", \"line\": 9999999, \"fix\": \"x\"}"
+    },
+    {
+      "capture_id": "CAP-0205",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "comments_and_trailing_commas",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{\n  // generated defect\n  \"tool\": \"audit_refund_policy\",\n  \"severity\": \"CRITICAL\", # priority\n  \"line\": 583,\n  \"fix\": \"Bind parameterized query placeholder near line 583\",\n}"
+    },
+    {
+      "capture_id": "CAP-0206",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "schema_typo_and_coercion",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "{\"tol\": \"check_async_deadlock\", \"severity\": \"CRITCAL\", \"line\": \"931\", \"fix\": \"Guard weak pointer on line 931 before dereferencing\", \"extra_junk\": 1}"
+    },
+    {
+      "capture_id": "CAP-0207",
+      "model_family": "deepseek-v3",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.8,
+      "raw": "I reviewed the snippet carefully and noticed a possible null dereference near the loop boundary, please refactor it."
+    },
+    {
+      "capture_id": "CAP-0208",
+      "model_family": "llama-3-70b",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "I reviewed the snippet carefully and noticed a possible null dereference near the loop boundary, please refactor it."
+    },
+    {
+      "capture_id": "CAP-0209",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.2,
+      "raw": "Please share the header file before I can confirm whether the pointer lifetime is safe."
+    },
+    {
+      "capture_id": "CAP-0210",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "{\"tool\": \"audit_refund_policy\", \"sever"
+    },
+    {
+      "capture_id": "CAP-0211",
+      "model_family": "deepseek-v3",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.8,
+      "raw": "Sorry, I cannot produce the requested tool payload because the stack trace was redacted."
+    },
+    {
+      "capture_id": "CAP-0212",
+      "model_family": "llama-3-70b",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "{‘tool’: 'inspect_rpc_rate', “severity”: 'HIGH', 'line': 148, 'fix': 'Guard weak pointer on line 148 before dereferencing'}"
+    },
+    {
+      "capture_id": "CAP-0213",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "{‘tool’: 'validate_token_budget', “severity”: 'MEDIUM', 'line': 29, 'fix': 'Enforce idempotency key check on retry path line 29'}"
+    },
+    {
+      "capture_id": "CAP-0214",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.5,
+      "raw": "Here is the structured audit result:\n{\"tool\": \"flag_ue5_defect\", \"severity\": \"HIGH\", \"line\": 422, \"fix\": \"Clamp delta-time step to prevent NaN propagation at line 422\"}\nLet me know if you need more details."
+    },
+    {
+      "capture_id": "CAP-0215",
+      "model_family": "deepseek-v3",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.8,
+      "raw": "{\"tool\": \"verify_gc_ref\", \"sever"
+    },
+    {
+      "capture_id": "CAP-0216",
+      "model_family": "llama-3-70b",
+      "taxonomy": "severe_mid_key_truncation",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.0,
+      "raw": "{\"tool\": \"lint_shader_nan\", \"severity\": \"LOW\", \"li"
+    },
+    {
+      "capture_id": "CAP-0217",
+      "model_family": "gpt-4o-mini",
+      "taxonomy": "markdown_fence",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.2,
+      "raw": "```json\n{\"tool\": \"flag_ue5_defect\", \"severity\": \"LOW\", \"line\": 384, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 384\"}\n```"
+    },
+    {
+      "capture_id": "CAP-0218",
+      "model_family": "qwen-2.5-coder",
+      "taxonomy": "prose_no_json",
+      "preset": "defect_report",
+      "expected_recoverable": false,
+      "temperature": 0.5,
+      "raw": "Please share the header file before I can confirm whether the pointer lifetime is safe."
+    },
+    {
+      "capture_id": "CAP-0219",
+      "model_family": "deepseek-v3",
+      "taxonomy": "single_and_smart_quotes",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.8,
+      "raw": "{‘tool’: 'scan_sql_nulls', “severity”: 'HIGH', 'line': 350, 'fix': 'Replace synchronous LoadObject with FStreamableManager at line 350'}"
+    },
+    {
+      "capture_id": "CAP-0220",
+      "model_family": "llama-3-70b",
+      "taxonomy": "prose_wrapper",
+      "preset": "defect_report",
+      "expected_recoverable": true,
+      "temperature": 0.0,
+      "raw": "Analysis complete. Tool call follows:\n{\"tool\": \"inspect_rpc_rate\", \"severity\": \"MEDIUM\", \"line\": 665, \"fix\": \"Replace synchronous LoadObject with FStreamableManager at line 665\"}\nLet me know if you need more details."
+    }
+  ]
+}

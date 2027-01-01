@@ -1,0 +1,133 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: json-healer
+  labels:
+    app.kubernetes.io/name: json-schema-self-healer
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: json-healer-api
+  namespace: json-healer
+  labels:
+    app: json-healer-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: json-healer-api
+  template:
+    metadata:
+      labels:
+        app: json-healer-api
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "8002"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+        - name: api
+          image: ghcr.io/tanzeelsk07/json-schema-self-healer:3.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8002
+          env:
+            - name: APP_ENV
+              value: production
+            - name: LOG_FORMAT
+              value: json
+            - name: LOG_LEVEL
+              value: INFO
+            - name: MAX_NEST_DEPTH
+              value: "64"
+            - name: DEFAULT_POLICY
+              value: strict
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8002
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8002
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: json-healer-api
+  namespace: json-healer
+spec:
+  selector:
+    app: json-healer-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8002
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: json-healer-api
+  namespace: json-healer
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: json-healer-api
+  minReplicas: 2
+  maxReplicas: 12
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: json-healer-api
+  namespace: json-healer
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: json-healer-api
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: json-healer-api-netpol
+  namespace: json-healer
+spec:
+  podSelector:
+    matchLabels:
+      app: json-healer-api
+  policyTypes: ["Ingress"]
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8002

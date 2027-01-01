@@ -1,0 +1,188 @@
+{
+  "$defs": {
+    "HealingPolicy": {
+      "enum": [
+        "strict",
+        "permissive"
+      ],
+      "title": "HealingPolicy",
+      "type": "string"
+    },
+    "RepairStepSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "path": {
+          "default": "$",
+          "title": "Path",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "step",
+        "stage",
+        "kind",
+        "message",
+        "confidence"
+      ],
+      "title": "RepairStepSchema",
+      "type": "object"
+    },
+    "UnrecoverableDiagnosticSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "default": "ERROR",
+          "title": "Severity",
+          "type": "string"
+        },
+        "line": {
+          "default": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "column": {
+          "default": 1,
+          "title": "Column",
+          "type": "integer"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "recoverable": {
+          "default": false,
+          "title": "Recoverable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "UnrecoverableDiagnosticSchema",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ok": {
+      "title": "Ok",
+      "type": "boolean"
+    },
+    "status": {
+      "title": "Status",
+      "type": "string"
+    },
+    "policy": {
+      "$ref": "#/$defs/HealingPolicy"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "repairs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Repairs",
+      "type": "array"
+    },
+    "trace": {
+      "items": {
+        "$ref": "#/$defs/RepairStepSchema"
+      },
+      "title": "Trace",
+      "type": "array"
+    },
+    "parse_error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parse Error"
+    },
+    "diagnostics": {
+      "items": {
+        "$ref": "#/$defs/UnrecoverableDiagnosticSchema"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "schema_errors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Schema Errors",
+      "type": "array"
+    },
+    "parsed": {
+      "default": null,
+      "title": "Parsed"
+    },
+    "repaired_text": {
+      "default": "",
+      "title": "Repaired Text",
+      "type": "string"
+    },
+    "diff": {
+      "default": "",
+      "title": "Diff",
+      "type": "string"
+    },
+    "patch": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Patch",
+      "type": "array"
+    },
+    "processing_ms": {
+      "default": 0.0,
+      "title": "Processing Ms",
+      "type": "number"
+    }
+  },
+  "required": [
+    "ok",
+    "status",
+    "policy",
+    "confidence",
+    "repairs"
+  ],
+  "title": "HealResponse",
+  "type": "object"
+}

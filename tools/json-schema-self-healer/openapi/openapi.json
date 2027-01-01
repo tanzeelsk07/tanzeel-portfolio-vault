@@ -1,0 +1,913 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "json-schema-self-healer API",
+    "description": "Deterministic fault-tolerant LLM JSON lexer, recursive-descent parser, JSON Schema Draft 2020-12 healer, RFC 6902 patch emitter, and coding-AI tool-call pass@k evaluator.",
+    "contact": {
+      "name": "json-schema-self-healer maintainers"
+    },
+    "license": {
+      "name": "MIT"
+    },
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Service liveness and readiness check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Prometheus OpenMetrics scrape endpoint",
+        "operationId": "metrics_endpoint_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/heal": {
+      "post": {
+        "tags": [
+          "healing"
+        ],
+        "summary": "Repair a single malformed LLM JSON payload",
+        "operationId": "heal_single_v1_heal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HealRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/heal/batch": {
+      "post": {
+        "tags": [
+          "healing"
+        ],
+        "summary": "Repair up to 5,000 payloads in one batch",
+        "operationId": "heal_batch_v1_heal_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchHealRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchHealResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/validate": {
+      "post": {
+        "tags": [
+          "healing"
+        ],
+        "summary": "Validate parsed JSON against Draft 2020-12 schema",
+        "operationId": "validate_payload_v1_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/eval/coding": {
+      "post": {
+        "tags": [
+          "coding-eval"
+        ],
+        "summary": "Score LLM tool-call candidates (pass@k & taxonomy)",
+        "operationId": "eval_coding_batch_v1_eval_coding_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodingEvalBatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodingEvalBatchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/presets": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "List built-in JSON Schema Draft 2020-12 presets",
+        "operationId": "presets_index_v1_presets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "object",
+                  "title": "Response Presets Index V1 Presets Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/presets/{preset_name}": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Retrieve a single preset JSON Schema",
+        "operationId": "preset_detail_v1_presets__preset_name__get",
+        "parameters": [
+          {
+            "name": "preset_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Preset Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Preset Detail V1 Presets  Preset Name  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/taxonomies": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "List the 12 adversarial corruption taxonomies",
+        "operationId": "taxonomies_index_v1_taxonomies_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Taxonomies Index V1 Taxonomies Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BatchHealRequest": {
+        "properties": {
+          "payloads": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "minItems": 1,
+            "title": "Payloads"
+          },
+          "schema": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/HealingPolicy",
+            "default": "strict"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "payloads"
+        ],
+        "title": "BatchHealRequest"
+      },
+      "BatchHealResponse": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "valid": {
+            "type": "integer",
+            "title": "Valid"
+          },
+          "repaired": {
+            "type": "integer",
+            "title": "Repaired"
+          },
+          "unrecoverable": {
+            "type": "integer",
+            "title": "Unrecoverable"
+          },
+          "schema_invalid": {
+            "type": "integer",
+            "title": "Schema Invalid"
+          },
+          "avg_confidence": {
+            "type": "number",
+            "title": "Avg Confidence"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/HealResponse"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "total",
+          "valid",
+          "repaired",
+          "unrecoverable",
+          "schema_invalid",
+          "avg_confidence",
+          "results"
+        ],
+        "title": "BatchHealResponse"
+      },
+      "CodingEvalBatchRequest": {
+        "properties": {
+          "samples": {
+            "items": {
+              "$ref": "#/components/schemas/CodingEvalSampleSchema"
+            },
+            "type": "array",
+            "maxItems": 2000,
+            "minItems": 1,
+            "title": "Samples"
+          },
+          "k_values": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "K Values"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "samples"
+        ],
+        "title": "CodingEvalBatchRequest"
+      },
+      "CodingEvalBatchResponse": {
+        "properties": {
+          "total_samples": {
+            "type": "integer",
+            "title": "Total Samples"
+          },
+          "overall_pass_at_k": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Overall Pass At K"
+          },
+          "raw_pass_at_k": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Raw Pass At K"
+          },
+          "taxonomy_breakdown": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Taxonomy Breakdown"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/CodingEvalSampleResult"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "total_samples",
+          "overall_pass_at_k",
+          "raw_pass_at_k",
+          "taxonomy_breakdown",
+          "results"
+        ],
+        "title": "CodingEvalBatchResponse"
+      },
+      "CodingEvalSampleResult": {
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "title": "Sample Id"
+          },
+          "preset": {
+            "type": "string",
+            "title": "Preset"
+          },
+          "taxonomy": {
+            "type": "string",
+            "title": "Taxonomy"
+          },
+          "n_candidates": {
+            "type": "integer",
+            "title": "N Candidates"
+          },
+          "n_valid": {
+            "type": "integer",
+            "title": "N Valid"
+          },
+          "raw_valid_count": {
+            "type": "integer",
+            "title": "Raw Valid Count"
+          },
+          "best_confidence": {
+            "type": "number",
+            "title": "Best Confidence"
+          },
+          "pass_at_k": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Pass At K"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sample_id",
+          "preset",
+          "taxonomy",
+          "n_candidates",
+          "n_valid",
+          "raw_valid_count",
+          "best_confidence",
+          "pass_at_k"
+        ],
+        "title": "CodingEvalSampleResult"
+      },
+      "CodingEvalSampleSchema": {
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "title": "Sample Id"
+          },
+          "preset": {
+            "type": "string",
+            "title": "Preset",
+            "default": "defect_report"
+          },
+          "taxonomy": {
+            "type": "string",
+            "title": "Taxonomy",
+            "default": "unknown"
+          },
+          "candidates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Candidates"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/HealingPolicy",
+            "default": "strict"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sample_id",
+          "candidates"
+        ],
+        "title": "CodingEvalSampleSchema"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealRequest": {
+        "properties": {
+          "raw": {
+            "type": "string",
+            "maxLength": 2000000,
+            "title": "Raw"
+          },
+          "schema": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/HealingPolicy",
+            "default": "strict"
+          },
+          "include_diff": {
+            "type": "boolean",
+            "title": "Include Diff",
+            "default": true
+          },
+          "include_patch": {
+            "type": "boolean",
+            "title": "Include Patch",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "raw"
+        ],
+        "title": "HealRequest"
+      },
+      "HealResponse": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/HealingPolicy"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "repairs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Repairs"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/RepairStepSchema"
+            },
+            "type": "array",
+            "title": "Trace"
+          },
+          "parse_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parse Error"
+          },
+          "diagnostics": {
+            "items": {
+              "$ref": "#/components/schemas/UnrecoverableDiagnosticSchema"
+            },
+            "type": "array",
+            "title": "Diagnostics"
+          },
+          "schema_errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Schema Errors"
+          },
+          "parsed": {
+            "title": "Parsed"
+          },
+          "repaired_text": {
+            "type": "string",
+            "title": "Repaired Text",
+            "default": ""
+          },
+          "diff": {
+            "type": "string",
+            "title": "Diff",
+            "default": ""
+          },
+          "patch": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Patch"
+          },
+          "processing_ms": {
+            "type": "number",
+            "title": "Processing Ms",
+            "default": 0.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ok",
+          "status",
+          "policy",
+          "confidence",
+          "repairs"
+        ],
+        "title": "HealResponse"
+      },
+      "HealingPolicy": {
+        "type": "string",
+        "enum": [
+          "strict",
+          "permissive"
+        ],
+        "title": "HealingPolicy"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "checks": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Checks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version",
+          "checks"
+        ],
+        "title": "HealthResponse"
+      },
+      "RepairStepSchema": {
+        "properties": {
+          "step": {
+            "type": "integer",
+            "title": "Step"
+          },
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path",
+            "default": "$"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "step",
+          "stage",
+          "kind",
+          "message",
+          "confidence"
+        ],
+        "title": "RepairStepSchema"
+      },
+      "UnrecoverableDiagnosticSchema": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity",
+            "default": "ERROR"
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line",
+            "default": 1
+          },
+          "column": {
+            "type": "integer",
+            "title": "Column",
+            "default": 1
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "recoverable": {
+            "type": "boolean",
+            "title": "Recoverable",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "UnrecoverableDiagnosticSchema"
+      },
+      "ValidateRequest": {
+        "properties": {
+          "data": {
+            "title": "Data"
+          },
+          "schema": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Schema"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "data",
+          "schema"
+        ],
+        "title": "ValidateRequest"
+      },
+      "ValidateResponse": {
+        "properties": {
+          "valid": {
+            "type": "boolean",
+            "title": "Valid"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Errors"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "valid",
+          "errors"
+        ],
+        "title": "ValidateResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

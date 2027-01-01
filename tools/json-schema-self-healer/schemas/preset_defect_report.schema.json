@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Coding AI Defect Report",
+  "type": "object",
+  "required": [
+    "tool",
+    "severity",
+    "line",
+    "fix"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "tool": {
+      "type": "string",
+      "minLength": 2,
+      "default": "static_check"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "default": "MEDIUM"
+    },
+    "line": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 1
+    },
+    "fix": {
+      "type": "string",
+      "minLength": 3,
+      "default": "Review flagged line"
+    },
+    "verified": {
+      "type": "boolean",
+      "default": false
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "python",
+        "sql",
+        "cpp",
+        "verse",
+        "json"
+      ],
+      "default": "python"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    }
+  }
+}

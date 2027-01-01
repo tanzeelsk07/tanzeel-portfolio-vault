@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "C++ Patch Proposal Envelope",
+  "type": "object",
+  "required": [
+    "file_path",
+    "bug_class",
+    "severity",
+    "patch_diff"
+  ],
+  "properties": {
+    "file_path": {
+      "type": "string",
+      "minLength": 3
+    },
+    "bug_class": {
+      "type": "string",
+      "enum": [
+        "GC_DANGLING_PTR",
+        "ANIM_THREAD_RACE",
+        "SYNC_LOAD_HITCH",
+        "RPC_FLOOD",
+        "NULL_DEREF"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ]
+    },
+    "patch_diff": {
+      "type": "string",
+      "minLength": 5
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  }
+}

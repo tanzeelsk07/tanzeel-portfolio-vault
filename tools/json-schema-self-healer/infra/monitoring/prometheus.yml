@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - prometheus-rules.yaml
+
+scrape_configs:
+  - job_name: json-schema-self-healer
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["json-healer-api:8002"]

@@ -1,0 +1,46 @@
+{
+  "$defs": {
+    "HealingPolicy": {
+      "enum": [
+        "strict",
+        "permissive"
+      ],
+      "title": "HealingPolicy",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "payloads": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5000,
+      "minItems": 1,
+      "title": "Payloads",
+      "type": "array"
+    },
+    "schema": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Schema"
+    },
+    "policy": {
+      "$ref": "#/$defs/HealingPolicy",
+      "default": "strict"
+    }
+  },
+  "required": [
+    "payloads"
+  ],
+  "title": "BatchHealRequest",
+  "type": "object"
+}

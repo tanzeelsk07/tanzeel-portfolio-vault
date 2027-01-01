@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "CodingEvalSampleResult": {
+      "additionalProperties": false,
+      "properties": {
+        "sample_id": {
+          "title": "Sample Id",
+          "type": "string"
+        },
+        "preset": {
+          "title": "Preset",
+          "type": "string"
+        },
+        "taxonomy": {
+          "title": "Taxonomy",
+          "type": "string"
+        },
+        "n_candidates": {
+          "title": "N Candidates",
+          "type": "integer"
+        },
+        "n_valid": {
+          "title": "N Valid",
+          "type": "integer"
+        },
+        "raw_valid_count": {
+          "title": "Raw Valid Count",
+          "type": "integer"
+        },
+        "best_confidence": {
+          "title": "Best Confidence",
+          "type": "number"
+        },
+        "pass_at_k": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Pass At K",
+          "type": "object"
+        }
+      },
+      "required": [
+        "sample_id",
+        "preset",
+        "taxonomy",
+        "n_candidates",
+        "n_valid",
+        "raw_valid_count",
+        "best_confidence",
+        "pass_at_k"
+      ],
+      "title": "CodingEvalSampleResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "total_samples": {
+      "title": "Total Samples",
+      "type": "integer"
+    },
+    "overall_pass_at_k": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Overall Pass At K",
+      "type": "object"
+    },
+    "raw_pass_at_k": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Raw Pass At K",
+      "type": "object"
+    },
+    "taxonomy_breakdown": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "type": "object"
+      },
+      "title": "Taxonomy Breakdown",
+      "type": "object"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/CodingEvalSampleResult"
+      },
+      "title": "Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "total_samples",
+    "overall_pass_at_k",
+    "raw_pass_at_k",
+    "taxonomy_breakdown",
+    "results"
+  ],
+  "title": "CodingEvalBatchResponse",
+  "type": "object"
+}

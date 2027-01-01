@@ -1,0 +1,36 @@
+{
+  "title": "json-schema-self-healer Operations",
+  "schemaVersion": 39,
+  "tags": ["llm", "json-schema", "fastapi"],
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Request Throughput (req/s)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum by (route, status) (rate(healer_http_requests_total[1m]))", "legendFormat": "{{route}} {{status}}" }]
+    },
+    {
+      "id": 2,
+      "title": "Heal Outcomes by Policy",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "expr": "sum by (policy, outcome) (rate(healer_outcomes_total[5m]))", "legendFormat": "{{policy}} · {{outcome}}" }]
+    },
+    {
+      "id": 3,
+      "title": "Mean /v1/heal Latency (ms)",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 8 },
+      "targets": [{ "expr": "1000 * sum(rate(healer_http_request_duration_seconds_sum{route='/v1/heal'}[5m])) / clamp_min(sum(rate(healer_http_request_duration_seconds_count{route='/v1/heal'}[5m])), 1)" }]
+    },
+    {
+      "id": 4,
+      "title": "Top Repair Operations",
+      "type": "bargauge",
+      "gridPos": { "h": 6, "w": 16, "x": 8, "y": 8 },
+      "targets": [{ "expr": "topk(10, sum by (kind) (rate(healer_repairs_total[5m])))", "legendFormat": "{{kind}}" }]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "version": "3.0.0",
+  "description": "Curated edge-case regression suite covering URLs, Unicode scripts, RFC 6901 escapes, nested schemas, and streaming cutoffs.",
+  "cases": [
+    {
+      "id": "REG-001",
+      "label": "URL containing double slash must not be stripped as comment",
+      "preset": "defect_report",
+      "policy": "strict",
+      "expect_ok": true,
+      "raw": "{\"tool\": \"link_check\", \"severity\": \"LOW\", \"line\": 12, \"fix\": \"See https://docs.example.org/guide//v2\"}"
+    },
+    {
+      "id": "REG-002",
+      "label": "Devanagari Hindi merchant/fix string preserved verbatim",
+      "preset": "defect_report",
+      "policy": "strict",
+      "expect_ok": true,
+      "raw": "```json\n{\"tool\": \"nlp_audit\", \"severity\": \"MEDIUM\", \"line\": 44, \"fix\": \"भुगतान सत्यापन त्रुटि सुधारें\",}\n```"
+    },
+    {
+      "id": "REG-003",
+      "label": "Marathi script with single quotes and Python boolean",
+      "preset": "defect_report",
+      "policy": "strict",
+      "expect_ok": true,
+      "raw": "{tool: 'nlp_audit', severity: 'LOW', line: 19, fix: 'वापरकर्ता इनपुट तपासा', verified: True,}"
+    },
+    {
+      "id": "REG-004",
+      "label": "SQL query envelope with markdown fence and case-mismatch enum",
+      "preset": "sql_query_call",
+      "policy": "permissive",
+      "expect_ok": true,
+      "raw": "```json\n{\"function\": \"execute_readonly_sql\", \"arguments\": {\"dialect\": \"PostgreSQL\", \"sql\": \"SELECT id, utr FROM ledger LIMIT 20\", \"limit\": \"20\"}}\n```"
+    },
+    {
+      "id": "REG-005",
+      "label": "C++ patch envelope with block comment and duplicate tags",
+      "preset": "cpp_patch_envelope",
+      "policy": "permissive",
+      "expect_ok": true,
+      "raw": "/* UE5 GC audit */\n{\n  \"file_path\": \"Source/Actors/Hero.cpp\",\n  \"bug_class\": \"GC_DANGLING_PTR\",\n  \"severity\": \"CRITICAL\",\n  \"patch_diff\": \"- UObject* Ptr;\\n+ TWeakObjectPtr<UObject> Ptr;\",\n  \"tags\": [\"gc\", \"gc\", \"memory\"],\n}"
+    },
+    {
+      "id": "REG-006",
+      "label": "Python eval verdict with $ref TestCounts and fuzzy enum",
+      "preset": "python_eval_result",
+      "policy": "permissive",
+      "expect_ok": true,
+      "raw": "{task_id: 'EVAL_042', verdict: 'NEEDS_REVEW', confidence: \"0.81\", tests: {passed: \"18\", failed: 2,}}"
+    },
+    {
+      "id": "REG-007",
+      "label": "Nested truncated JSON closing multiple delimiters",
+      "preset": "sql_query_call",
+      "policy": "strict",
+      "expect_ok": true,
+      "raw": "{\"function\": \"execute_readonly_sql\", \"arguments\": {\"dialect\": \"sqlite\", \"sql\": \"SELECT 1\", \"limit\": 10"
+    },
+    {
+      "id": "REG-008",
+      "label": "Apostrophe inside double-quoted string preserved",
+      "preset": "defect_report",
+      "policy": "strict",
+      "expect_ok": true,
+      "raw": "{\"tool\": \"copy_lint\", \"severity\": \"LOW\", \"line\": 8, \"fix\": \"Check user's session expiry guard\"}"
+    },
+    {
+      "id": "REG-009",
+      "label": "Strict mode must reject stringified integer line",
+      "preset": "defect_report",
+      "policy": "strict",
+      "expect_ok": false,
+      "raw": "{\"tool\": \"type_check\", \"severity\": \"HIGH\", \"line\": \"15\", \"fix\": \"Cast line to int\"}"
+    },
+    {
+      "id": "REG-010",
+      "label": "Permissive mode coerces stringified integer line",
+      "preset": "defect_report",
+      "policy": "permissive",
+      "expect_ok": true,
+      "raw": "{\"tool\": \"type_check\", \"severity\": \"HIGH\", \"line\": \"15\", \"fix\": \"Cast line to int\"}"
+    },
+    {
+      "id": "REG-011",
+      "label": "Pure natural language refusal must be rejected",
+      "preset": "defect_report",
+      "policy": "permissive",
+      "expect_ok": false,
+      "raw": "I cannot access the repository files right now. Please upload the diff."
+    },
+    {
+      "id": "REG-012",
+      "label": "Mid-key truncation must be rejected as unrecoverable",
+      "preset": "defect_report",
+      "policy": "permissive",
+      "expect_ok": false,
+      "raw": "{\"tool\": \"scan_sql_nulls\", \"sever"
+    }
+  ]
+}

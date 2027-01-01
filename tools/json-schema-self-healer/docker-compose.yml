@@ -1,0 +1,29 @@
+services:
+  json-healer-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: json-schema-self-healer:3.0.0
+    container_name: json-schema-self-healer
+    ports:
+      - "8002:8002"
+    environment:
+      APP_ENV: production
+      LOG_LEVEL: INFO
+      LOG_FORMAT: json
+      MAX_NEST_DEPTH: "64"
+      DEFAULT_POLICY: strict
+      CORS_ORIGINS: "*"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=2)",
+        ]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped

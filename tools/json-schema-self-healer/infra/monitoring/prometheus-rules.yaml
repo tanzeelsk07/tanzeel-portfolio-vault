@@ -1,0 +1,34 @@
+groups:
+  - name: json-schema-self-healer-slo
+    rules:
+      - alert: HealerHigh5xxRate
+        expr: |
+          sum(rate(healer_http_errors_total[5m]))
+            / clamp_min(sum(rate(healer_http_requests_total[5m])), 1) > 0.01
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "json-schema-self-healer 5xx error rate exceeded 1%"
+          description: "Inspect structured JSON logs filtered by request_id for failing route."
+
+      - alert: HealerHighMeanLatency
+        expr: |
+          sum(rate(healer_http_request_duration_seconds_sum{route="/v1/heal"}[5m]))
+            / clamp_min(sum(rate(healer_http_request_duration_seconds_count{route="/v1/heal"}[5m])), 1) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "json-schema-self-healer /v1/heal mean latency exceeded 50ms"
+
+      - alert: HealerUnrecoverableSpike
+        expr: |
+          sum(rate(healer_outcomes_total{outcome="unrecoverable"}[10m]))
+            / clamp_min(sum(rate(healer_outcomes_total[10m])), 1) > 0.45
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Unrecoverable LLM JSON rate exceeded 45% over 10m"
+          description: "Check upstream model prompt formatting, max_tokens truncation, or schema drift."

@@ -1,168 +1,185 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JSON Schema Self-Healer | Shaikh Tanzeel Hussain</title>
-<meta name="description" content="Repair malformed LLM JSON tool-call outputs and validate against JSON Schema live in browser or via healer.py Python CLI.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#06090e;--slate:#0c131d;--panel:#111a27;--code:#070b11;--ink:#f6f1e7;--muted:#a8b2c2;--brass:#e8b86d;--cyan:#5ce1e6;--ok:#5dd39e;--err:#ff6b6b;--line:rgba(168,178,194,.16);--bline:rgba(232,184,109,.35);--fd:'Cinzel',Georgia,serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.5}
-a{color:var(--brass);text-decoration:none}
-.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:rgba(6,9,14,.92);border-bottom:1px solid var(--bline)}
-.brand{font-family:var(--fd);font-size:1.05rem}.badge{font-family:var(--fm);font-size:.68rem;padding:3px 8px;border:1px solid var(--bline);color:var(--brass);border-radius:2px}
-.btn{padding:7px 13px;font-family:var(--fm);font-size:.75rem;border:1px solid var(--line);background:var(--slate);color:var(--ink);border-radius:2px;cursor:pointer}
-.btn:hover{border-color:var(--brass);color:var(--brass)}.btn-p{background:linear-gradient(180deg,#f0c476,#c99746);color:#06090e;border-color:var(--brass);font-weight:600}.btn-p:hover,.btn-p:focus-visible{color:#06090e;filter:brightness(1.06)}
-main{width:min(1280px,calc(100% - 32px));margin:24px auto 48px}
-h1{font-family:var(--fd);margin:0 0 6px;font-size:clamp(1.5rem,2.6vw,2.1rem)}.sub{color:var(--muted);margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
-.card h2{font-family:var(--fd);font-size:.96rem;color:var(--brass);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-textarea{width:100%;min-height:200px;background:var(--code);color:#e4ebf4;border:1px solid var(--line);border-radius:2px;padding:10px;font-family:var(--font-m,var(--fm));font-size:.75rem;resize:vertical}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-.note{padding:10px 12px;border-left:3px solid var(--cyan);background:var(--slate);font-family:var(--fm);font-size:.78rem;margin-top:10px}
-.note.ok{border-left-color:var(--ok)}.note.err{border-left-color:var(--err)}
-ul{margin:8px 0 0;padding-left:18px;font-family:var(--fm);font-size:.76rem}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>json-schema-self-healer — Deterministic LLM JSON Repair Workbench</title>
+  <meta name="description" content="Interactive workbench for fault-tolerant LLM JSON lexing, Draft 2020-12 schema healing, RFC 6902 patch inspection, and coding-AI evaluation diagnostics." />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("jsh-color-scheme");
+      if (saved === "light" || saved === "dark") {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute("content", saved);
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./web/styles/tokens.css" />
+  <link rel="stylesheet" href="./web/styles/layout.css" />
+  <link rel="stylesheet" href="./web/styles/components.css" />
 </head>
 <body>
-<header class="top">
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="brand">JSON SCHEMA SELF-HEALER</span><span class="badge">PYTHON CLI + LIVE WEB APP</span></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <a class="btn" href="https://github.com/tanzeelsk07/tanzeel-portfolio-vault">← Portfolio Vault</a>
-    <a class="btn" href="https://github.com/tanzeelsk07/json-schema-self-healer">GitHub Source (healer.py)</a>
-  </div>
-</header>
-<main>
-  <h1>LLM Tool-Call JSON Repair &amp; Schema Validator</h1>
-  <p class="sub">Automatically strips markdown fences, comments, trailing commas, smart quotes, Python literals (<code>True/False/None</code>), unquoted keys, and unclosed braces — then validates against your JSON Schema. Mirrors <code>healer.py</code>.</p>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">{ }</div>
+        <div>
+          <h1 class="brand-title">json-schema-self-healer</h1>
+          <p class="brand-sub">Fault-tolerant LLM JSON lexer · Draft 2020-12 healer · RFC 6902 diffing</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <span id="status-badge" class="badge badge-info">READY</span>
+        <button id="theme-toggle" class="btn" type="button">Light Theme</button>
+      </div>
+    </header>
 
-  <div class="row">
-    <button class="btn" id="pre-ue5" type="button">Preset: UE5 Bug Report</button>
-    <button class="btn" id="pre-tool" type="button">Preset: Agent Tool Call</button>
-    <button class="btn" id="pre-sql" type="button">Preset: Broken SQL Eval</button>
-    <button class="btn btn-p" id="btn-heal" type="button">Heal &amp; Validate</button>
-    <button class="btn" id="btn-copy" type="button">Copy Repaired JSON</button>
-    <button class="btn" id="btn-dl" type="button">Download .json</button>
-  </div>
-
-  <div class="grid">
-    <section class="card"><h2>Raw / Broken LLM Output</h2><textarea id="raw-in"></textarea></section>
-    <section class="card"><h2>Target JSON Schema</h2><textarea id="sch-in"></textarea></section>
-  </div>
-
-  <div class="grid" style="margin-top:16px">
-    <section class="card">
-      <h2>Repaired JSON Output</h2>
-      <textarea id="out-json" readonly></textarea>
-      <div id="status" class="note">Ready.</div>
+    <section class="toolbar" aria-label="Workbench Controls">
+      <div class="toolbar-group">
+        <label class="control-label" for="preset-select">Preset Schema
+          <select id="preset-select" class="select-input"></select>
+        </label>
+        <label class="control-label" for="policy-select">Policy
+          <select id="policy-select" class="select-input">
+            <option value="strict">strict (syntax only)</option>
+            <option value="permissive">permissive (coercion + fuzzy)</option>
+          </select>
+        </label>
+        <label class="control-label" for="mode-select">Engine
+          <select id="mode-select" class="select-input">
+            <option value="offline">Offline Browser Engine</option>
+            <option value="api">Live FastAPI Service</option>
+          </select>
+        </label>
+        <label class="control-label" for="api-url">API URL
+          <input id="api-url" class="text-input" type="url" value="http://127.0.0.1:8002" aria-label="FastAPI Base URL" />
+        </label>
+      </div>
+      <div class="toolbar-group">
+        <button id="reset-btn" class="btn" type="button">Reset</button>
+        <button id="heal-btn" class="btn btn-primary" type="button" title="Ctrl/Cmd + Enter">Heal &amp; Validate</button>
+      </div>
     </section>
-    <section class="card">
-      <h2>Repairs Applied &amp; Schema Errors</h2>
-      <h3 style="font-size:.82rem;color:var(--ok);margin:4px 0">Auto-Repairs</h3>
-      <ul id="repair-list"></ul>
-      <h3 style="font-size:.82rem;color:var(--err);margin:14px 0 4px">Schema Validation Diagnostics</h3>
-      <ul id="err-list"></ul>
-    </section>
+
+    <main class="main-content">
+      <section class="kpi-strip" aria-label="Repair Summary Metrics">
+        <article class="kpi-card">
+          <div class="kpi-label">Outcome</div>
+          <div id="kpi-status" class="kpi-value">—</div>
+          <div id="engine-note" class="kpi-sub">Offline browser engine</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Confidence</div>
+          <div id="kpi-confidence" class="kpi-value">—</div>
+          <div class="kpi-sub">Weighted step certainty</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Repair Steps</div>
+          <div id="kpi-steps" class="kpi-value">0</div>
+          <div class="kpi-sub">Lexer · Parser · Schema</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">RFC 6902 Ops</div>
+          <div id="kpi-patch" class="kpi-value">0</div>
+          <div class="kpi-sub">JSON Pointer mutations</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Latency</div>
+          <div id="kpi-latency" class="kpi-value">—</div>
+          <div class="kpi-sub">Single-payload timing</div>
+        </article>
+      </section>
+
+      <section aria-label="Adversarial Sample Cases">
+        <div id="sample-pills" class="sample-pills"></div>
+      </section>
+
+      <section class="workbench-grid" aria-label="Split-pane Repair Workbench">
+        <article class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Raw Broken LLM Output</h2>
+            <span class="mono" style="font-size:11px;color:var(--text-muted)">Ctrl+Enter to run</span>
+          </div>
+          <div class="panel-body">
+            <label class="sr-only" for="raw-input">Raw Broken LLM Output</label>
+            <textarea id="raw-input" class="code-editor" spellcheck="false"></textarea>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Target JSON Schema (Draft 2020-12)</h2>
+            <span class="mono" style="font-size:11px;color:var(--text-muted)">$defs / $ref enabled</span>
+          </div>
+          <div class="panel-body">
+            <label class="sr-only" for="schema-input">Target JSON Schema</label>
+            <textarea id="schema-input" class="code-editor" spellcheck="false"></textarea>
+          </div>
+        </article>
+
+        <article class="panel pane-output">
+          <div class="panel-header">
+            <h2 class="panel-title">Healed Output &amp; Diagnostics</h2>
+            <div class="tabs" role="tablist" aria-label="Output views">
+              <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="json">Healed JSON</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="patch">RFC 6902 Patch</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="diff">Unified Diff</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <pre id="output-json" class="code-view" data-tab-panel="json"></pre>
+            <pre id="output-patch" class="code-view" data-tab-panel="patch" hidden></pre>
+            <pre id="output-diff" class="code-view" data-tab-panel="diff" hidden></pre>
+          </div>
+        </article>
+      </section>
+
+      <section class="details-grid" aria-label="Trace and Benchmark Breakdown">
+        <article class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">12-Taxonomy Benchmark Breakdown (n=1,440)</h2>
+            <span class="mono" style="font-size:11px;color:var(--text-muted)">Measured via scripts/run_benchmark.py</span>
+          </div>
+          <div class="panel-body">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Taxonomy</th>
+                    <th scope="col">Class</th>
+                    <th scope="col">Strict</th>
+                    <th scope="col">Permissive</th>
+                    <th scope="col">Profile</th>
+                  </tr>
+                </thead>
+                <tbody id="benchmark-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Repair Trace &amp; Unrecoverable Diagnostics</h2>
+            <span class="mono" style="font-size:11px;color:var(--text-muted)">Deterministic ordered steps</span>
+          </div>
+          <div class="panel-body">
+            <ul id="trace-list" class="trace-list"></ul>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>json-schema-self-healer v3.0.0 · Deterministic LLM JSON repair &amp; validation engine</span>
+      <span>MIT License · OpenAPI 3.1 + RFC 6902 + Draft 2020-12</span>
+    </footer>
   </div>
-</main>
-<script>
-const PRESETS = {
-  ue5: {
-    raw: "```json\n// AI-generated output with common bugs\n{\n  tool: 'flag_ue5_defect',\n  severity: 'CRITICAL',\n  line: 42,\n  verified: True,\n  notes: None,\n",
-    schema: JSON.stringify({type:'object',required:['tool','severity','line','verified'],properties:{tool:{type:'string'},severity:{type:'string',enum:['CRITICAL','HIGH','MEDIUM','LOW']},line:{type:'integer',minimum:1,maximum:10000},verified:{type:'boolean'},notes:{type:'null'}}}, null, 2)
-  },
-  tool: {
-    raw: "{\n  “action”: “fetch_invoices”,\n  limit: 25,\n  include_pending: True,\n  tags: ['upi', 'refund',],\n}",
-    schema: JSON.stringify({type:'object',required:['action','limit','include_pending'],properties:{action:{type:'string'},limit:{type:'integer',minimum:1,maximum:100},include_pending:{type:'boolean'},tags:{type:'array',items:{type:'string'}}}}, null, 2)
-  },
-  sql: {
-    raw: "```json\n{ query_id: 'SQL-17', null_safe: False, score: 1.4, }\n```",
-    schema: JSON.stringify({type:'object',required:['query_id','null_safe','score'],properties:{query_id:{type:'string',pattern:'^SQL-\\d+$'},null_safe:{type:'boolean'},score:{type:'number',minimum:0,maximum:1}}}, null, 2)
-  }
-};
 
-function repair(raw) {
-  const repairs = []; let s = raw.trim();
-  const f = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  if (f) { s = f[1].trim(); repairs.push('Stripped markdown code fence'); }
-  else if (/^```(?:json)?\s*/i.test(s)) { s = s.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim(); repairs.push('Stripped unclosed markdown code fence'); }
-  if (/[“”‘’]/.test(s)) { s = s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'"); repairs.push('Normalized smart quotes'); }
-  const c = s.replace(/^\s*\/\/.*$/gm,'').replace(/\/\*[\s\S]*?\*\//g,'');
-  if (c !== s) { s = c; repairs.push('Removed JS/C comments'); }
-  for (const [re, rep, lbl] of [[/\bTrue\b/g,'true','Python True → true'],[/\bFalse\b/g,'false','Python False → false'],[/\bNone\b/g,'null','Python None → null']]) {
-    const n = s.replace(re, rep); if (n !== s) { s = n; repairs.push(lbl); }
-  }
-  if (s.includes("'")) { const n = s.replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, (_, m) => JSON.stringify(m)); if (n !== s) { s = n; repairs.push('Converted single quotes to double quotes'); } }
-  const k = s.replace(/([{\s,])([A-Za-z_][A-Za-z0-9_]*)\s*:/g, '$1"$2":');
-  if (k !== s) { s = k; repairs.push('Quoted bare object keys'); }
-  const os = (s.match(/\[/g)||[]).length - (s.match(/\]/g)||[]).length;
-  if (os > 0) { s += ']'.repeat(os); repairs.push(`Closed ${os} missing ']' bracket(s)`); }
-  const oc = (s.match(/\{/g)||[]).length - (s.match(/\}/g)||[]).length;
-  if (oc > 0) { s += '}'.repeat(oc); repairs.push(`Closed ${oc} missing '}' brace(s)`); }
-  const t = s.replace(/,\s*([}\]])/g, '$1');
-  if (t !== s) { s = t; repairs.push('Removed trailing commas'); }
-  return {s, repairs};
-}
-
-function validate(data, sch, path='$') {
-  const errs = [];
-  const t = sch.type;
-  if (t) {
-    const ok = t==='object' ? (data && typeof data==='object' && !Array.isArray(data)) :
-               t==='array' ? Array.isArray(data) :
-               t==='integer' ? (typeof data==='number' && Number.isInteger(data)) :
-               t==='number' ? (typeof data==='number' && !Number.isNaN(data)) :
-               t==='null' ? data===null : typeof data===t;
-    if (!ok) { errs.push(`${path}: expected ${t}, got ${data===null?'null':Array.isArray(data)?'array':typeof data}`); return errs; }
-  }
-  if (sch.enum && !sch.enum.includes(data)) errs.push(`${path}: ${JSON.stringify(data)} not in enum ${JSON.stringify(sch.enum)}`);
-  if (typeof data==='number') {
-    if (sch.minimum!==undefined && data<sch.minimum) errs.push(`${path}: ${data} < minimum ${sch.minimum}`);
-    if (sch.maximum!==undefined && data>sch.maximum) errs.push(`${path}: ${data} > maximum ${sch.maximum}`);
-  }
-  if (typeof data==='string' && sch.pattern && !(new RegExp(sch.pattern)).test(data)) errs.push(`${path}: does not match /${sch.pattern}/`);
-  if (data && typeof data==='object' && !Array.isArray(data)) {
-    (sch.required||[]).forEach(r => { if (!(r in data)) errs.push(`${path}: missing required key '${r}'`); });
-    Object.entries(sch.properties||{}).forEach(([k,sub]) => { if (k in data) errs.push(...validate(data[k], sub, `${path}.${k}`)); });
-  }
-  if (Array.isArray(data) && sch.items) data.forEach((it,i) => errs.push(...validate(it, sch.items, `${path}[${i}]`)));
-  return errs;
-}
-
-function run() {
-  const {s, repairs} = repair(document.getElementById('raw-in').value);
-  document.getElementById('repair-list').innerHTML = repairs.map(r => `<li>${r}</li>`).join('') || '<li>No syntax repairs needed.</li>';
-  const st = document.getElementById('status'), er = document.getElementById('err-list');
-  let parsed;
-  try { parsed = JSON.parse(s); }
-  catch (e) {
-    document.getElementById('out-json').value = s;
-    st.className = 'note err'; st.textContent = 'PARSE ERROR: ' + e.message;
-    er.innerHTML = `<li>${e.message}</li>`; return;
-  }
-  document.getElementById('out-json').value = JSON.stringify(parsed, null, 2);
-  let errs = [];
-  try {
-    const schema = JSON.parse(document.getElementById('sch-in').value);
-    errs = validate(parsed, schema);
-  } catch (e) { errs = ['Invalid Schema JSON: ' + e.message]; }
-  st.className = 'note ' + (errs.length ? 'err' : 'ok');
-  st.textContent = errs.length ? `REPAIRED JSON, BUT ${errs.length} SCHEMA VIOLATION(S) FOUND.` : `VALID — Repaired (${repairs.length} fixes) & passed JSON Schema.`;
-  er.innerHTML = errs.map(x => `<li>${x}</li>`).join('') || '<li style="color:var(--ok)">Zero schema errors.</li>';
-}
-
-function load(k) { document.getElementById('raw-in').value = PRESETS[k].raw; document.getElementById('sch-in').value = PRESETS[k].schema; run(); }
-document.getElementById('pre-ue5').onclick = () => load('ue5');
-document.getElementById('pre-tool').onclick = () => load('tool');
-document.getElementById('pre-sql').onclick = () => load('sql');
-document.getElementById('btn-heal').onclick = run;
-document.getElementById('btn-copy').onclick = () => navigator.clipboard?.writeText(document.getElementById('out-json').value);
-document.getElementById('btn-dl').onclick = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([document.getElementById('out-json').value],{type:'application/json'})); a.download='repaired.json'; a.click(); };
-load('ue5');
-</script>
+  <script type="module" src="./web/js/app.js"></script>
 </body>
 </html>

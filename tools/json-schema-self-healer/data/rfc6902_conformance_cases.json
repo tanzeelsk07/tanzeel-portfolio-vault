@@ -1,0 +1,54 @@
+{
+  "version": "3.0.0",
+  "description": "RFC 6902 JSON Patch and RFC 6901 JSON Pointer round-trip conformance vectors.",
+  "cases": [
+    {
+      "id": "RFC-01",
+      "name": "Replace scalar property",
+      "source": { "tool": "lint", "line": "42" },
+      "target": { "tool": "lint", "line": 42 }
+    },
+    {
+      "id": "RFC-02",
+      "name": "Add missing default property and remove extra property",
+      "source": { "severity": "HIGH", "extra_junk": 1 },
+      "target": { "severity": "HIGH", "tool": "static_check" }
+    },
+    {
+      "id": "RFC-03",
+      "name": "RFC 6901 escaping for slash and tilde keys",
+      "source": { "a/b": 1, "m~n": "old" },
+      "target": { "a/b": 2, "m~n": "new", "x/y~z": true }
+    },
+    {
+      "id": "RFC-04",
+      "name": "Nested object relocation and coercion",
+      "source": { "arguments": { "dialect": "PostgreSQL", "limit": "50" } },
+      "target": { "arguments": { "dialect": "postgresql", "limit": 50 } }
+    },
+    {
+      "id": "RFC-05",
+      "name": "Array deduplication shrink",
+      "source": { "tags": ["ue5", "ue5", "gc", "gc", "perf"] },
+      "target": { "tags": ["ue5", "gc", "perf"] }
+    },
+    {
+      "id": "RFC-06",
+      "name": "Array expansion from wrapped scalar",
+      "source": { "items": "single" },
+      "target": { "items": ["single"] }
+    },
+    {
+      "id": "RFC-07",
+      "name": "Deeply nested object diff",
+      "source": { "a": { "b": { "c": { "d": 1 } } } },
+      "target": { "a": { "b": { "c": { "d": 2, "e": null } } } }
+    },
+    {
+      "id": "RFC-08",
+      "name": "No-op identical objects emit empty patch",
+      "source": { "ok": true, "count": 0 },
+      "target": { "ok": true, "count": 0 }
+    }
+  ]
+}
