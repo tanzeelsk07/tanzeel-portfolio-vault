@@ -1,0 +1,28 @@
+services:
+  ecom-ops:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ecommerce-ops-marketing-analytics:3.0.0
+    container_name: ecommerce-ops-marketing-analytics
+    ports:
+      - "8006:8006"
+    environment:
+      APP_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8006"
+      LOG_LEVEL: INFO
+      LOG_FORMAT: json
+      DB_PATH: /app/artifacts/ecom_ops.db
+    volumes:
+      - ecom_data:/app/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8006/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  ecom_data:

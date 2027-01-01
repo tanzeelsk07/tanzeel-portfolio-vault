@@ -1,0 +1,20 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "copy_id": {
+      "default": "cp-1",
+      "title": "Copy Id",
+      "type": "string"
+    },
+    "text": {
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "title": "CopyAuditRequest",
+  "type": "object"
+}

@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "AttributionModel": {
+      "enum": [
+        "first_touch",
+        "last_touch",
+        "linear",
+        "time_decay",
+        "position_based"
+      ],
+      "title": "AttributionModel",
+      "type": "string"
+    },
+    "JourneyInput": {
+      "additionalProperties": false,
+      "properties": {
+        "journey_id": {
+          "title": "Journey Id",
+          "type": "string"
+        },
+        "conversion_revenue_inr": {
+          "minimum": 0.0,
+          "title": "Conversion Revenue Inr",
+          "type": "number"
+        },
+        "touchpoints": {
+          "items": {
+            "$ref": "#/$defs/TouchpointInput"
+          },
+          "minItems": 1,
+          "title": "Touchpoints",
+          "type": "array"
+        }
+      },
+      "required": [
+        "journey_id",
+        "conversion_revenue_inr",
+        "touchpoints"
+      ],
+      "title": "JourneyInput",
+      "type": "object"
+    },
+    "TouchpointInput": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "title": "Channel",
+          "type": "string"
+        },
+        "days_before_conversion": {
+          "minimum": 0.0,
+          "title": "Days Before Conversion",
+          "type": "number"
+        }
+      },
+      "required": [
+        "channel",
+        "days_before_conversion"
+      ],
+      "title": "TouchpointInput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "model": {
+      "$ref": "#/$defs/AttributionModel",
+      "default": "position_based"
+    },
+    "half_life_days": {
+      "default": 7.0,
+      "exclusiveMinimum": 0.1,
+      "title": "Half Life Days",
+      "type": "number"
+    },
+    "journeys": {
+      "items": {
+        "$ref": "#/$defs/JourneyInput"
+      },
+      "minItems": 1,
+      "title": "Journeys",
+      "type": "array"
+    }
+  },
+  "required": [
+    "journeys"
+  ],
+  "title": "AttributionRequest",
+  "type": "object"
+}

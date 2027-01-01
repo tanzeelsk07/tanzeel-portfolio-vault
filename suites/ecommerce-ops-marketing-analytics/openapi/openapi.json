@@ -1,0 +1,1302 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "E-Commerce Ops & Marketing Analytics API",
+    "description": "Customer support intent/SLA triage, Indian Consumer Rights refund & copy compliance, DuckDB/SQLite warehouse, 5-model multi-touch attribution, and frequentist+Bayesian A/B testing.",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Metrics",
+        "operationId": "metrics_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support/triage": {
+      "post": {
+        "tags": [
+          "support-and-compliance"
+        ],
+        "summary": "Triage Endpoint",
+        "operationId": "triage_endpoint_v1_support_triage_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TriageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TriageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support/sla": {
+      "post": {
+        "tags": [
+          "support-and-compliance"
+        ],
+        "summary": "Sla Endpoint",
+        "operationId": "sla_endpoint_v1_support_sla_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlaTicketInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlaPrediction"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support/refund-check": {
+      "post": {
+        "tags": [
+          "support-and-compliance"
+        ],
+        "summary": "Refund Endpoint",
+        "operationId": "refund_endpoint_v1_support_refund_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefundCaseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefundCaseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/policies": {
+      "get": {
+        "tags": [
+          "support-and-compliance"
+        ],
+        "summary": "List Policies",
+        "operationId": "list_policies_v1_policies_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Policies V1 Policies Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/marketing/compliance": {
+      "post": {
+        "tags": [
+          "marketing-and-warehouse"
+        ],
+        "summary": "Copy Compliance Endpoint",
+        "operationId": "copy_compliance_endpoint_v1_marketing_compliance_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopyAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CopyAuditResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/marketing/attribution": {
+      "post": {
+        "tags": [
+          "marketing-and-warehouse"
+        ],
+        "summary": "Attribution Endpoint",
+        "operationId": "attribution_endpoint_v1_marketing_attribution_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttributionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttributionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/marketing/ab-test": {
+      "post": {
+        "tags": [
+          "marketing-and-warehouse"
+        ],
+        "summary": "Ab Test Endpoint",
+        "operationId": "ab_test_endpoint_v1_marketing_ab_test_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AbTestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbTestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/marketing/unit-economics": {
+      "post": {
+        "tags": [
+          "marketing-and-warehouse"
+        ],
+        "summary": "Unit Economics Endpoint",
+        "operationId": "unit_economics_endpoint_v1_marketing_unit_economics_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnitEconomicsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitEconomicsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/warehouse/analytics/{model_name}": {
+      "get": {
+        "tags": [
+          "marketing-and-warehouse"
+        ],
+        "summary": "Warehouse Analytics",
+        "operationId": "warehouse_analytics_v1_warehouse_analytics__model_name__get",
+        "parameters": [
+          {
+            "name": "model_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Model Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Warehouse Analytics V1 Warehouse Analytics  Model Name  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AbTestRequest": {
+        "properties": {
+          "experiment_id": {
+            "type": "string",
+            "title": "Experiment Id",
+            "default": "exp-1"
+          },
+          "control_visitors": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Control Visitors"
+          },
+          "control_conversions": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Control Conversions"
+          },
+          "treatment_visitors": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Treatment Visitors"
+          },
+          "treatment_conversions": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Treatment Conversions"
+          },
+          "expected_traffic_ratio": {
+            "type": "number",
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Expected Traffic Ratio",
+            "default": 0.5
+          },
+          "control_values": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Control Values"
+          },
+          "treatment_values": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Treatment Values"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "control_visitors",
+          "control_conversions",
+          "treatment_visitors",
+          "treatment_conversions"
+        ],
+        "title": "AbTestRequest"
+      },
+      "AbTestResponse": {
+        "properties": {
+          "experiment_id": {
+            "type": "string",
+            "title": "Experiment Id"
+          },
+          "control_rate": {
+            "type": "number",
+            "title": "Control Rate"
+          },
+          "treatment_rate": {
+            "type": "number",
+            "title": "Treatment Rate"
+          },
+          "relative_lift": {
+            "type": "number",
+            "title": "Relative Lift"
+          },
+          "z_stat": {
+            "type": "number",
+            "title": "Z Stat"
+          },
+          "p_value": {
+            "type": "number",
+            "title": "P Value"
+          },
+          "ci_95_low": {
+            "type": "number",
+            "title": "Ci 95 Low"
+          },
+          "ci_95_high": {
+            "type": "number",
+            "title": "Ci 95 High"
+          },
+          "significant_alpha_05": {
+            "type": "boolean",
+            "title": "Significant Alpha 05"
+          },
+          "srm_chi2": {
+            "type": "number",
+            "title": "Srm Chi2"
+          },
+          "srm_p_value": {
+            "type": "number",
+            "title": "Srm P Value"
+          },
+          "srm_detected": {
+            "type": "boolean",
+            "title": "Srm Detected"
+          },
+          "bayes_prob_treatment_wins": {
+            "type": "number",
+            "title": "Bayes Prob Treatment Wins"
+          },
+          "bayes_expected_loss_treatment": {
+            "type": "number",
+            "title": "Bayes Expected Loss Treatment"
+          },
+          "welch_t_stat": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Welch T Stat"
+          },
+          "welch_p_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Welch P Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "experiment_id",
+          "control_rate",
+          "treatment_rate",
+          "relative_lift",
+          "z_stat",
+          "p_value",
+          "ci_95_low",
+          "ci_95_high",
+          "significant_alpha_05",
+          "srm_chi2",
+          "srm_p_value",
+          "srm_detected",
+          "bayes_prob_treatment_wins",
+          "bayes_expected_loss_treatment"
+        ],
+        "title": "AbTestResponse"
+      },
+      "AttributionModel": {
+        "type": "string",
+        "enum": [
+          "first_touch",
+          "last_touch",
+          "linear",
+          "time_decay",
+          "position_based"
+        ],
+        "title": "AttributionModel"
+      },
+      "AttributionRequest": {
+        "properties": {
+          "model": {
+            "$ref": "#/components/schemas/AttributionModel",
+            "default": "position_based"
+          },
+          "half_life_days": {
+            "type": "number",
+            "exclusiveMinimum": 0.1,
+            "title": "Half Life Days",
+            "default": 7.0
+          },
+          "journeys": {
+            "items": {
+              "$ref": "#/components/schemas/JourneyInput"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Journeys"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "journeys"
+        ],
+        "title": "AttributionRequest"
+      },
+      "AttributionResponse": {
+        "properties": {
+          "model": {
+            "$ref": "#/components/schemas/AttributionModel"
+          },
+          "total_revenue_inr": {
+            "type": "number",
+            "title": "Total Revenue Inr"
+          },
+          "attributed_sum_inr": {
+            "type": "number",
+            "title": "Attributed Sum Inr"
+          },
+          "conservation_error": {
+            "type": "number",
+            "title": "Conservation Error"
+          },
+          "by_channel": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "By Channel"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model",
+          "total_revenue_inr",
+          "attributed_sum_inr",
+          "conservation_error",
+          "by_channel"
+        ],
+        "title": "AttributionResponse"
+      },
+      "CopyAuditRequest": {
+        "properties": {
+          "copy_id": {
+            "type": "string",
+            "title": "Copy Id",
+            "default": "cp-1"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "CopyAuditRequest"
+      },
+      "CopyAuditResponse": {
+        "properties": {
+          "copy_id": {
+            "type": "string",
+            "title": "Copy Id"
+          },
+          "compliant": {
+            "type": "boolean",
+            "title": "Compliant"
+          },
+          "block_count": {
+            "type": "integer",
+            "title": "Block Count"
+          },
+          "warn_count": {
+            "type": "integer",
+            "title": "Warn Count"
+          },
+          "violations": {
+            "items": {
+              "$ref": "#/components/schemas/CopyViolation"
+            },
+            "type": "array",
+            "title": "Violations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "copy_id",
+          "compliant",
+          "block_count",
+          "warn_count",
+          "violations"
+        ],
+        "title": "CopyAuditResponse"
+      },
+      "CopyViolation": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "span": {
+            "type": "string",
+            "title": "Span"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rule_id",
+          "severity",
+          "span",
+          "message"
+        ],
+        "title": "CopyViolation"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "checks": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Checks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version",
+          "checks"
+        ],
+        "title": "HealthResponse"
+      },
+      "JourneyInput": {
+        "properties": {
+          "journey_id": {
+            "type": "string",
+            "title": "Journey Id"
+          },
+          "conversion_revenue_inr": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Conversion Revenue Inr"
+          },
+          "touchpoints": {
+            "items": {
+              "$ref": "#/components/schemas/TouchpointInput"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Touchpoints"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "journey_id",
+          "conversion_revenue_inr",
+          "touchpoints"
+        ],
+        "title": "JourneyInput"
+      },
+      "RefundCaseRequest": {
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "title": "Case Id",
+            "default": "rf-1"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "days_since_delivery": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Days Since Delivery"
+          },
+          "days_since_refund_request": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Days Since Refund Request"
+          },
+          "cancellation_fee_pct": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Cancellation Fee Pct",
+            "default": 0.0
+          },
+          "merchant_refused_refund": {
+            "type": "boolean",
+            "title": "Merchant Refused Refund",
+            "default": false
+          },
+          "grievance_ack_hours": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grievance Ack Hours"
+          },
+          "grievance_resolution_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grievance Resolution Days"
+          },
+          "checkout_text": {
+            "type": "string",
+            "title": "Checkout Text",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reason",
+          "days_since_delivery",
+          "days_since_refund_request"
+        ],
+        "title": "RefundCaseRequest"
+      },
+      "RefundCaseResponse": {
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "title": "Case Id"
+          },
+          "eligible_for_refund": {
+            "type": "boolean",
+            "title": "Eligible For Refund"
+          },
+          "sla_compliant": {
+            "type": "boolean",
+            "title": "Sla Compliant"
+          },
+          "violations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Violations"
+          },
+          "dark_pattern_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Dark Pattern Flags"
+          },
+          "recommended_action": {
+            "type": "string",
+            "title": "Recommended Action"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "case_id",
+          "eligible_for_refund",
+          "sla_compliant",
+          "violations",
+          "dark_pattern_flags",
+          "recommended_action"
+        ],
+        "title": "RefundCaseResponse"
+      },
+      "SlaPrediction": {
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "title": "Ticket Id"
+          },
+          "sla_target_hours": {
+            "type": "number",
+            "title": "Sla Target Hours"
+          },
+          "age_hours": {
+            "type": "number",
+            "title": "Age Hours"
+          },
+          "breach_probability": {
+            "type": "number",
+            "title": "Breach Probability"
+          },
+          "will_breach": {
+            "type": "boolean",
+            "title": "Will Breach"
+          },
+          "escalate": {
+            "type": "boolean",
+            "title": "Escalate"
+          },
+          "reason_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reason Codes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "sla_target_hours",
+          "age_hours",
+          "breach_probability",
+          "will_breach",
+          "escalate",
+          "reason_codes"
+        ],
+        "title": "SlaPrediction"
+      },
+      "SlaTicketInput": {
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "title": "Ticket Id"
+          },
+          "customer_tier": {
+            "type": "string",
+            "title": "Customer Tier",
+            "default": "standard"
+          },
+          "intent": {
+            "$ref": "#/components/schemas/TicketIntent",
+            "default": "DELIVERY_DELAY"
+          },
+          "age_hours": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Age Hours"
+          },
+          "backlog_load_ratio": {
+            "type": "number",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Backlog Load Ratio",
+            "default": 0.7
+          },
+          "order_value_inr": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Order Value Inr",
+            "default": 1000.0
+          },
+          "historical_risk": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Historical Risk",
+            "default": 0.2
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "age_hours"
+        ],
+        "title": "SlaTicketInput"
+      },
+      "TicketIntent": {
+        "type": "string",
+        "enum": [
+          "DELIVERY_DELAY",
+          "WRONG_OR_DAMAGED_ITEM",
+          "REFUND_PENDING",
+          "FRAUD_OR_CHARGEBACK",
+          "WARRANTY_CLAIM",
+          "ACCOUNT_OR_PAYMENT"
+        ],
+        "title": "TicketIntent"
+      },
+      "TouchpointInput": {
+        "properties": {
+          "channel": {
+            "type": "string",
+            "title": "Channel"
+          },
+          "days_before_conversion": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Days Before Conversion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "channel",
+          "days_before_conversion"
+        ],
+        "title": "TouchpointInput"
+      },
+      "TriageRequest": {
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "title": "Ticket Id",
+            "default": "t-1"
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject",
+            "default": ""
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Body"
+          },
+          "customer_tier": {
+            "type": "string",
+            "title": "Customer Tier",
+            "default": "standard"
+          },
+          "order_value_inr": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Order Value Inr",
+            "default": 0.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "body"
+        ],
+        "title": "TriageRequest"
+      },
+      "TriageResponse": {
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "title": "Ticket Id"
+          },
+          "intent": {
+            "$ref": "#/components/schemas/TicketIntent"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "urgency": {
+            "$ref": "#/components/schemas/UrgencyLevel"
+          },
+          "queue": {
+            "type": "string",
+            "title": "Queue"
+          },
+          "matched_signals": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Matched Signals"
+          },
+          "secondary_intent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TicketIntent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "intent",
+          "confidence",
+          "urgency",
+          "queue",
+          "matched_signals"
+        ],
+        "title": "TriageResponse"
+      },
+      "UnitEconomicsRequest": {
+        "properties": {
+          "gross_revenue_inr": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Gross Revenue Inr"
+          },
+          "refunds_inr": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Refunds Inr",
+            "default": 0.0
+          },
+          "cogs_inr": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Cogs Inr",
+            "default": 0.0
+          },
+          "shipping_inr": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Shipping Inr",
+            "default": 0.0
+          },
+          "payment_fee_inr": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Payment Fee Inr",
+            "default": 0.0
+          },
+          "marketing_spend_inr": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Marketing Spend Inr",
+            "default": 0.0
+          },
+          "new_customers": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "New Customers",
+            "default": 1
+          },
+          "repeat_multiplier": {
+            "type": "number",
+            "minimum": 1.0,
+            "title": "Repeat Multiplier",
+            "default": 2.2
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "gross_revenue_inr"
+        ],
+        "title": "UnitEconomicsRequest"
+      },
+      "UnitEconomicsResponse": {
+        "properties": {
+          "net_revenue_inr": {
+            "type": "number",
+            "title": "Net Revenue Inr"
+          },
+          "cm1_inr": {
+            "type": "number",
+            "title": "Cm1 Inr"
+          },
+          "cm2_inr": {
+            "type": "number",
+            "title": "Cm2 Inr"
+          },
+          "cm3_inr": {
+            "type": "number",
+            "title": "Cm3 Inr"
+          },
+          "cm3_margin_pct": {
+            "type": "number",
+            "title": "Cm3 Margin Pct"
+          },
+          "cac_inr": {
+            "type": "number",
+            "title": "Cac Inr"
+          },
+          "estimated_ltv_inr": {
+            "type": "number",
+            "title": "Estimated Ltv Inr"
+          },
+          "ltv_cac_ratio": {
+            "type": "number",
+            "title": "Ltv Cac Ratio"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "net_revenue_inr",
+          "cm1_inr",
+          "cm2_inr",
+          "cm3_inr",
+          "cm3_margin_pct",
+          "cac_inr",
+          "estimated_ltv_inr",
+          "ltv_cac_ratio"
+        ],
+        "title": "UnitEconomicsResponse"
+      },
+      "UrgencyLevel": {
+        "type": "string",
+        "enum": [
+          "P1_CRITICAL",
+          "P2_HIGH",
+          "P3_MEDIUM",
+          "P4_LOW"
+        ],
+        "title": "UrgencyLevel"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

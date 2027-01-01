@@ -1,0 +1,16 @@
+name: indian_consumer_ecommerce_rules
+version: "3.0.0"
+jurisdiction: IN
+reference: Consumer Protection (E-Commerce) Rules
+rules:
+  refund_window_business_days: 7
+  grievance_ack_hours: 48
+  grievance_resolution_days: 30
+  max_cancellation_fee_pct: 5.0
+  defective_non_refusal_required: true
+  counterfeit_full_refund_required: true
+  dark_pattern_phrases:
+    - "only 1 left! hurry"
+    - "price jumps in 60 seconds"
+    - "auto-added warranty protection"
+    - "cannot be cancelled once viewed"

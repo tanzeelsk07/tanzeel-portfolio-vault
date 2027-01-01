@@ -1,0 +1,75 @@
+{
+  "$defs": {
+    "TicketIntent": {
+      "enum": [
+        "DELIVERY_DELAY",
+        "WRONG_OR_DAMAGED_ITEM",
+        "REFUND_PENDING",
+        "FRAUD_OR_CHARGEBACK",
+        "WARRANTY_CLAIM",
+        "ACCOUNT_OR_PAYMENT"
+      ],
+      "title": "TicketIntent",
+      "type": "string"
+    },
+    "UrgencyLevel": {
+      "enum": [
+        "P1_CRITICAL",
+        "P2_HIGH",
+        "P3_MEDIUM",
+        "P4_LOW"
+      ],
+      "title": "UrgencyLevel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ticket_id": {
+      "title": "Ticket Id",
+      "type": "string"
+    },
+    "intent": {
+      "$ref": "#/$defs/TicketIntent"
+    },
+    "confidence": {
+      "title": "Confidence",
+      "type": "number"
+    },
+    "urgency": {
+      "$ref": "#/$defs/UrgencyLevel"
+    },
+    "queue": {
+      "title": "Queue",
+      "type": "string"
+    },
+    "matched_signals": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Matched Signals",
+      "type": "array"
+    },
+    "secondary_intent": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TicketIntent"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "ticket_id",
+    "intent",
+    "confidence",
+    "urgency",
+    "queue",
+    "matched_signals"
+  ],
+  "title": "TriageResponse",
+  "type": "object"
+}

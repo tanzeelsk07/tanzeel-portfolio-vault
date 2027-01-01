@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "TicketIntent": {
+      "enum": [
+        "DELIVERY_DELAY",
+        "WRONG_OR_DAMAGED_ITEM",
+        "REFUND_PENDING",
+        "FRAUD_OR_CHARGEBACK",
+        "WARRANTY_CLAIM",
+        "ACCOUNT_OR_PAYMENT"
+      ],
+      "title": "TicketIntent",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ticket_id": {
+      "title": "Ticket Id",
+      "type": "string"
+    },
+    "customer_tier": {
+      "default": "standard",
+      "title": "Customer Tier",
+      "type": "string"
+    },
+    "intent": {
+      "$ref": "#/$defs/TicketIntent",
+      "default": "DELIVERY_DELAY"
+    },
+    "age_hours": {
+      "minimum": 0.0,
+      "title": "Age Hours",
+      "type": "number"
+    },
+    "backlog_load_ratio": {
+      "default": 0.7,
+      "maximum": 3.0,
+      "minimum": 0.0,
+      "title": "Backlog Load Ratio",
+      "type": "number"
+    },
+    "order_value_inr": {
+      "default": 1000.0,
+      "minimum": 0.0,
+      "title": "Order Value Inr",
+      "type": "number"
+    },
+    "historical_risk": {
+      "default": 0.2,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Historical Risk",
+      "type": "number"
+    }
+  },
+  "required": [
+    "ticket_id",
+    "age_hours"
+  ],
+  "title": "SlaTicketInput",
+  "type": "object"
+}

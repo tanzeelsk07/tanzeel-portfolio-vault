@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "title": "Status",
+      "type": "string"
+    },
+    "service": {
+      "title": "Service",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "checks": {
+      "additionalProperties": true,
+      "title": "Checks",
+      "type": "object"
+    }
+  },
+  "required": [
+    "status",
+    "service",
+    "version",
+    "checks"
+  ],
+  "title": "HealthResponse",
+  "type": "object"
+}

@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "net_revenue_inr": {
+      "title": "Net Revenue Inr",
+      "type": "number"
+    },
+    "cm1_inr": {
+      "title": "Cm1 Inr",
+      "type": "number"
+    },
+    "cm2_inr": {
+      "title": "Cm2 Inr",
+      "type": "number"
+    },
+    "cm3_inr": {
+      "title": "Cm3 Inr",
+      "type": "number"
+    },
+    "cm3_margin_pct": {
+      "title": "Cm3 Margin Pct",
+      "type": "number"
+    },
+    "cac_inr": {
+      "title": "Cac Inr",
+      "type": "number"
+    },
+    "estimated_ltv_inr": {
+      "title": "Estimated Ltv Inr",
+      "type": "number"
+    },
+    "ltv_cac_ratio": {
+      "title": "Ltv Cac Ratio",
+      "type": "number"
+    }
+  },
+  "required": [
+    "net_revenue_inr",
+    "cm1_inr",
+    "cm2_inr",
+    "cm3_inr",
+    "cm3_margin_pct",
+    "cac_inr",
+    "estimated_ltv_inr",
+    "ltv_cac_ratio"
+  ],
+  "title": "UnitEconomicsResponse",
+  "type": "object"
+}

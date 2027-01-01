@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "ticket_id": {
+      "title": "Ticket Id",
+      "type": "string"
+    },
+    "sla_target_hours": {
+      "title": "Sla Target Hours",
+      "type": "number"
+    },
+    "age_hours": {
+      "title": "Age Hours",
+      "type": "number"
+    },
+    "breach_probability": {
+      "title": "Breach Probability",
+      "type": "number"
+    },
+    "will_breach": {
+      "title": "Will Breach",
+      "type": "boolean"
+    },
+    "escalate": {
+      "title": "Escalate",
+      "type": "boolean"
+    },
+    "reason_codes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reason Codes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ticket_id",
+    "sla_target_hours",
+    "age_hours",
+    "breach_probability",
+    "will_breach",
+    "escalate",
+    "reason_codes"
+  ],
+  "title": "SlaPrediction",
+  "type": "object"
+}

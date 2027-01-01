@@ -1,0 +1,49 @@
+{
+  "$defs": {
+    "AttributionModel": {
+      "enum": [
+        "first_touch",
+        "last_touch",
+        "linear",
+        "time_decay",
+        "position_based"
+      ],
+      "title": "AttributionModel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "model": {
+      "$ref": "#/$defs/AttributionModel"
+    },
+    "total_revenue_inr": {
+      "title": "Total Revenue Inr",
+      "type": "number"
+    },
+    "attributed_sum_inr": {
+      "title": "Attributed Sum Inr",
+      "type": "number"
+    },
+    "conservation_error": {
+      "title": "Conservation Error",
+      "type": "number"
+    },
+    "by_channel": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "By Channel",
+      "type": "object"
+    }
+  },
+  "required": [
+    "model",
+    "total_revenue_inr",
+    "attributed_sum_inr",
+    "conservation_error",
+    "by_channel"
+  ],
+  "title": "AttributionResponse",
+  "type": "object"
+}

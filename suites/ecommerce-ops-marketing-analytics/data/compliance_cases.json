@@ -1,0 +1,98 @@
+{
+  "refund_cases": [
+    {
+      "case_id": "rf-1",
+      "reason": "defective",
+      "days_since_delivery": 10,
+      "days_since_refund_request": 12,
+      "merchant_refused_refund": true,
+      "expect_compliant": false
+    },
+    {
+      "case_id": "rf-2",
+      "reason": "counterfeit",
+      "days_since_delivery": 3,
+      "days_since_refund_request": 4,
+      "merchant_refused_refund": false,
+      "expect_compliant": true
+    },
+    {
+      "case_id": "rf-3",
+      "reason": "delayed",
+      "days_since_delivery": 2,
+      "days_since_refund_request": 3,
+      "cancellation_fee_pct": 15.0,
+      "expect_compliant": false
+    },
+    {
+      "case_id": "rf-4",
+      "reason": "change_of_mind",
+      "days_since_delivery": 4,
+      "days_since_refund_request": 2,
+      "expect_compliant": true
+    },
+    {
+      "case_id": "rf-5",
+      "reason": "delayed",
+      "days_since_delivery": 5,
+      "days_since_refund_request": 5,
+      "checkout_text": "Only 1 left! hurry",
+      "expect_compliant": false
+    },
+    {
+      "case_id": "rf-6",
+      "reason": "defective",
+      "days_since_delivery": 14,
+      "days_since_refund_request": 3,
+      "grievance_ack_hours": 72.0,
+      "expect_compliant": false
+    },
+    {
+      "case_id": "rf-7",
+      "reason": "defective",
+      "days_since_delivery": 6,
+      "days_since_refund_request": 3,
+      "grievance_ack_hours": 12.0,
+      "expect_compliant": true
+    },
+    {
+      "case_id": "rf-8",
+      "reason": "change_of_mind",
+      "days_since_delivery": 15,
+      "days_since_refund_request": 4,
+      "expect_compliant": true
+    }
+  ],
+  "copy_cases": [
+    {
+      "copy_id": "cp-1",
+      "text": "Offer expires in 30 seconds! Hurry only 2 left!",
+      "expect_compliant": false
+    },
+    {
+      "copy_id": "cp-2",
+      "text": "Guaranteed lowest price across every store.",
+      "expect_compliant": false
+    },
+    {
+      "copy_id": "cp-3",
+      "text": "Shop winter jackets starting at INR 1,499 with 7-day returns.",
+      "expect_compliant": true
+    },
+    {
+      "copy_id": "cp-4",
+      "text": "Flat 90% off MRP slashed on seasonal stock.",
+      "expect_compliant": true
+    },
+    {
+      "copy_id": "cp-5",
+      "text": "Free delivery* on eligible prepaid orders.",
+      "expect_compliant": true
+    },
+    {
+      "copy_id": "cp-6",
+      "text": "Transparent UPI checkout with instant order confirmation.",
+      "expect_compliant": true
+    }
+  ]
+}

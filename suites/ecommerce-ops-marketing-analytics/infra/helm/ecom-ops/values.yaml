@@ -1,0 +1,11 @@
+replicaCount: 2
+image:
+  repository: ecommerce-ops-marketing-analytics
+  tag: "3.0.0"
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 8006
+resources:
+  requests: { cpu: 150m, memory: 256Mi }
+  limits: { cpu: 1000m, memory: 1Gi }

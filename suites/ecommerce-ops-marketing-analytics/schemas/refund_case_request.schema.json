@@ -1,0 +1,74 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "default": "rf-1",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "days_since_delivery": {
+      "minimum": 0,
+      "title": "Days Since Delivery",
+      "type": "integer"
+    },
+    "days_since_refund_request": {
+      "minimum": 0,
+      "title": "Days Since Refund Request",
+      "type": "integer"
+    },
+    "cancellation_fee_pct": {
+      "default": 0.0,
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Cancellation Fee Pct",
+      "type": "number"
+    },
+    "merchant_refused_refund": {
+      "default": false,
+      "title": "Merchant Refused Refund",
+      "type": "boolean"
+    },
+    "grievance_ack_hours": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Grievance Ack Hours"
+    },
+    "grievance_resolution_days": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Grievance Resolution Days"
+    },
+    "checkout_text": {
+      "default": "",
+      "title": "Checkout Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "reason",
+    "days_since_delivery",
+    "days_since_refund_request"
+  ],
+  "title": "RefundCaseRequest",
+  "type": "object"
+}

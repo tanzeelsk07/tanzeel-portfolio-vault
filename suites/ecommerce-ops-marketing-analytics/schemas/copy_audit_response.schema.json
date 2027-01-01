@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "CopyViolation": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "span": {
+          "title": "Span",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "severity",
+        "span",
+        "message"
+      ],
+      "title": "CopyViolation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "copy_id": {
+      "title": "Copy Id",
+      "type": "string"
+    },
+    "compliant": {
+      "title": "Compliant",
+      "type": "boolean"
+    },
+    "block_count": {
+      "title": "Block Count",
+      "type": "integer"
+    },
+    "warn_count": {
+      "title": "Warn Count",
+      "type": "integer"
+    },
+    "violations": {
+      "items": {
+        "$ref": "#/$defs/CopyViolation"
+      },
+      "title": "Violations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "copy_id",
+    "compliant",
+    "block_count",
+    "warn_count",
+    "violations"
+  ],
+  "title": "CopyAuditResponse",
+  "type": "object"
+}

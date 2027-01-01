@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="E-commerce support SLA triage, Indian Consumer Rights refund & copy compliance, 5-model multi-touch attribution, unit economics (CM1/CM2/CM3), and frequentist+Bayesian A/B experimentation.">
+  <title>E-Commerce Ops &amp; Marketing Analytics Dashboard</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("ecom-ops-scheme");
+        if (saved === "light" || saved === "dark") {
+          document.querySelector('meta[name="color-scheme"]').setAttribute("content", saved);
+        }
+      } catch (_err) { /* ignore */ }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/styles/tokens.css">
+  <link rel="stylesheet" href="web/styles/layout.css">
+  <link rel="stylesheet" href="web/styles/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to ops dashboard</a>
+
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">EO</div>
+      <div>
+        <h1 class="brand-title">E-Commerce Ops &amp; Marketing Analytics</h1>
+        <p class="brand-subtitle">Support SLA · Consumer Rights · Attribution · Unit Economics · A/B &amp; SRM</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <label class="inline-field api-field" for="api-base">
+        <span>API</span>
+        <input id="api-base" type="url" placeholder="Offline (local engine)" aria-label="Optional FastAPI base URL">
+      </label>
+      <button id="api-connect-btn" class="btn btn-ghost" type="button">Check API</button>
+      <span id="engine-status" class="status-pill" data-mode="local">Local Engine</span>
+      <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Toggle color theme">◐</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar" role="tablist" aria-label="Analytics modules">
+    <button class="tab-btn" role="tab" id="tab-support" aria-selected="true" aria-controls="panel-support" data-tab="support">Support SLA &amp; Triage</button>
+    <button class="tab-btn" role="tab" id="tab-compliance" aria-selected="false" aria-controls="panel-compliance" data-tab="compliance">Refund &amp; Copy Compliance</button>
+    <button class="tab-btn" role="tab" id="tab-attr" aria-selected="false" aria-controls="panel-attr" data-tab="attr">Attribution &amp; Unit Economics</button>
+    <button class="tab-btn" role="tab" id="tab-ab" aria-selected="false" aria-controls="panel-ab" data-tab="ab">A/B, SRM &amp; Cohorts</button>
+  </nav>
+
+  <main id="main-content" class="workspace">
+    <section id="panel-support" class="tab-panel" role="tabpanel" aria-labelledby="tab-support">
+      <div class="split-grid">
+        <aside class="pane">
+          <div class="pane-head"><h2>Ticket Triage &amp; SLA Risk</h2></div>
+          <label class="field"><span>Customer Tier</span>
+            <select id="tkt-tier"><option value="vip">VIP (6h SLA)</option><option value="plus">Plus (12h SLA)</option><option value="standard" selected>Standard (24h SLA)</option></select>
+          </label>
+          <label class="field"><span>Order Value (INR)</span><input id="tkt-val" type="number" value="4200" min="0"></label>
+          <label class="field"><span>Ticket Age (Hours)</span><input id="tkt-age" type="number" value="18" min="0" step="0.5"></label>
+          <label class="field"><span>Message</span><textarea id="tkt-body" rows="4">My refund reversal is still pending after 8 days, UTR not updated.</textarea></label>
+          <button id="tkt-run-btn" class="btn btn-primary" type="button">Classify &amp; Score SLA</button>
+          <div id="tkt-result" class="result-card"></div>
+        </aside>
+        <div class="pane">
+          <div class="pane-head"><h2>Escalation Priority Queue</h2><span id="queue-count" class="badge">0 tickets</span></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Ticket</th><th>Intent</th><th>Tier</th><th>Age / SLA</th><th>Breach Prob</th><th>Action</th></tr></thead>
+              <tbody id="sla-queue-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-compliance" class="tab-panel" role="tabpanel" aria-labelledby="tab-compliance" hidden>
+      <div class="split-grid">
+        <div class="pane">
+          <div class="pane-head"><h2>Consumer Rights Refund Evaluator</h2></div>
+          <div class="form-2">
+            <label class="field"><span>Reason</span>
+              <select id="rf-reason"><option value="defective">Defective</option><option value="counterfeit">Counterfeit</option><option value="delayed">Delayed</option><option value="change_of_mind">Change of Mind</option></select>
+            </label>
+            <label class="field"><span>Days Since Delivery</span><input id="rf-deliv" type="number" value="10" min="0"></label>
+            <label class="field"><span>Days Since Refund Request</span><input id="rf-req" type="number" value="9" min="0"></label>
+            <label class="field"><span>Cancellation Fee (%)</span><input id="rf-fee" type="number" value="12" min="0" max="100"></label>
+          </div>
+          <label class="checkbox-row"><input id="rf-refused" type="checkbox" checked><span>Merchant refused refund</span></label>
+          <label class="field"><span>Checkout Text (Dark-Pattern Check)</span><input id="rf-text" type="text" value="Only 1 left! hurry"></label>
+          <button id="rf-run-btn" class="btn btn-primary" type="button">Audit Refund Case</button>
+          <div id="rf-result" class="result-card"></div>
+        </div>
+        <div class="pane">
+          <div class="pane-head"><h2>Marketing Copy Compliance Auditor</h2></div>
+          <label class="field"><span>Promotional Headline / Copy</span>
+            <textarea id="cp-text" rows="5">Offer expires in 30 seconds! Guaranteed lowest price in India. Flat 90% off MRP slashed. Free delivery*.</textarea>
+          </label>
+          <button id="cp-run-btn" class="btn btn-primary" type="button">Audit Copy</button>
+          <ul id="cp-violations" class="findings-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-attr" class="tab-panel" role="tabpanel" aria-labelledby="tab-attr" hidden>
+      <div class="split-grid">
+        <div class="pane">
+          <div class="pane-head">
+            <h2>Multi-Touch Attribution</h2>
+            <select id="attr-model">
+              <option value="position_based">Position-Based (40/20/40)</option>
+              <option value="linear">Linear</option>
+              <option value="time_decay">Time-Decay (7d half-life)</option>
+              <option value="first_touch">First-Touch</option>
+              <option value="last_touch">Last-Touch</option>
+            </select>
+          </div>
+          <div id="attr-bars" class="bar-stack"></div>
+          <p id="attr-conservation" class="mono muted"></p>
+        </div>
+        <aside class="pane">
+          <div class="pane-head"><h2>Unit Economics (CM1 / CM2 / CM3)</h2></div>
+          <div class="form-2">
+            <label class="field"><span>Gross Rev (INR)</span><input id="ue-gross" type="number" value="1000000"></label>
+            <label class="field"><span>Refunds (INR)</span><input id="ue-ref" type="number" value="75000"></label>
+            <label class="field"><span>COGS (INR)</span><input id="ue-cogs" type="number" value="440000"></label>
+            <label class="field"><span>Shipping + Fee</span><input id="ue-ship" type="number" value="88000"></label>
+            <label class="field"><span>Mkt Spend (INR)</span><input id="ue-mkt" type="number" value="165000"></label>
+            <label class="field"><span>New Customers</span><input id="ue-cust" type="number" value="250" min="1"></label>
+          </div>
+          <div id="ue-metrics" class="metrics-grid metrics-2"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="panel-ab" class="tab-panel" role="tabpanel" aria-labelledby="tab-ab" hidden>
+      <div class="split-grid">
+        <aside class="pane">
+          <div class="pane-head"><h2>A/B Test &amp; SRM Detector</h2></div>
+          <div class="form-2">
+            <label class="field"><span>Control Visitors</span><input id="ab-cv" type="number" value="5000" min="1"></label>
+            <label class="field"><span>Control Conv.</span><input id="ab-cc" type="number" value="240" min="0"></label>
+            <label class="field"><span>Treatment Visitors</span><input id="ab-tv" type="number" value="5050" min="1"></label>
+            <label class="field"><span>Treatment Conv.</span><input id="ab-tc" type="number" value="310" min="0"></label>
+          </div>
+          <button id="ab-run-btn" class="btn btn-primary" type="button">Analyze Experiment</button>
+          <div id="ab-results" class="metrics-grid metrics-2"></div>
+        </aside>
+        <div class="pane">
+          <div class="pane-head"><h2>Cohort Retention Heatmap (%)</h2><span class="badge">DuckDB Model</span></div>
+          <div id="cohort-table-wrap" class="table-wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>E-Commerce Ops &amp; Marketing Analytics v3.0.0 · Support SLA · Consumer Rights · Attribution · DuckDB</span>
+    <span class="mono">Offline-ready + FastAPI :8006</span>
+  </footer>
+
+  <script src="web/js/demo-data.js"></script>
+  <script src="web/js/local-ops.js"></script>
+  <script src="web/js/app.js"></script>
+</body>
+</html>

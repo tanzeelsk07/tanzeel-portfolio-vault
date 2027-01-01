@@ -1,0 +1,9 @@
+groups:
+  - name: ecom-ops-slo
+    rules:
+      - alert: EcomOpsHighErrorRate
+        expr: rate(ecom_ops_http_errors_total[5m]) / clamp_min(rate(ecom_ops_http_requests_total[5m]), 1) > 0.02
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "E-Commerce Ops HTTP 5xx ratio exceeds 2%"

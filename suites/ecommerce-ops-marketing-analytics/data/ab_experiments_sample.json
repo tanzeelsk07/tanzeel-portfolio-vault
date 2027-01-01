@@ -1,0 +1,602 @@
+[
+  {
+    "experiment_id": "EXP-0001",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.02,
+    "mde_relative": 0.1,
+    "required_per_arm": 80683,
+    "control_visitors": 5000,
+    "treatment_visitors": 5300,
+    "srm_injected": true
+  },
+  {
+    "experiment_id": "EXP-0002",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.028,
+    "mde_relative": 0.15,
+    "required_per_arm": 25979,
+    "control_visitors": 5500,
+    "treatment_visitors": 5500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0003",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.036,
+    "mde_relative": 0.2,
+    "required_per_arm": 11516,
+    "control_visitors": 6000,
+    "treatment_visitors": 6000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0004",
+    "surface": "banner_copy",
+    "baseline_rate": 0.044,
+    "mde_relative": 0.25,
+    "required_per_arm": 6103,
+    "control_visitors": 6500,
+    "treatment_visitors": 6500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0005",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.052,
+    "mde_relative": 0.3,
+    "required_per_arm": 3626,
+    "control_visitors": 7000,
+    "treatment_visitors": 7000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0006",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.06,
+    "mde_relative": 0.1,
+    "required_per_arm": 25740,
+    "control_visitors": 7500,
+    "treatment_visitors": 7500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0007",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.068,
+    "mde_relative": 0.15,
+    "required_per_arm": 10223,
+    "control_visitors": 5000,
+    "treatment_visitors": 5000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0008",
+    "surface": "banner_copy",
+    "baseline_rate": 0.076,
+    "mde_relative": 0.2,
+    "required_per_arm": 5205,
+    "control_visitors": 5500,
+    "treatment_visitors": 5800,
+    "srm_injected": true
+  },
+  {
+    "experiment_id": "EXP-0009",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.084,
+    "mde_relative": 0.25,
+    "required_per_arm": 3045,
+    "control_visitors": 6000,
+    "treatment_visitors": 6000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0010",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.092,
+    "mde_relative": 0.3,
+    "required_per_arm": 1949,
+    "control_visitors": 6500,
+    "treatment_visitors": 6500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0011",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.02,
+    "mde_relative": 0.1,
+    "required_per_arm": 80683,
+    "control_visitors": 7000,
+    "treatment_visitors": 7000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0012",
+    "surface": "banner_copy",
+    "baseline_rate": 0.028,
+    "mde_relative": 0.15,
+    "required_per_arm": 25979,
+    "control_visitors": 7500,
+    "treatment_visitors": 7500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0013",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.036,
+    "mde_relative": 0.2,
+    "required_per_arm": 11516,
+    "control_visitors": 5000,
+    "treatment_visitors": 5000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0014",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.044,
+    "mde_relative": 0.25,
+    "required_per_arm": 6103,
+    "control_visitors": 5500,
+    "treatment_visitors": 5500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0015",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.052,
+    "mde_relative": 0.3,
+    "required_per_arm": 3626,
+    "control_visitors": 6000,
+    "treatment_visitors": 6300,
+    "srm_injected": true
+  },
+  {
+    "experiment_id": "EXP-0016",
+    "surface": "banner_copy",
+    "baseline_rate": 0.06,
+    "mde_relative": 0.1,
+    "required_per_arm": 25740,
+    "control_visitors": 6500,
+    "treatment_visitors": 6500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0017",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.068,
+    "mde_relative": 0.15,
+    "required_per_arm": 10223,
+    "control_visitors": 7000,
+    "treatment_visitors": 7000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0018",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.076,
+    "mde_relative": 0.2,
+    "required_per_arm": 5205,
+    "control_visitors": 7500,
+    "treatment_visitors": 7500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0019",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.084,
+    "mde_relative": 0.25,
+    "required_per_arm": 3045,
+    "control_visitors": 5000,
+    "treatment_visitors": 5000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0020",
+    "surface": "banner_copy",
+    "baseline_rate": 0.092,
+    "mde_relative": 0.3,
+    "required_per_arm": 1949,
+    "control_visitors": 5500,
+    "treatment_visitors": 5500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0021",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.02,
+    "mde_relative": 0.1,
+    "required_per_arm": 80683,
+    "control_visitors": 6000,
+    "treatment_visitors": 6000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0022",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.028,
+    "mde_relative": 0.15,
+    "required_per_arm": 25979,
+    "control_visitors": 6500,
+    "treatment_visitors": 6800,
+    "srm_injected": true
+  },
+  {
+    "experiment_id": "EXP-0023",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.036,
+    "mde_relative": 0.2,
+    "required_per_arm": 11516,
+    "control_visitors": 7000,
+    "treatment_visitors": 7000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0024",
+    "surface": "banner_copy",
+    "baseline_rate": 0.044,
+    "mde_relative": 0.25,
+    "required_per_arm": 6103,
+    "control_visitors": 7500,
+    "treatment_visitors": 7500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0025",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.052,
+    "mde_relative": 0.3,
+    "required_per_arm": 3626,
+    "control_visitors": 5000,
+    "treatment_visitors": 5000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0026",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.06,
+    "mde_relative": 0.1,
+    "required_per_arm": 25740,
+    "control_visitors": 5500,
+    "treatment_visitors": 5500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0027",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.068,
+    "mde_relative": 0.15,
+    "required_per_arm": 10223,
+    "control_visitors": 6000,
+    "treatment_visitors": 6000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0028",
+    "surface": "banner_copy",
+    "baseline_rate": 0.076,
+    "mde_relative": 0.2,
+    "required_per_arm": 5205,
+    "control_visitors": 6500,
+    "treatment_visitors": 6500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0029",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.084,
+    "mde_relative": 0.25,
+    "required_per_arm": 3045,
+    "control_visitors": 7000,
+    "treatment_visitors": 7300,
+    "srm_injected": true
+  },
+  {
+    "experiment_id": "EXP-0030",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.092,
+    "mde_relative": 0.3,
+    "required_per_arm": 1949,
+    "control_visitors": 7500,
+    "treatment_visitors": 7500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0031",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.02,
+    "mde_relative": 0.1,
+    "required_per_arm": 80683,
+    "control_visitors": 5000,
+    "treatment_visitors": 5000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0032",
+    "surface": "banner_copy",
+    "baseline_rate": 0.028,
+    "mde_relative": 0.15,
+    "required_per_arm": 25979,
+    "control_visitors": 5500,
+    "treatment_visitors": 5500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0033",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.036,
+    "mde_relative": 0.2,
+    "required_per_arm": 11516,
+    "control_visitors": 6000,
+    "treatment_visitors": 6000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0034",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.044,
+    "mde_relative": 0.25,
+    "required_per_arm": 6103,
+    "control_visitors": 6500,
+    "treatment_visitors": 6500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0035",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.052,
+    "mde_relative": 0.3,
+    "required_per_arm": 3626,
+    "control_visitors": 7000,
+    "treatment_visitors": 7000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0036",
+    "surface": "banner_copy",
+    "baseline_rate": 0.06,
+    "mde_relative": 0.1,
+    "required_per_arm": 25740,
+    "control_visitors": 7500,
+    "treatment_visitors": 7800,
+    "srm_injected": true
+  },
+  {
+    "experiment_id": "EXP-0037",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.068,
+    "mde_relative": 0.15,
+    "required_per_arm": 10223,
+    "control_visitors": 5000,
+    "treatment_visitors": 5000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0038",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.076,
+    "mde_relative": 0.2,
+    "required_per_arm": 5205,
+    "control_visitors": 5500,
+    "treatment_visitors": 5500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0039",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.084,
+    "mde_relative": 0.25,
+    "required_per_arm": 3045,
+    "control_visitors": 6000,
+    "treatment_visitors": 6000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0040",
+    "surface": "banner_copy",
+    "baseline_rate": 0.092,
+    "mde_relative": 0.3,
+    "required_per_arm": 1949,
+    "control_visitors": 6500,
+    "treatment_visitors": 6500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0041",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.02,
+    "mde_relative": 0.1,
+    "required_per_arm": 80683,
+    "control_visitors": 7000,
+    "treatment_visitors": 7000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0042",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.028,
+    "mde_relative": 0.15,
+    "required_per_arm": 25979,
+    "control_visitors": 7500,
+    "treatment_visitors": 7500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0043",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.036,
+    "mde_relative": 0.2,
+    "required_per_arm": 11516,
+    "control_visitors": 5000,
+    "treatment_visitors": 5300,
+    "srm_injected": true
+  },
+  {
+    "experiment_id": "EXP-0044",
+    "surface": "banner_copy",
+    "baseline_rate": 0.044,
+    "mde_relative": 0.25,
+    "required_per_arm": 6103,
+    "control_visitors": 5500,
+    "treatment_visitors": 5500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0045",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.052,
+    "mde_relative": 0.3,
+    "required_per_arm": 3626,
+    "control_visitors": 6000,
+    "treatment_visitors": 6000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0046",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.06,
+    "mde_relative": 0.1,
+    "required_per_arm": 25740,
+    "control_visitors": 6500,
+    "treatment_visitors": 6500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0047",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.068,
+    "mde_relative": 0.15,
+    "required_per_arm": 10223,
+    "control_visitors": 7000,
+    "treatment_visitors": 7000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0048",
+    "surface": "banner_copy",
+    "baseline_rate": 0.076,
+    "mde_relative": 0.2,
+    "required_per_arm": 5205,
+    "control_visitors": 7500,
+    "treatment_visitors": 7500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0049",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.084,
+    "mde_relative": 0.25,
+    "required_per_arm": 3045,
+    "control_visitors": 5000,
+    "treatment_visitors": 5000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0050",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.092,
+    "mde_relative": 0.3,
+    "required_per_arm": 1949,
+    "control_visitors": 5500,
+    "treatment_visitors": 5800,
+    "srm_injected": true
+  },
+  {
+    "experiment_id": "EXP-0051",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.02,
+    "mde_relative": 0.1,
+    "required_per_arm": 80683,
+    "control_visitors": 6000,
+    "treatment_visitors": 6000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0052",
+    "surface": "banner_copy",
+    "baseline_rate": 0.028,
+    "mde_relative": 0.15,
+    "required_per_arm": 25979,
+    "control_visitors": 6500,
+    "treatment_visitors": 6500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0053",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.036,
+    "mde_relative": 0.2,
+    "required_per_arm": 11516,
+    "control_visitors": 7000,
+    "treatment_visitors": 7000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0054",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.044,
+    "mde_relative": 0.25,
+    "required_per_arm": 6103,
+    "control_visitors": 7500,
+    "treatment_visitors": 7500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0055",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.052,
+    "mde_relative": 0.3,
+    "required_per_arm": 3626,
+    "control_visitors": 5000,
+    "treatment_visitors": 5000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0056",
+    "surface": "banner_copy",
+    "baseline_rate": 0.06,
+    "mde_relative": 0.1,
+    "required_per_arm": 25740,
+    "control_visitors": 5500,
+    "treatment_visitors": 5500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0057",
+    "surface": "checkout_upi",
+    "baseline_rate": 0.068,
+    "mde_relative": 0.15,
+    "required_per_arm": 10223,
+    "control_visitors": 6000,
+    "treatment_visitors": 6300,
+    "srm_injected": true
+  },
+  {
+    "experiment_id": "EXP-0058",
+    "surface": "pdp_cta",
+    "baseline_rate": 0.076,
+    "mde_relative": 0.2,
+    "required_per_arm": 5205,
+    "control_visitors": 6500,
+    "treatment_visitors": 6500,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0059",
+    "surface": "cart_upsell",
+    "baseline_rate": 0.084,
+    "mde_relative": 0.25,
+    "required_per_arm": 3045,
+    "control_visitors": 7000,
+    "treatment_visitors": 7000,
+    "srm_injected": false
+  },
+  {
+    "experiment_id": "EXP-0060",
+    "surface": "banner_copy",
+    "baseline_rate": 0.092,
+    "mde_relative": 0.3,
+    "required_per_arm": 1949,
+    "control_visitors": 7500,
+    "treatment_visitors": 7500,
+    "srm_injected": false
+  }
+]

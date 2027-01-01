@@ -1,0 +1,103 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "experiment_id": {
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "control_rate": {
+      "title": "Control Rate",
+      "type": "number"
+    },
+    "treatment_rate": {
+      "title": "Treatment Rate",
+      "type": "number"
+    },
+    "relative_lift": {
+      "title": "Relative Lift",
+      "type": "number"
+    },
+    "z_stat": {
+      "title": "Z Stat",
+      "type": "number"
+    },
+    "p_value": {
+      "title": "P Value",
+      "type": "number"
+    },
+    "ci_95_low": {
+      "title": "Ci 95 Low",
+      "type": "number"
+    },
+    "ci_95_high": {
+      "title": "Ci 95 High",
+      "type": "number"
+    },
+    "significant_alpha_05": {
+      "title": "Significant Alpha 05",
+      "type": "boolean"
+    },
+    "srm_chi2": {
+      "title": "Srm Chi2",
+      "type": "number"
+    },
+    "srm_p_value": {
+      "title": "Srm P Value",
+      "type": "number"
+    },
+    "srm_detected": {
+      "title": "Srm Detected",
+      "type": "boolean"
+    },
+    "bayes_prob_treatment_wins": {
+      "title": "Bayes Prob Treatment Wins",
+      "type": "number"
+    },
+    "bayes_expected_loss_treatment": {
+      "title": "Bayes Expected Loss Treatment",
+      "type": "number"
+    },
+    "welch_t_stat": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Welch T Stat"
+    },
+    "welch_p_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Welch P Value"
+    }
+  },
+  "required": [
+    "experiment_id",
+    "control_rate",
+    "treatment_rate",
+    "relative_lift",
+    "z_stat",
+    "p_value",
+    "ci_95_low",
+    "ci_95_high",
+    "significant_alpha_05",
+    "srm_chi2",
+    "srm_p_value",
+    "srm_detected",
+    "bayes_prob_treatment_wins",
+    "bayes_expected_loss_treatment"
+  ],
+  "title": "AbTestResponse",
+  "type": "object"
+}

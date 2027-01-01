@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ecommerce-ops-marketing-analytics
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ecommerce-ops-marketing-analytics
+  template:
+    metadata:
+      labels:
+        app: ecommerce-ops-marketing-analytics
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "8006"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: ecom-ops
+          image: ecommerce-ops-marketing-analytics:3.0.0
+          ports:
+            - containerPort: 8006
+              name: http
+          readinessProbe:
+            httpGet: { path: /health, port: 8006 }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 150m, memory: 256Mi }
+            limits: { cpu: 1000m, memory: 1Gi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ecommerce-ops-marketing-analytics
+spec:
+  selector:
+    app: ecommerce-ops-marketing-analytics
+  ports:
+    - { name: http, port: 8006, targetPort: 8006 }
+  type: ClusterIP
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ecommerce-ops-marketing-analytics
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: ecommerce-ops-marketing-analytics }
+  minReplicas: 2
+  maxReplicas: 8
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 }

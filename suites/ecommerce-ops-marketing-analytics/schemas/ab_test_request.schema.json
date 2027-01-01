@@ -1,0 +1,75 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "experiment_id": {
+      "default": "exp-1",
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "control_visitors": {
+      "exclusiveMinimum": 0,
+      "title": "Control Visitors",
+      "type": "integer"
+    },
+    "control_conversions": {
+      "minimum": 0,
+      "title": "Control Conversions",
+      "type": "integer"
+    },
+    "treatment_visitors": {
+      "exclusiveMinimum": 0,
+      "title": "Treatment Visitors",
+      "type": "integer"
+    },
+    "treatment_conversions": {
+      "minimum": 0,
+      "title": "Treatment Conversions",
+      "type": "integer"
+    },
+    "expected_traffic_ratio": {
+      "default": 0.5,
+      "exclusiveMaximum": 1.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Expected Traffic Ratio",
+      "type": "number"
+    },
+    "control_values": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Control Values"
+    },
+    "treatment_values": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Treatment Values"
+    }
+  },
+  "required": [
+    "control_visitors",
+    "control_conversions",
+    "treatment_visitors",
+    "treatment_conversions"
+  ],
+  "title": "AbTestRequest",
+  "type": "object"
+}

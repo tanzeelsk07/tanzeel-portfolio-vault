@@ -1,0 +1,10 @@
+{
+  "title": "E-Commerce Ops & Marketing Analytics Telemetry",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    { "id": 1, "type": "timeseries", "title": "Requests / sec", "targets": [{ "expr": "sum(rate(ecom_ops_http_requests_total[1m])) by (route)" }] },
+    { "id": 2, "type": "barchart", "title": "Tickets Triaged by Intent", "targets": [{ "expr": "sum(ecom_ops_tickets_triaged_total) by (intent)" }] },
+    { "id": 3, "type": "barchart", "title": "Attribution Runs by Model", "targets": [{ "expr": "sum(ecom_ops_attribution_runs_total) by (model)" }] }
+  ]
+}

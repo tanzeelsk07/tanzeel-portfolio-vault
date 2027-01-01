@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "ticket_id": {
+      "default": "t-1",
+      "title": "Ticket Id",
+      "type": "string"
+    },
+    "subject": {
+      "default": "",
+      "title": "Subject",
+      "type": "string"
+    },
+    "body": {
+      "minLength": 1,
+      "title": "Body",
+      "type": "string"
+    },
+    "customer_tier": {
+      "default": "standard",
+      "title": "Customer Tier",
+      "type": "string"
+    },
+    "order_value_inr": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Order Value Inr",
+      "type": "number"
+    }
+  },
+  "required": [
+    "body"
+  ],
+  "title": "TriageRequest",
+  "type": "object"
+}

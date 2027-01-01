@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "eligible_for_refund": {
+      "title": "Eligible For Refund",
+      "type": "boolean"
+    },
+    "sla_compliant": {
+      "title": "Sla Compliant",
+      "type": "boolean"
+    },
+    "violations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Violations",
+      "type": "array"
+    },
+    "dark_pattern_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dark Pattern Flags",
+      "type": "array"
+    },
+    "recommended_action": {
+      "title": "Recommended Action",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "eligible_for_refund",
+    "sla_compliant",
+    "violations",
+    "dark_pattern_flags",
+    "recommended_action"
+  ],
+  "title": "RefundCaseResponse",
+  "type": "object"
+}

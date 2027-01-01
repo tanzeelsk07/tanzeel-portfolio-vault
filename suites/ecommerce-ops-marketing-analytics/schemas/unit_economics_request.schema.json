@@ -1,0 +1,57 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "gross_revenue_inr": {
+      "minimum": 0.0,
+      "title": "Gross Revenue Inr",
+      "type": "number"
+    },
+    "refunds_inr": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Refunds Inr",
+      "type": "number"
+    },
+    "cogs_inr": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Cogs Inr",
+      "type": "number"
+    },
+    "shipping_inr": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Shipping Inr",
+      "type": "number"
+    },
+    "payment_fee_inr": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Payment Fee Inr",
+      "type": "number"
+    },
+    "marketing_spend_inr": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Marketing Spend Inr",
+      "type": "number"
+    },
+    "new_customers": {
+      "default": 1,
+      "minimum": 1,
+      "title": "New Customers",
+      "type": "integer"
+    },
+    "repeat_multiplier": {
+      "default": 2.2,
+      "minimum": 1.0,
+      "title": "Repeat Multiplier",
+      "type": "number"
+    }
+  },
+  "required": [
+    "gross_revenue_inr"
+  ],
+  "title": "UnitEconomicsRequest",
+  "type": "object"
+}
