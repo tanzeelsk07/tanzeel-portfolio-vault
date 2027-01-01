@@ -44,6 +44,12 @@ class TestJsonHealer(unittest.TestCase):
         self.assertFalse(res["ok"])
         self.assertEqual(len(res["schema_errors"]), 3)
 
+    def test_repairs_unclosed_fence_and_brace(self):
+        broken = "```json\n// unclosed output\n{\n  tool: 'flag_ue5_defect',\n  line: 10,\n"
+        res = heal_and_validate(broken, {"type": "object", "required": ["tool", "line"]})
+        self.assertTrue(res["ok"], res)
+        self.assertEqual(res["parsed"], {"tool": "flag_ue5_defect", "line": 10})
+
 
 if __name__ == "__main__":
     unittest.main()

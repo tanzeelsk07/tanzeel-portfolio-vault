@@ -19,11 +19,15 @@ def repair_json_text(raw: str) -> Tuple[str, List[str]]:
     repairs: List[str] = []
     s = raw.strip()
 
-    # 1. Strip markdown code fences
+    # 1. Strip markdown code fences (closed or unclosed opening fence)
     fence = re.search(r"```(?:json)?\s*([\s\S]*?)```", s, re.I)
     if fence:
         s = fence.group(1).strip()
         repairs.append("Stripped markdown code fence")
+    elif re.match(r"^```(?:json)?\s*", s, re.I):
+        s = re.sub(r"^```(?:json)?\s*", "", s, flags=re.I)
+        s = re.sub(r"```\s*$", "", s).strip()
+        repairs.append("Stripped unclosed markdown code fence")
 
     # 2. Replace smart quotes with ASCII double quotes
     if any(ch in s for ch in ("“", "”", "‘", "’")):
@@ -61,13 +65,7 @@ def repair_json_text(raw: str) -> Tuple[str, List[str]]:
         s = ns
         repairs.append("Quoted unquoted object keys")
 
-    # 7. Strip trailing commas before } or ]
-    ns = re.sub(r",\s*([}\]])", r"\1", s)
-    if ns != s:
-        s = ns
-        repairs.append("Removed trailing commas")
-
-    # 8. Balance unclosed braces/brackets
+    # 7. Balance unclosed braces/brackets BEFORE trailing-comma cleanup
     open_curly = s.count("{") - s.count("}")
     open_sq = s.count("[") - s.count("]")
     if open_sq > 0:
@@ -76,6 +74,12 @@ def repair_json_text(raw: str) -> Tuple[str, List[str]]:
     if open_curly > 0:
         s += "}" * open_curly
         repairs.append(f"Closed {open_curly} missing '}}' brace(s)")
+
+    # 8. Strip trailing commas before } or ]
+    ns = re.sub(r",\s*([}\]])", r"\1", s)
+    if ns != s:
+        s = ns
+        repairs.append("Removed trailing commas")
 
     return s, repairs
 

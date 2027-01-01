@@ -14,7 +14,7 @@ a{color:var(--brass);text-decoration:none}
 .top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:rgba(6,9,14,.92);border-bottom:1px solid var(--bline)}
 .brand{font-family:var(--fd);font-size:1.05rem}.badge{font-family:var(--fm);font-size:.68rem;padding:3px 8px;border:1px solid var(--bline);color:var(--brass);border-radius:2px}
 .btn{padding:7px 13px;font-family:var(--fm);font-size:.75rem;border:1px solid var(--line);background:var(--slate);color:var(--ink);border-radius:2px;cursor:pointer}
-.btn:hover{border-color:var(--brass);color:var(--brass)}.btn-p{background:linear-gradient(180deg,#f0c476,#c99746);color:#06090e;border-color:var(--brass);font-weight:600}
+.btn:hover{border-color:var(--brass);color:var(--brass)}.btn-p{background:linear-gradient(180deg,#f0c476,#c99746);color:#06090e;border-color:var(--brass);font-weight:600}.btn-p:hover,.btn-p:focus-visible{color:#06090e;filter:brightness(1.06)}
 main{width:min(1280px,calc(100% - 32px));margin:24px auto 48px}
 h1{font-family:var(--fd);margin:0 0 6px;font-size:clamp(1.5rem,2.6vw,2.1rem)}.sub{color:var(--muted);margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -89,6 +89,7 @@ function repair(raw) {
   const repairs = []; let s = raw.trim();
   const f = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
   if (f) { s = f[1].trim(); repairs.push('Stripped markdown code fence'); }
+  else if (/^```(?:json)?\s*/i.test(s)) { s = s.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim(); repairs.push('Stripped unclosed markdown code fence'); }
   if (/[“”‘’]/.test(s)) { s = s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'"); repairs.push('Normalized smart quotes'); }
   const c = s.replace(/^\s*\/\/.*$/gm,'').replace(/\/\*[\s\S]*?\*\//g,'');
   if (c !== s) { s = c; repairs.push('Removed JS/C comments'); }
@@ -98,12 +99,12 @@ function repair(raw) {
   if (s.includes("'")) { const n = s.replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, (_, m) => JSON.stringify(m)); if (n !== s) { s = n; repairs.push('Converted single quotes to double quotes'); } }
   const k = s.replace(/([{\s,])([A-Za-z_][A-Za-z0-9_]*)\s*:/g, '$1"$2":');
   if (k !== s) { s = k; repairs.push('Quoted bare object keys'); }
-  const t = s.replace(/,\s*([}\]])/g, '$1');
-  if (t !== s) { s = t; repairs.push('Removed trailing commas'); }
   const os = (s.match(/\[/g)||[]).length - (s.match(/\]/g)||[]).length;
   if (os > 0) { s += ']'.repeat(os); repairs.push(`Closed ${os} missing ']' bracket(s)`); }
   const oc = (s.match(/\{/g)||[]).length - (s.match(/\}/g)||[]).length;
   if (oc > 0) { s += '}'.repeat(oc); repairs.push(`Closed ${oc} missing '}' brace(s)`); }
+  const t = s.replace(/,\s*([}\]])/g, '$1');
+  if (t !== s) { s = t; repairs.push('Removed trailing commas'); }
   return {s, repairs};
 }
 
