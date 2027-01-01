@@ -1,114 +1,191 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAG Citation &amp; Policy Auditor | Shaikh Tanzeel Hussain</title>
-<meta name="description" content="Sentence-level RAG claim verifier detecting numeric/deadline hallucinations and missing policy exceptions. Browser app + Python auditor.py CLI.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#06090e;--slate:#0c131d;--panel:#111a27;--code:#070b11;--ink:#f6f1e7;--muted:#a8b2c2;--brass:#e8b86d;--cyan:#5ce1e6;--ok:#5dd39e;--warn:#f2c14e;--err:#ff6b6b;--line:rgba(168,178,194,.16);--bline:rgba(232,184,109,.35);--fd:'Cinzel',Georgia,serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.5}
-a{color:var(--brass);text-decoration:none}
-.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:rgba(6,9,14,.92);border-bottom:1px solid var(--bline)}
-.brand{font-family:var(--fd);font-size:1.05rem}.badge{font-family:var(--fm);font-size:.68rem;padding:3px 8px;border:1px solid var(--bline);color:var(--brass);border-radius:2px}
-.btn{padding:7px 13px;font-family:var(--fm);font-size:.75rem;border:1px solid var(--line);background:var(--slate);color:var(--ink);border-radius:2px;cursor:pointer}
-.btn:hover{border-color:var(--brass);color:var(--brass)}.btn-p{background:linear-gradient(180deg,#f0c476,#c99746);color:#06090e;border-color:var(--brass);font-weight:600}
-main{width:min(1280px,calc(100% - 32px));margin:24px auto 48px}
-h1{font-family:var(--fd);margin:0 0 6px;font-size:clamp(1.5rem,2.6vw,2.1rem)}.sub{color:var(--muted);margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
-.card h2{font-family:var(--fd);font-size:.96rem;color:var(--brass);margin:0 0 10px}
-textarea{width:100%;min-height:175px;background:var(--code);color:#e4ebf4;border:1px solid var(--line);border-radius:2px;padding:10px;font-family:var(--fm);font-size:.78rem;resize:vertical}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
-.kpi{background:var(--slate);border:1px solid var(--line);border-left:3px solid var(--brass);padding:10px 12px}
-.kpi strong{display:block;font-family:var(--fm);font-size:1.2rem}.kpi span{font-size:.72rem;color:var(--muted)}
-.claim{background:var(--slate);border:1px solid var(--line);border-left:3px solid var(--cyan);padding:12px;margin-bottom:10px;border-radius:2px}
-.claim.SUPPORTED{border-left-color:var(--ok)}.claim.NUMERIC_MISMATCH{border-left-color:var(--err)}.claim.EXCEPTION_MISSING{border-left-color:var(--warn)}
-.tag{font-family:var(--fm);font-size:.67rem;padding:2px 6px;border-radius:2px;border:1px solid currentColor;margin-right:8px}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>rag-citation-policy-auditor — Multilingual RAG &amp; Legal Compliance Viewer</title>
+  <meta name="description" content="Audit English, Hindi, Marathi, and Hinglish RAG answers against source clauses, citations, INR figures, and Indian consumer / SaaS legal policy packs." />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("rcpa-color-scheme");
+      if (saved === "light" || saved === "dark") {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute("content", saved);
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./web/styles/tokens.css" />
+  <link rel="stylesheet" href="./web/styles/layout.css" />
+  <link rel="stylesheet" href="./web/styles/components.css" />
 </head>
 <body>
-<header class="top">
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="brand">RAG CITATION &amp; POLICY AUDITOR</span><span class="badge">PYTHON CLI + LIVE WEB APP</span></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <a class="btn" href="https://github.com/tanzeelsk07/tanzeel-portfolio-vault">← Portfolio Vault</a>
-    <a class="btn" href="https://github.com/tanzeelsk07/rag-citation-policy-auditor">GitHub Source (auditor.py)</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">RAG</div>
+        <div>
+          <h1 class="brand-title">rag-citation-policy-auditor</h1>
+          <p class="brand-sub">Multilingual claim grounding (EN / HI / MR / Hinglish) · Legal &amp; Consumer Policy DSL</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <span id="status-badge" class="badge badge-info">READY</span>
+        <button id="dl-json-btn" class="btn" type="button">Export JSON</button>
+        <button id="dl-html-btn" class="btn" type="button">Export HTML</button>
+        <button id="theme-toggle" class="btn" type="button">Light Theme</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Audit Controls">
+      <div class="toolbar-group">
+        <label class="control-label" for="mode-select">Engine
+          <select id="mode-select" class="select-input">
+            <option value="offline">Offline Browser Engine</option>
+            <option value="api">Live FastAPI Service</option>
+          </select>
+        </label>
+        <label class="control-label" for="api-url">API URL
+          <input id="api-url" class="text-input" type="url" value="http://127.0.0.1:8003" />
+        </label>
+      </div>
+      <div class="toolbar-group">
+        <div id="pack-toggles" class="pack-toggles" aria-label="Policy Packs"></div>
+        <button id="audit-btn" class="btn btn-primary" type="button">Run Compliance Audit</button>
+      </div>
+    </section>
+
+    <main class="main-content">
+      <section class="kpi-strip" aria-label="Audit KPIs">
+        <article class="kpi-card">
+          <div class="kpi-label">Compliance</div>
+          <div id="kpi-status" class="kpi-value">—</div>
+          <div id="engine-note" class="kpi-sub">Offline browser engine</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Groundedness</div>
+          <div id="kpi-grounded" class="kpi-value">—</div>
+          <div class="kpi-sub">Supported / total claims</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Detected Lang</div>
+          <div id="kpi-lang" class="kpi-value">—</div>
+          <div class="kpi-sub">Script &amp; lexical detector</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Policy Flags</div>
+          <div id="kpi-violations" class="kpi-value">—</div>
+          <div class="kpi-sub">Blocks / Warnings</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Latency</div>
+          <div id="kpi-latency" class="kpi-value">—</div>
+          <div class="kpi-sub">Audit execution time</div>
+        </article>
+      </section>
+
+      <section aria-label="Multilingual and Legal Presets">
+        <div id="preset-strip" class="preset-strip"></div>
+      </section>
+
+      <section class="editor-grid" aria-label="Source and Answer Editors">
+        <article class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Source Policy / Contract Clauses</h2>
+            <span class="mono" style="font-size:11px;color:var(--text-muted)">Devanagari &amp; Latin supported</span>
+          </div>
+          <div class="panel-body">
+            <label class="sr-only" for="source-input">Source Policy or Contract</label>
+            <textarea id="source-input" class="code-editor" spellcheck="false"></textarea>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Generated RAG Answer</h2>
+            <span class="mono" style="font-size:11px;color:var(--text-muted)">₹ / lakhs / crores / [doc:id]</span>
+          </div>
+          <div class="panel-body">
+            <label class="sr-only" for="answer-input">Generated RAG Answer</label>
+            <textarea id="answer-input" class="code-editor" spellcheck="false"></textarea>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" aria-label="Inline Claim Highlighting">
+        <div class="panel-header">
+          <h2 class="panel-title">Inline Claim Highlighting</h2>
+          <div class="legend-strip">
+            <span class="badge badge-ok">SUPPORTED</span>
+            <span class="badge badge-warn">WEAK</span>
+            <span class="badge badge-halluc">HALLUCINATED</span>
+            <span class="badge badge-block">POLICY_BLOCK</span>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="highlight-view" class="highlight-surface"></div>
+        </div>
+      </section>
+
+      <section class="results-grid" aria-label="Detailed Verdict and Policy Inspector">
+        <article class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Inspection Views</h2>
+            <div class="tabs" role="tablist">
+              <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="claims">Claim Matrix</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="policies">Policy Rules (17)</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="bench">EN/HI/MR Benchmark</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="table-scroll" data-tab-panel="claims">
+              <table class="data-table">
+                <thead>
+                  <tr><th>#</th><th>Verdict</th><th>Overlap</th><th>Claim</th><th>Rationale</th></tr>
+                </thead>
+                <tbody id="claims-body"></tbody>
+              </table>
+            </div>
+            <div class="table-scroll" data-tab-panel="policies" hidden>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Rule ID</th><th>Pack</th><th>Severity</th><th>Title</th></tr>
+                </thead>
+                <tbody id="policy-inspector"></tbody>
+              </table>
+            </div>
+            <div class="table-scroll" data-tab-panel="bench" hidden>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Language</th><th>n</th><th>Precision</th><th>Recall</th><th>F1</th><th>FPR</th></tr>
+                </thead>
+                <tbody id="benchmark-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Policy Violations &amp; Risk Red Flags</h2>
+            <span class="mono" style="font-size:11px;color:var(--text-muted)">PII masked automatically</span>
+          </div>
+          <div class="panel-body">
+            <ul id="violations-list" class="viol-list"></ul>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>rag-citation-policy-auditor v3.0.0 · Multilingual RAG &amp; Legal Compliance Engine</span>
+      <span>MIT License · OpenAPI 3.1 + SQLite WAL + YAML Policy DSL</span>
+    </footer>
   </div>
-</header>
-<main>
-  <h1>Claim-to-Source Grounding &amp; Policy Exception Verifier</h1>
-  <p class="sub">Paste any source contract, policy, or technical doc alongside an AI answer. Mirrors <code>auditor.py</code> sentence-level overlap, invented-number checks, and missing-exception detection.</p>
-  <div class="row">
-    <button class="btn" id="p-refund" type="button">Preset: Refund Policy</button>
-    <button class="btn" id="p-ue5" type="button">Preset: UE5 Threading Doc</button>
-    <button class="btn btn-p" id="btn-audit" type="button">Audit Claims</button>
-    <button class="btn" id="exp-md" type="button">Export Markdown</button>
-    <button class="btn" id="exp-json" type="button">Export JSON</button>
-  </div>
-  <div class="grid">
-    <section class="card"><h2>Source Document / Policy Clauses</h2><textarea id="src"></textarea></section>
-    <section class="card"><h2>Candidate AI Response</h2><textarea id="ans"></textarea></section>
-  </div>
-  <section class="kpis" id="kpis"></section>
-  <section class="card"><h2>Claim-by-Claim Verdict Breakdown</h2><div id="claims"></div></section>
-</main>
-<script>
-const STOP = new Set(['the','and','for','that','this','with','from','are','was','were','has','have','had','will','can','may','your','our','you','not','but','into','after','before','when','then','also','they','them','been','being','than','more','very','such','about','there','their']);
-const EXC = ['except','unless','however','pending','no fixed','not guaranteed','holiday','dispute'];
-const tok = s => new Set((s.toLowerCase().match(/[a-z0-9_]+/g)||[]).filter(w => w.length>2 && !STOP.has(w)));
-const nums = s => new Set(s.match(/\b\d+(?:\.\d+)?\b/g)||[]);
-const split = s => s.trim().split(/(?<=[.!?])\s+|\n+/).map(x=>x.trim()).filter(x=>x.length>8);
-const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const PRE = {
-  refund:{
-    src:"Clause 4.2: Refunds are reviewed after return inspection. No fixed payout deadline is stated for flagged disputes pending bank reconciliation.",
-    ans:"Refunds are reviewed after return inspection. Your payout is guaranteed within 24 hours. Always instant credit with zero delay. Flagged disputes depend on pending bank reconciliation with no fixed deadline."
-  },
-  ue5:{
-    src:"NativeThreadSafeUpdateAnimation executes on a worker thread. Cache plain-old-data fields like FVector velocity during NativeUpdateAnimation on the game thread. Calling GetWorld or actor UObject methods directly on the worker thread is unsafe.",
-    ans:"NativeThreadSafeUpdateAnimation executes on a worker thread. Cache plain-old-data fields like FVector velocity on the game thread during NativeUpdateAnimation. It is guaranteed 100% safe to call GetWorld directly."
-  }
-};
-let last = null;
-function run(){
-  const srcT = document.getElementById('src').value, ansT = document.getElementById('ans').value;
-  const sSents = split(srcT), sTokAll = tok(srcT), sNum = nums(srcT);
-  const srcHasExc = EXC.some(e => srcT.toLowerCase().includes(e));
-  let sup = 0;
-  const claims = split(ansT).map((cl, i) => {
-    const ct = tok(cl), cn = nums(cl);
-    let best = '', bSc = 0;
-    sSents.forEach(s => { const st = tok(s); if(!ct.size) return; const ov=[...ct].filter(x=>st.has(x)).length/ct.size; if(ov>bSc){bSc=ov;best=s;} });
-    const gOv = ct.size ? [...ct].filter(x=>sTokAll.has(x)).length/ct.size : 0;
-    const sc = Math.max(bSc, gOv*0.9);
-    const badNums = [...cn].filter(n => !sNum.has(n));
-    const hasAbs = /\b(guaranteed|always|instant|automatically|fixed)\b/i.test(cl);
-    const hasExc = EXC.some(e => cl.toLowerCase().includes(e));
-    let verdict='UNSUPPORTED', reason=`Low source overlap (${Math.round(sc*100)}%) — needs citation.`;
-    if(badNums.length){ verdict='NUMERIC_MISMATCH'; reason=`Cites number(s) [${badNums.join(', ')}] absent from source.`; }
-    else if(hasAbs && srcHasExc && !hasExc){ verdict='EXCEPTION_MISSING'; reason='Uses guarantee/absolute wording while omitting source caveat/exception.'; }
-    else if(sc>=0.45){ verdict='SUPPORTED'; reason=`Grounded (${Math.round(sc*100)}% lexical overlap).`; sup++; }
-    return {index:i+1,claim:cl,verdict,overlap:Math.round(sc*100),evidence:best,reason};
-  });
-  const pct = claims.length ? Math.round((sup/claims.length)*1000)/10 : 0;
-  last = {summary:{total:claims.length,supported:sup,flagged:claims.length-sup,grounded_pct:pct},claims};
-  document.getElementById('kpis').innerHTML = [[claims.length,'Total Claims'],[sup,'Supported'],[claims.length-sup,'Flagged'],[pct+'%','Groundedness']].map(([v,l])=>`<div class="kpi"><strong>${v}</strong><span>${l}</span></div>`).join('');
-  document.getElementById('claims').innerHTML = claims.map(c => {
-    const col = c.verdict==='SUPPORTED'?'var(--ok)':c.verdict==='NUMERIC_MISMATCH'?'var(--err)':c.verdict==='EXCEPTION_MISSING'?'var(--warn)':'var(--cyan)';
-    return `<div class="claim ${c.verdict}"><div><span class="tag" style="color:${col}">${c.verdict}</span><strong style="font-size:.88rem">#${c.index}: ${esc(c.claim)}</strong></div><div style="font-size:.78rem;color:var(--muted);margin-top:6px">${esc(c.reason)} · Overlap: ${c.overlap}%</div><div style="font-family:var(--fm);font-size:.72rem;color:#c9d3e1;margin-top:4px">Closest clause: "${esc(c.evidence)}"</div></div>`;
-  }).join('');
-}
-function dl(n,t,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click();}
-document.getElementById('exp-json').onclick=()=>last&&dl('rag-audit.json',JSON.stringify(last,null,2),'application/json');
-document.getElementById('exp-md').onclick=()=>last&&dl('rag-audit.md',['# RAG Citation Audit',`- Groundedness: ${last.summary.grounded_pct}%`,'',...last.claims.map(c=>`- **${c.verdict}** (${c.overlap}%): ${c.claim} — ${c.reason}`)].join('\n'),'text/markdown');
-document.getElementById('p-refund').onclick=()=>{src.value=PRE.refund.src;ans.value=PRE.refund.ans;run();};
-document.getElementById('p-ue5').onclick=()=>{src.value=PRE.ue5.src;ans.value=PRE.ue5.ans;run();};
-document.getElementById('btn-audit').onclick=run;
-document.getElementById('p-refund').click();
-</script>
+
+  <script type="module" src="./web/js/app.js"></script>
 </body>
 </html>

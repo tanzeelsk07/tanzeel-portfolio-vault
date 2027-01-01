@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Lint (ruff)
+        run: ruff check src tests scripts auditor.py locustfile.py
+
+      - name: Type check (mypy --strict)
+        run: mypy --strict src/rag_auditor
+
+      - name: Tests & branch coverage (>= 90%)
+        run: pytest --cov=src/rag_auditor --cov-branch --cov-fail-under=90 tests
+
+      - name: Verify JS viewer syntax
+        run: |
+          node --check web/js/demo-data.js
+          node --check web/js/local-auditor.js
+          node --check web/js/app.js
+
+      - name: Run multilingual benchmark
+        run: python scripts/run_benchmark.py

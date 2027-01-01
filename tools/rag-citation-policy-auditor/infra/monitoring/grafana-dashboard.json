@@ -1,0 +1,28 @@
+{
+  "title": "rag-citation-policy-auditor Operations",
+  "schemaVersion": 39,
+  "tags": ["rag", "multilingual", "compliance"],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Audit Runs by Language & Outcome",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum by (language, outcome) (rate(auditor_runs_total[5m]))", "legendFormat": "{{language}} · {{outcome}}" }]
+    },
+    {
+      "id": 2,
+      "title": "Claims by Verdict",
+      "type": "bargauge",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "expr": "sum by (verdict) (rate(auditor_claims_total[5m]))", "legendFormat": "{{verdict}}" }]
+    },
+    {
+      "id": 3,
+      "title": "Policy Violations by Pack & Severity",
+      "type": "timeseries",
+      "gridPos": { "h": 7, "w": 24, "x": 0, "y": 8 },
+      "targets": [{ "expr": "sum by (pack, severity) (rate(auditor_policy_violations_total[5m]))", "legendFormat": "{{pack}} · {{severity}}" }]
+    }
+  ]
+}

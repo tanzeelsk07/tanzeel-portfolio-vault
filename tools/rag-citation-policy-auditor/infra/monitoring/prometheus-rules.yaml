@@ -1,0 +1,22 @@
+groups:
+  - name: rag-auditor-slo
+    rules:
+      - alert: AuditorHigh5xxRate
+        expr: |
+          sum(rate(auditor_http_errors_total[5m]))
+            / clamp_min(sum(rate(auditor_http_requests_total[5m])), 1) > 0.01
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "rag-citation-policy-auditor 5xx rate exceeded 1%"
+
+      - alert: AuditorPolicyBlockSpike
+        expr: |
+          sum(rate(auditor_runs_total{outcome="BLOCK"}[10m]))
+            / clamp_min(sum(rate(auditor_runs_total[10m])), 1) > 0.30
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Audit BLOCK outcome ratio exceeded 30% over 10m"

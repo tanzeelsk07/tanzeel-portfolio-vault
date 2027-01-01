@@ -1,0 +1,105 @@
+pack_id: indian_consumer_rights
+name: Indian Consumer Rights & E-Commerce Dark Patterns Pack
+version: "3.0.0"
+jurisdiction: "India (CPA 2019 / E-Commerce Rules / CCPA Dark Patterns Guidelines)"
+description: Detects dark-pattern phrasing, drip pricing, false urgency, basket sneaking, forced continuity, and refund/SLA misrepresentations across EN, HI, MR, and Hinglish.
+rules:
+  - rule_id: IN_CR_001
+    title: False Urgency Dark Pattern
+    severity: WARN
+    category: dark_pattern
+    description: Flags artificial countdown or scarcity pressure without verifiable inventory reference.
+    predicate: regex
+    patterns:
+      - "(?i)\\b(only\\s+\\d+\\s+left|last\\s+chance\\s+today|hurry\\s+before\\s+it\\s+expires|offer\\s+ends\\s+in\\s+\\d+\\s*(?:min|sec))\\b"
+      - "(?:केवल\\s*\\d+\\s*बचे|आखिरी\\s*मौका|फक्त\\s*\\d+\\s*शिल्लक|shevatachi\\s*sandhi)"
+    remediation: Replace artificial scarcity copy with verifiable stock count or remove countdown wording.
+
+  - rule_id: IN_CR_002
+    title: Drip Pricing / Hidden Charges Disclosure
+    severity: BLOCK
+    category: pricing_transparency
+    description: Blocks claims advertising "no extra charges" or flat prices while omitting mandatory fees/GST/convenience charges.
+    predicate: regex
+    patterns:
+      - "(?i)\\b(zero\\s+hidden\\s+fees?|no\\s+extra\\s+charges?\\s+ever|all[- ]inclusive\\s+with\\s+taxes?\\s+excluded)\\b"
+      - "(?i)\\b(convenience\\s+fee\\s+added\\s+at\\s+final\\s+step|extra\\s+charge\\s+revealed\\s+after\\s+checkout)\\b"
+      - "(?:अंतिम\\s*चरण\\s*में\\s*अतिरिक्त\\s*शुल्क|चेकआउट\\s*नंतर\\s*अतिरिक्त\\s*आकार)"
+    remediation: Disclose full tax-inclusive checkout total upfront prior to payment intent.
+
+  - rule_id: IN_CR_003
+    title: Forced Continuity / Auto-Debit Trap
+    severity: BLOCK
+    category: subscription_compliance
+    description: Detects automatic paid renewals after free trials without explicit affirmative consent disclosure.
+    predicate: regex
+    patterns:
+      - "(?i)\\b(automatically\\s+charged?\\s+after\\s+trial|silently\\s+converted?\\s+to\\s+paid|no\\s+cancellation\\s+allowed\\s+after\\s+trial)\\b"
+      - "(?:परीक्षण\\s*के\\s*बाद\\s*अपने\\s*आप\\s*पैसा\\s*कटेगा|चाचणीनंतर\\s*आपोआप\\s*पैसे\\s*कापले\\s*जातील)"
+    remediation: Add explicit opt-in consent and one-click cancellation instructions before charging.
+
+  - rule_id: IN_CR_004
+    title: Basket Sneaking / Pre-Checked Add-On
+    severity: BLOCK
+    category: dark_pattern
+    description: Flags pre-selected paid insurance, donations, or add-ons bundled without separate consent.
+    predicate: regex
+    patterns:
+      - "(?i)\\b(pre[- ]?checked\\s+(?:add-?on|insurance|donation|warranty)|automatically\\s+added\\s+to\\s+(?:your\\s+)?cart)\\b"
+      - "(?:कार्ट\\s*में\\s*अपने\\s*आप\\s*जोड़ा\\s*गया|आपोआप\\s*कार्टमध्ये\\s*जोडले)"
+    remediation: Keep optional add-ons unchecked by default and capture explicit buyer selection.
+
+  - rule_id: IN_CR_005
+    title: Absolute Instant Refund Claim
+    severity: WARN
+    category: refund_sla
+    description: Flags unconditional instant refund promises that omit inspection, dispute, or bank settlement caveats.
+    predicate: missing_disclaimer
+    keywords:
+      - "instant refund"
+      - "guaranteed refund"
+      - "zero delay"
+      - "तुरंत वापसी"
+      - "त्वरित परतावा"
+      - "turant refund"
+    disclaimer_keywords:
+      - "subject to"
+      - "inspection"
+      - "pending"
+      - "exception"
+      - "holiday"
+      - "बशर्ते"
+      - "जांच"
+      - "तपासणी"
+      - "प्रलंबित"
+    remediation: State inspection requirements and bank settlement SLA ranges explicitly.
+
+  - rule_id: IN_CR_006
+    title: No-Return / Waiver of Statutory Rights
+    severity: WARN
+    category: consumer_rights
+    description: Flags blanket language claiming buyers waive all statutory refund rights even for defective goods.
+    predicate: regex
+    patterns:
+      - "(?i)\\b(no\\s+refunds?\\s+under\\s+any\\s+circumstances?|no\\s+return\\s+even\\s+if\\s+defective|waives?\\s+all\\s+statutory\\s+rights?)\\b"
+      - "(?:किसी\\s*भी\\s*स्थिति\\s*में\\s*वापसी\\s*नहीं|सदोष\\s*असल्यासही\\s*परतावा\\s*नाही)"
+    remediation: Carve out remedies for defective, counterfeit, or undelivered goods.
+
+  - rule_id: IN_CR_007
+    title: Missing Grievance Officer Disclosure Reference
+    severity: INFO
+    category: e_commerce_rules
+    description: Advises mentioning grievance redressal escalation when explaining dispute timelines.
+    predicate: missing_disclaimer
+    keywords:
+      - "grievance"
+      - "dispute resolution"
+      - "शिकायत"
+      - "तक्रार"
+    disclaimer_keywords:
+      - "grievance officer"
+      - "48 hours"
+      - "30 days"
+      - "email"
+      - "अधिकारी"
+    remediation: Include grievance officer contact SLA (acknowledge within 48 hours, resolve within 30 days).

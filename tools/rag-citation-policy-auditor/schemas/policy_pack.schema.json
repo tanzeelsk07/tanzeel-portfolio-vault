@@ -1,0 +1,135 @@
+{
+  "$defs": {
+    "PolicyRuleDef": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/SeverityTier"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "languages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Languages",
+          "type": "array"
+        },
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "patterns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Patterns",
+          "type": "array"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Keywords",
+          "type": "array"
+        },
+        "disclaimer_keywords": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Disclaimer Keywords",
+          "type": "array"
+        },
+        "require_citation": {
+          "default": false,
+          "title": "Require Citation",
+          "type": "boolean"
+        },
+        "target": {
+          "default": "answer",
+          "title": "Target",
+          "type": "string"
+        },
+        "remediation": {
+          "default": "",
+          "title": "Remediation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "title",
+        "severity",
+        "category",
+        "description",
+        "predicate"
+      ],
+      "title": "PolicyRuleDef",
+      "type": "object"
+    },
+    "SeverityTier": {
+      "enum": [
+        "BLOCK",
+        "WARN",
+        "INFO"
+      ],
+      "title": "SeverityTier",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "pack_id": {
+      "title": "Pack Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "version": {
+      "default": "1.0.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "jurisdiction": {
+      "default": "IN / Global",
+      "title": "Jurisdiction",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/PolicyRuleDef"
+      },
+      "minItems": 1,
+      "title": "Rules",
+      "type": "array"
+    }
+  },
+  "required": [
+    "pack_id",
+    "name",
+    "description",
+    "rules"
+  ],
+  "title": "PolicyPackDef",
+  "type": "object"
+}

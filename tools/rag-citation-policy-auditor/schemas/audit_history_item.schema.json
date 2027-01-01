@@ -1,0 +1,64 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "audit_id": {
+      "title": "Audit Id",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "language": {
+      "title": "Language",
+      "type": "string"
+    },
+    "document_ref": {
+      "title": "Document Ref",
+      "type": "string"
+    },
+    "total_claims": {
+      "title": "Total Claims",
+      "type": "integer"
+    },
+    "supported": {
+      "title": "Supported",
+      "type": "integer"
+    },
+    "flagged": {
+      "title": "Flagged",
+      "type": "integer"
+    },
+    "grounded_pct": {
+      "title": "Grounded Pct",
+      "type": "number"
+    },
+    "policy_blocks": {
+      "title": "Policy Blocks",
+      "type": "integer"
+    },
+    "policy_warnings": {
+      "title": "Policy Warnings",
+      "type": "integer"
+    },
+    "compliance_status": {
+      "title": "Compliance Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "audit_id",
+    "created_at",
+    "language",
+    "document_ref",
+    "total_claims",
+    "supported",
+    "flagged",
+    "grounded_pct",
+    "policy_blocks",
+    "policy_warnings",
+    "compliance_status"
+  ],
+  "title": "AuditHistoryItem",
+  "type": "object"
+}

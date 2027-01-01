@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "day": {
+      "title": "Day",
+      "type": "string"
+    },
+    "language": {
+      "title": "Language",
+      "type": "string"
+    },
+    "runs": {
+      "title": "Runs",
+      "type": "integer"
+    },
+    "avg_grounded_pct": {
+      "title": "Avg Grounded Pct",
+      "type": "number"
+    },
+    "total_blocks": {
+      "title": "Total Blocks",
+      "type": "integer"
+    },
+    "total_warnings": {
+      "title": "Total Warnings",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "day",
+    "language",
+    "runs",
+    "avg_grounded_pct",
+    "total_blocks",
+    "total_warnings"
+  ],
+  "title": "ComplianceTrendPoint",
+  "type": "object"
+}

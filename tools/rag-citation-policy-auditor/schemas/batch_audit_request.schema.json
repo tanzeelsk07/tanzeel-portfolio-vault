@@ -1,0 +1,96 @@
+{
+  "$defs": {
+    "AuditRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "source_text": {
+          "maxLength": 250000,
+          "minLength": 1,
+          "title": "Source Text",
+          "type": "string"
+        },
+        "answer_text": {
+          "maxLength": 250000,
+          "minLength": 1,
+          "title": "Answer Text",
+          "type": "string"
+        },
+        "policy_packs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Policy Packs",
+          "type": "array"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LanguageCode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "overlap_threshold": {
+          "default": 0.45,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Overlap Threshold",
+          "type": "number"
+        },
+        "known_doc_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Known Doc Ids",
+          "type": "array"
+        },
+        "persist": {
+          "default": true,
+          "title": "Persist",
+          "type": "boolean"
+        },
+        "document_ref": {
+          "default": "",
+          "title": "Document Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_text",
+        "answer_text"
+      ],
+      "title": "AuditRequest",
+      "type": "object"
+    },
+    "LanguageCode": {
+      "enum": [
+        "en",
+        "hi",
+        "mr",
+        "hinglish"
+      ],
+      "title": "LanguageCode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/AuditRequest"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "title": "BatchAuditRequest",
+  "type": "object"
+}

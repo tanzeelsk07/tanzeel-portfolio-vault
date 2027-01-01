@@ -1,0 +1,123 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: rag-auditor
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-auditor-api
+  namespace: rag-auditor
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: rag-auditor-api
+  template:
+    metadata:
+      labels:
+        app: rag-auditor-api
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "8003"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: api
+          image: ghcr.io/tanzeelsk07/rag-citation-policy-auditor:3.0.0
+          ports:
+            - containerPort: 8003
+              name: http
+          env:
+            - name: APP_ENV
+              value: production
+            - name: LOG_FORMAT
+              value: json
+            - name: SQLITE_PATH
+              value: /tmp/audit_store.db
+          resources:
+            requests:
+              cpu: 100m
+              memory: 160Mi
+            limits:
+              cpu: 600m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8003
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8003
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rag-auditor-api
+  namespace: rag-auditor
+spec:
+  selector:
+    app: rag-auditor-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8003
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: rag-auditor-api
+  namespace: rag-auditor
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: rag-auditor-api
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: rag-auditor-api
+  namespace: rag-auditor
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: rag-auditor-api
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: rag-auditor-netpol
+  namespace: rag-auditor
+spec:
+  podSelector:
+    matchLabels:
+      app: rag-auditor-api
+  policyTypes: ["Ingress"]
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8003

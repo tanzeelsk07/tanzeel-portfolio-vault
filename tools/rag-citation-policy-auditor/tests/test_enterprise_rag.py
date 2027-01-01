@@ -1,4 +1,5 @@
 import unittest
+
 from rag_auditor.engine import audit_document, cosine
 
 

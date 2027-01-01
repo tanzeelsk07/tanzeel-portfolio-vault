@@ -1,0 +1,64 @@
+pack_id: commercial_saas_legal
+name: Commercial Contracts & SaaS Legal Risk Pack
+version: "3.0.0"
+jurisdiction: "India / EU / US Commercial Contracts"
+description: Detects uncapped indemnity, silent auto-renewal traps, unilateral arbitration/jurisdiction shifts, PII/secret leakage, and asymmetric liability language.
+rules:
+  - rule_id: LEGAL_SAAS_001
+    title: Uncapped Indemnity / Unlimited Liability Exposure
+    severity: BLOCK
+    category: liability_risk
+    description: Flags clauses imposing uncapped indemnification or unlimited consequential damages without a mutually negotiated cap.
+    predicate: regex
+    patterns:
+      - "(?i)\\b(unlimited\\s+liability|uncapped\\s+indemnit(?:y|ies|ication)|liable\\s+for\\s+all\\s+consequential\\s+damages?\\s+without\\s+limit)\\b"
+      - "(?:असीमित\\s*दायित्व|अमर्यादित\\s*जबाबदारी)"
+    remediation: Cap general liability at 12 months of fees paid unless expressly carved out for IP/confidentiality breaches.
+
+  - rule_id: LEGAL_SAAS_002
+    title: Silent Auto-Renewal Trap
+    severity: WARN
+    category: renewal_terms
+    description: Flags auto-renewal clauses lacking explicit advance reminder notice or requiring excessive cancellation windows.
+    predicate: regex
+    patterns:
+      - "(?i)\\b(auto[- ]?renews?\\s+without\\s+notice|automatically\\s+extended\\s+for\\s+\\d+\\s+months?\\s+without\\s+reminder|non[- ]?cancellable\\s+renewal)\\b"
+    remediation: Add at least 30 days prior written renewal notice and clear opt-out instructions.
+
+  - rule_id: LEGAL_SAAS_003
+    title: Unilateral Modification or Sole-Arbitrator Jurisdiction
+    severity: WARN
+    category: dispute_clauses
+    description: Flags unilateral contract amendment rights or one-sided arbitrator appointment clauses.
+    predicate: regex
+    patterns:
+      - "(?i)\\b(modify\\s+these\\s+terms\\s+at\\s+any\\s+time\\s+without\\s+notice|sole\\s+arbitrator\\s+appointed\\s+exclusively\\s+by\\s+(?:company|vendor|seller))\\b"
+    remediation: Require mutual written amendment for material terms and neutral arbitration appointment.
+
+  - rule_id: LEGAL_SAAS_004
+    title: PII / Credential / Tax-ID Leakage
+    severity: BLOCK
+    category: data_protection
+    description: Blocks outputs leaking PAN numbers, Aadhaar-like 12-digit IDs, private API keys, or bearer tokens.
+    predicate: pii_leak
+    remediation: Redact PAN, Aadhaar, API keys, and tokens prior to returning generated text to end users.
+
+  - rule_id: LEGAL_SAAS_005
+    title: Asymmetric IP Assignment of Customer Data
+    severity: BLOCK
+    category: ip_ownership
+    description: Flags language granting vendor perpetual ownership or unrestricted model-training rights over customer confidential data.
+    predicate: regex
+    patterns:
+      - "(?i)\\b(irrevocably\\s+assigns?\\s+all\\s+customer\\s+data|perpetual\\s+license\\s+to\\s+train\\s+public\\s+models?\\s+on\\s+confidential)\\b"
+    remediation: Limit vendor license strictly to service delivery; require opt-in consent for model training.
+
+  - rule_id: LEGAL_SAAS_006
+    title: Unilateral Termination Without Cure Period
+    severity: INFO
+    category: termination_rights
+    description: Highlights termination-for-convenience clauses that provide no cure period or pro-rata refund mention.
+    predicate: regex
+    patterns:
+      - "(?i)\\b(terminate\\s+immediately\\s+without\\s+cause\\s+or\\s+refund|may\\s+suspend\\s+permanently\\s+without\\s+prior\\s+notice)\\b"
+    remediation: Provide a 15–30 day cure window and clarify pro-rata refund of prepaid unused fees.

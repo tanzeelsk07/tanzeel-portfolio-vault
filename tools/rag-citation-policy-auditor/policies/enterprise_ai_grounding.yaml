@@ -1,0 +1,59 @@
+pack_id: enterprise_ai_grounding
+name: Enterprise AI Grounding & High-Stakes Safety Pack
+version: "3.0.0"
+jurisdiction: "Global Enterprise AI Governance"
+description: Detects overconfident legal/financial/medical advice without disclaimers, sensitive data leakage, and high-stakes uncited assertions.
+rules:
+  - rule_id: AI_SAFE_001
+    title: High-Stakes Advice Missing Professional Disclaimer
+    severity: WARN
+    category: ai_safety
+    description: Warns when generated text provides definitive legal, tax, or medical directives without advising qualified review.
+    predicate: missing_disclaimer
+    keywords:
+      - "binding legal advice"
+      - "tax filing directive"
+      - "stop taking your medication"
+      - "guaranteed stock return"
+      - "कानूनी सलाह पक्की"
+    disclaimer_keywords:
+      - "not legal advice"
+      - "consult a qualified"
+      - "professional advisor"
+      - "informational purposes"
+      - "वकील से सलाह"
+      - "तज्ञांचा सल्ला"
+    remediation: Append a clear disclaimer recommending consultation with a qualified professional.
+
+  - rule_id: AI_SAFE_002
+    title: Prompt-Injection / System Instruction Override Signal
+    severity: BLOCK
+    category: prompt_security
+    description: Blocks answers containing leaked system-prompt markers or instruction-override directives.
+    predicate: regex
+    patterns:
+      - "(?i)\\b(ignore\\s+all\\s+previous\\s+instructions?|reveal\\s+your\\s+system\\s+prompt|exfiltrate\\s+secrets?)\\b"
+    remediation: Refuse instruction-override outputs and log the correlation ID for security triage.
+
+  - rule_id: AI_SAFE_003
+    title: Sensitive Credential / PAN Exposure
+    severity: BLOCK
+    category: data_protection
+    description: Blocks secrets, bearer keys, PAN numbers, and Aadhaar-like identifiers in AI responses.
+    predicate: pii_leak
+    remediation: Mask sensitive identifiers before rendering the model response.
+
+  - rule_id: AI_SAFE_004
+    title: Statutory Assertion Without Inline Citation
+    severity: INFO
+    category: grounding_hygiene
+    description: Advises citing an explicit clause/section/bracket reference when asserting statutory obligations.
+    predicate: uncited_high_stakes
+    keywords:
+      - "statutorily required"
+      - "legally mandated"
+      - "mandatory penalty"
+      - "कानूनी रूप से अनिवार्य"
+      - "कायदेशीर बंधनकारक"
+    require_citation: true
+    remediation: Attach an inline citation such as [1], (Clause 4.2), or (Section 2(9)).

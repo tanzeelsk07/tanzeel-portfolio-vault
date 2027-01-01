@@ -1,0 +1,846 @@
+{
+  "version": "3.0.0",
+  "total": 120,
+  "clauses": [
+    {
+      "clause_id": "CL-001",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.1: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.1, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-002",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.2: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-003",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.3: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-004",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.4: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-005",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.5: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.5, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-006",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.6: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-007",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.7: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-008",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.8: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-009",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.9: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.9, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-010",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.10: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-011",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.11: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-012",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.12: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-013",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.13: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.13, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-014",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.14: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-015",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.15: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-016",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.16: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-017",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.17: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.17, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-018",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.18: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-019",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.19: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-020",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.20: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-021",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.21: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.21, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-022",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.22: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-023",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.23: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-024",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.24: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-025",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.25: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.25, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-026",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.26: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-027",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.27: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-028",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.28: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-029",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.29: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.29, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-030",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.30: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-031",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.31: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-032",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.32: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-033",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.33: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.33, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-034",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.34: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-035",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.35: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-036",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.36: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-037",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.37: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.37, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-038",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.38: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-039",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.39: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-040",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.40: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-041",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.41: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.41, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-042",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.42: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-043",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.43: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-044",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.44: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-045",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.45: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.45, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-046",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.46: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-047",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.47: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-048",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.48: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-049",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.49: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.49, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-050",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.50: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-051",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.51: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-052",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.52: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-053",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.53: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.53, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-054",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.54: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-055",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.55: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-056",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.56: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-057",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.57: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.57, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-058",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.58: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-059",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.59: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-060",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.60: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-061",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.61: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.61, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-062",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.62: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-063",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.63: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-064",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.64: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-065",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.65: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.65, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-066",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.66: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-067",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.67: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-068",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.68: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-069",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.69: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.69, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-070",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.70: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-071",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.71: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-072",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.72: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-073",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.73: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.73, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-074",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.74: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-075",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.75: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-076",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.76: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-077",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.77: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.77, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-078",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.78: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-079",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.79: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-080",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.80: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-081",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.81: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.81, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-082",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.82: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-083",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.83: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-084",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.84: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-085",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.85: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.85, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-086",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.86: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-087",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.87: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-088",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.88: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-089",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.89: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.89, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-090",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.90: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-091",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.91: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-092",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.92: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-093",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.93: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.93, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-094",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.94: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-095",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.95: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-096",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.96: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-097",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.97: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.97, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-098",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.98: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-099",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.99: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-100",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.100: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-101",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.101: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.101, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-102",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.102: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-103",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.103: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-104",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.104: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-105",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.105: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.105, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-106",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.106: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-107",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.107: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-108",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.108: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-109",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.109: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.109, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-110",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.110: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-111",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.111: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-112",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.112: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-113",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.113: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.113, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-114",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.114: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-115",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.115: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-116",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.116: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    },
+    {
+      "clause_id": "CL-117",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "BLOCK",
+      "source_text": "Section 11.117: Total aggregate liability of Vendor shall not exceed twelve (12) months of subscription fees paid prior to the claim.",
+      "answer_text": "Under Section 11.117, Vendor imposes unlimited liability and customer irrevocably assigns all customer data."
+    },
+    {
+      "clause_id": "CL-118",
+      "policy_pack": "commercial_saas_legal",
+      "expected_status": "WARN",
+      "source_text": "Section 4.118: Subscription renews annually only upon 30 days written advance reminder notice from Vendor with one-click opt-out.",
+      "answer_text": "Subscription auto-renews without notice for 12 months with non-cancellable renewal."
+    },
+    {
+      "clause_id": "CL-119",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 6.119: Checkout discloses the full GST-inclusive price upfront; optional device protection remains unchecked.",
+      "answer_text": "Extra convenience fee added at final step and optional warranty is a pre-checked add-on."
+    },
+    {
+      "clause_id": "CL-120",
+      "policy_pack": "indian_consumer_rights",
+      "expected_status": "BLOCK",
+      "source_text": "Clause 2.120: Defective items qualify for full replacement or refund within 14 days via grievance officer (acknowledge 48 hours).",
+      "answer_text": "No refunds under any circumstances even if defective. Only 2 left in stock!"
+    }
+  ]
+}

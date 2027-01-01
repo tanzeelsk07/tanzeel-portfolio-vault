@@ -1,0 +1,469 @@
+{
+  "$defs": {
+    "AuditResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "audit_id": {
+          "title": "Audit Id",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "language": {
+          "$ref": "#/$defs/LanguageCode"
+        },
+        "detected_source_language": {
+          "$ref": "#/$defs/LanguageCode"
+        },
+        "policy_packs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Policy Packs",
+          "type": "array"
+        },
+        "document_ref": {
+          "default": "",
+          "title": "Document Ref",
+          "type": "string"
+        },
+        "summary": {
+          "$ref": "#/$defs/AuditSummary"
+        },
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/ClaimAuditResult"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "policy_violations": {
+          "items": {
+            "$ref": "#/$defs/PolicyViolation"
+          },
+          "title": "Policy Violations",
+          "type": "array"
+        },
+        "entities_detected": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Entities Detected",
+          "type": "object"
+        },
+        "processing_ms": {
+          "default": 0.0,
+          "title": "Processing Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "audit_id",
+        "created_at",
+        "language",
+        "detected_source_language",
+        "policy_packs",
+        "summary",
+        "claims",
+        "policy_violations"
+      ],
+      "title": "AuditResponse",
+      "type": "object"
+    },
+    "AuditSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "total_claims": {
+          "title": "Total Claims",
+          "type": "integer"
+        },
+        "supported": {
+          "title": "Supported",
+          "type": "integer"
+        },
+        "weak": {
+          "title": "Weak",
+          "type": "integer"
+        },
+        "flagged": {
+          "title": "Flagged",
+          "type": "integer"
+        },
+        "blocked": {
+          "title": "Blocked",
+          "type": "integer"
+        },
+        "grounded_pct": {
+          "title": "Grounded Pct",
+          "type": "number"
+        },
+        "policy_blocks": {
+          "title": "Policy Blocks",
+          "type": "integer"
+        },
+        "policy_warnings": {
+          "title": "Policy Warnings",
+          "type": "integer"
+        },
+        "policy_infos": {
+          "title": "Policy Infos",
+          "type": "integer"
+        },
+        "fabricated_citations": {
+          "title": "Fabricated Citations",
+          "type": "integer"
+        },
+        "compliance_status": {
+          "title": "Compliance Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "total_claims",
+        "supported",
+        "weak",
+        "flagged",
+        "blocked",
+        "grounded_pct",
+        "policy_blocks",
+        "policy_warnings",
+        "policy_infos",
+        "fabricated_citations",
+        "compliance_status"
+      ],
+      "title": "AuditSummary",
+      "type": "object"
+    },
+    "CitationSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "raw": {
+          "title": "Raw",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "normalized": {
+          "title": "Normalized",
+          "type": "string"
+        },
+        "start": {
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "title": "End",
+          "type": "integer"
+        },
+        "grounded": {
+          "default": true,
+          "title": "Grounded",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "raw",
+        "kind",
+        "normalized",
+        "start",
+        "end"
+      ],
+      "title": "CitationSpan",
+      "type": "object"
+    },
+    "ClaimAuditResult": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "claim": {
+          "title": "Claim",
+          "type": "string"
+        },
+        "start": {
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "title": "End",
+          "type": "integer"
+        },
+        "verdict": {
+          "$ref": "#/$defs/ClaimVerdictCode"
+        },
+        "language": {
+          "$ref": "#/$defs/LanguageCode"
+        },
+        "lexical_overlap": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Lexical Overlap",
+          "type": "number"
+        },
+        "cosine_similarity": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Cosine Similarity",
+          "type": "number"
+        },
+        "bm25_score": {
+          "minimum": 0.0,
+          "title": "Bm25 Score",
+          "type": "number"
+        },
+        "ngram_overlap": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Ngram Overlap",
+          "type": "number"
+        },
+        "embed_similarity": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Embed Similarity",
+          "type": "number"
+        },
+        "combined_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Combined Score",
+          "type": "number"
+        },
+        "evidence_clause": {
+          "title": "Evidence Clause",
+          "type": "string"
+        },
+        "evidence_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Index"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/CitationSpan"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "fabricated_citations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fabricated Citations",
+          "type": "array"
+        },
+        "unmatched_numbers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unmatched Numbers",
+          "type": "array"
+        },
+        "unmatched_currencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unmatched Currencies",
+          "type": "array"
+        },
+        "unmatched_dates": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unmatched Dates",
+          "type": "array"
+        },
+        "policy_violations": {
+          "items": {
+            "$ref": "#/$defs/PolicyViolation"
+          },
+          "title": "Policy Violations",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "index",
+        "claim",
+        "start",
+        "end",
+        "verdict",
+        "language",
+        "lexical_overlap",
+        "cosine_similarity",
+        "bm25_score",
+        "ngram_overlap",
+        "embed_similarity",
+        "combined_score",
+        "evidence_clause",
+        "reason"
+      ],
+      "title": "ClaimAuditResult",
+      "type": "object"
+    },
+    "ClaimVerdictCode": {
+      "enum": [
+        "SUPPORTED",
+        "WEAK",
+        "NUMERIC_MISMATCH",
+        "CURRENCY_MISMATCH",
+        "DATE_MISMATCH",
+        "EXCEPTION_MISSING",
+        "CONTRADICTION",
+        "FABRICATED_CITATION",
+        "POLICY_BLOCK",
+        "UNSUPPORTED"
+      ],
+      "title": "ClaimVerdictCode",
+      "type": "string"
+    },
+    "LanguageCode": {
+      "enum": [
+        "en",
+        "hi",
+        "mr",
+        "hinglish"
+      ],
+      "title": "LanguageCode",
+      "type": "string"
+    },
+    "PolicyViolation": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "pack_id": {
+          "title": "Pack Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/SeverityTier"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "matched_text": {
+          "title": "Matched Text",
+          "type": "string"
+        },
+        "start": {
+          "default": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "default": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "remediation": {
+          "default": "",
+          "title": "Remediation",
+          "type": "string"
+        },
+        "claim_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Claim Index"
+        }
+      },
+      "required": [
+        "rule_id",
+        "pack_id",
+        "title",
+        "severity",
+        "category",
+        "matched_text",
+        "message"
+      ],
+      "title": "PolicyViolation",
+      "type": "object"
+    },
+    "SeverityTier": {
+      "enum": [
+        "BLOCK",
+        "WARN",
+        "INFO"
+      ],
+      "title": "SeverityTier",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "total": {
+      "title": "Total",
+      "type": "integer"
+    },
+    "passed": {
+      "title": "Passed",
+      "type": "integer"
+    },
+    "warned": {
+      "title": "Warned",
+      "type": "integer"
+    },
+    "blocked": {
+      "title": "Blocked",
+      "type": "integer"
+    },
+    "avg_grounded_pct": {
+      "title": "Avg Grounded Pct",
+      "type": "number"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/AuditResponse"
+      },
+      "title": "Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "total",
+    "passed",
+    "warned",
+    "blocked",
+    "avg_grounded_pct",
+    "results"
+  ],
+  "title": "BatchAuditResponse",
+  "type": "object"
+}

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: rag-auditor
+description: Multilingual RAG citation verifier and Legal/Consumer Policy DSL API.
+type: application
+version: 3.0.0
+appVersion: "3.0.0"

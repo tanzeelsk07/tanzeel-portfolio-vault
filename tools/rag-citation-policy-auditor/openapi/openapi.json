@@ -1,0 +1,1358 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "rag-citation-policy-auditor API",
+    "description": "Multilingual (EN/HI/MR/Hinglish) RAG citation grounding engine, Legal & Consumer Rights Policy DSL, and SQLite compliance audit platform.",
+    "contact": {
+      "name": "rag-citation-policy-auditor maintainers"
+    },
+    "license": {
+      "name": "MIT"
+    },
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Liveness and readiness check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Prometheus OpenMetrics scrape endpoint",
+        "operationId": "metrics_endpoint_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audit": {
+      "post": {
+        "tags": [
+          "audits"
+        ],
+        "summary": "Audit one RAG answer against source text and policy packs",
+        "operationId": "audit_single_v1_audit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audit/batch": {
+      "post": {
+        "tags": [
+          "audits"
+        ],
+        "summary": "Audit up to 500 RAG responses in one batch",
+        "operationId": "audit_batch_v1_audit_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchAuditResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audits/{audit_id}": {
+      "get": {
+        "tags": [
+          "audits"
+        ],
+        "summary": "Fetch a persisted audit run by ID",
+        "operationId": "get_audit_by_id_v1_audits__audit_id__get",
+        "parameters": [
+          {
+            "name": "audit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Audit Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audits/{audit_id}/report": {
+      "get": {
+        "tags": [
+          "audits"
+        ],
+        "summary": "Download a persisted audit as JSON, Markdown, or HTML",
+        "operationId": "export_audit_report_v1_audits__audit_id__report_get",
+        "parameters": [
+          {
+            "name": "audit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Audit Id"
+            }
+          },
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(html|md|json)$",
+              "default": "html",
+              "title": "Fmt"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/policies": {
+      "get": {
+        "tags": [
+          "policies-and-history"
+        ],
+        "summary": "List loaded YAML/JSON policy packs",
+        "operationId": "list_policies_v1_policies_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response List Policies V1 Policies Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/policies/{pack_id}": {
+      "get": {
+        "tags": [
+          "policies-and-history"
+        ],
+        "summary": "Inspect a policy pack definition",
+        "operationId": "get_policy_detail_v1_policies__pack_id__get",
+        "parameters": [
+          {
+            "name": "pack_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Pack Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyPackDef"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/policies/validate": {
+      "post": {
+        "tags": [
+          "policies-and-history"
+        ],
+        "summary": "Validate a custom policy pack payload",
+        "operationId": "validate_policy_v1_policies_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PolicyValidateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyPackDef"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/history": {
+      "get": {
+        "tags": [
+          "policies-and-history"
+        ],
+        "summary": "Query persisted audit runs from SQLite",
+        "operationId": "get_history_v1_history_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Language"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditHistoryItem"
+                  },
+                  "title": "Response Get History V1 History Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/trends": {
+      "get": {
+        "tags": [
+          "policies-and-history"
+        ],
+        "summary": "Query daily compliance trends from SQLite view",
+        "operationId": "get_trends_v1_trends_get",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 365,
+              "minimum": 1,
+              "default": 30,
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ComplianceTrendPoint"
+                  },
+                  "title": "Response Get Trends V1 Trends Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AuditHistoryItem": {
+        "properties": {
+          "audit_id": {
+            "type": "string",
+            "title": "Audit Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "document_ref": {
+            "type": "string",
+            "title": "Document Ref"
+          },
+          "total_claims": {
+            "type": "integer",
+            "title": "Total Claims"
+          },
+          "supported": {
+            "type": "integer",
+            "title": "Supported"
+          },
+          "flagged": {
+            "type": "integer",
+            "title": "Flagged"
+          },
+          "grounded_pct": {
+            "type": "number",
+            "title": "Grounded Pct"
+          },
+          "policy_blocks": {
+            "type": "integer",
+            "title": "Policy Blocks"
+          },
+          "policy_warnings": {
+            "type": "integer",
+            "title": "Policy Warnings"
+          },
+          "compliance_status": {
+            "type": "string",
+            "title": "Compliance Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "audit_id",
+          "created_at",
+          "language",
+          "document_ref",
+          "total_claims",
+          "supported",
+          "flagged",
+          "grounded_pct",
+          "policy_blocks",
+          "policy_warnings",
+          "compliance_status"
+        ],
+        "title": "AuditHistoryItem"
+      },
+      "AuditRequest": {
+        "properties": {
+          "source_text": {
+            "type": "string",
+            "maxLength": 250000,
+            "minLength": 1,
+            "title": "Source Text"
+          },
+          "answer_text": {
+            "type": "string",
+            "maxLength": 250000,
+            "minLength": 1,
+            "title": "Answer Text"
+          },
+          "policy_packs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Policy Packs"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LanguageCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "overlap_threshold": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Overlap Threshold",
+            "default": 0.45
+          },
+          "known_doc_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Known Doc Ids"
+          },
+          "persist": {
+            "type": "boolean",
+            "title": "Persist",
+            "default": true
+          },
+          "document_ref": {
+            "type": "string",
+            "title": "Document Ref",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_text",
+          "answer_text"
+        ],
+        "title": "AuditRequest"
+      },
+      "AuditResponse": {
+        "properties": {
+          "audit_id": {
+            "type": "string",
+            "title": "Audit Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "language": {
+            "$ref": "#/components/schemas/LanguageCode"
+          },
+          "detected_source_language": {
+            "$ref": "#/components/schemas/LanguageCode"
+          },
+          "policy_packs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Policy Packs"
+          },
+          "document_ref": {
+            "type": "string",
+            "title": "Document Ref",
+            "default": ""
+          },
+          "summary": {
+            "$ref": "#/components/schemas/AuditSummary"
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/ClaimAuditResult"
+            },
+            "type": "array",
+            "title": "Claims"
+          },
+          "policy_violations": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyViolation"
+            },
+            "type": "array",
+            "title": "Policy Violations"
+          },
+          "entities_detected": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Entities Detected"
+          },
+          "processing_ms": {
+            "type": "number",
+            "title": "Processing Ms",
+            "default": 0.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "audit_id",
+          "created_at",
+          "language",
+          "detected_source_language",
+          "policy_packs",
+          "summary",
+          "claims",
+          "policy_violations"
+        ],
+        "title": "AuditResponse"
+      },
+      "AuditSummary": {
+        "properties": {
+          "total_claims": {
+            "type": "integer",
+            "title": "Total Claims"
+          },
+          "supported": {
+            "type": "integer",
+            "title": "Supported"
+          },
+          "weak": {
+            "type": "integer",
+            "title": "Weak"
+          },
+          "flagged": {
+            "type": "integer",
+            "title": "Flagged"
+          },
+          "blocked": {
+            "type": "integer",
+            "title": "Blocked"
+          },
+          "grounded_pct": {
+            "type": "number",
+            "title": "Grounded Pct"
+          },
+          "policy_blocks": {
+            "type": "integer",
+            "title": "Policy Blocks"
+          },
+          "policy_warnings": {
+            "type": "integer",
+            "title": "Policy Warnings"
+          },
+          "policy_infos": {
+            "type": "integer",
+            "title": "Policy Infos"
+          },
+          "fabricated_citations": {
+            "type": "integer",
+            "title": "Fabricated Citations"
+          },
+          "compliance_status": {
+            "type": "string",
+            "title": "Compliance Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "total_claims",
+          "supported",
+          "weak",
+          "flagged",
+          "blocked",
+          "grounded_pct",
+          "policy_blocks",
+          "policy_warnings",
+          "policy_infos",
+          "fabricated_citations",
+          "compliance_status"
+        ],
+        "title": "AuditSummary"
+      },
+      "BatchAuditRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AuditRequest"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "BatchAuditRequest"
+      },
+      "BatchAuditResponse": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "passed": {
+            "type": "integer",
+            "title": "Passed"
+          },
+          "warned": {
+            "type": "integer",
+            "title": "Warned"
+          },
+          "blocked": {
+            "type": "integer",
+            "title": "Blocked"
+          },
+          "avg_grounded_pct": {
+            "type": "number",
+            "title": "Avg Grounded Pct"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/AuditResponse"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "total",
+          "passed",
+          "warned",
+          "blocked",
+          "avg_grounded_pct",
+          "results"
+        ],
+        "title": "BatchAuditResponse"
+      },
+      "CitationSpan": {
+        "properties": {
+          "raw": {
+            "type": "string",
+            "title": "Raw"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "normalized": {
+            "type": "string",
+            "title": "Normalized"
+          },
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          },
+          "grounded": {
+            "type": "boolean",
+            "title": "Grounded",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "raw",
+          "kind",
+          "normalized",
+          "start",
+          "end"
+        ],
+        "title": "CitationSpan"
+      },
+      "ClaimAuditResult": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "claim": {
+            "type": "string",
+            "title": "Claim"
+          },
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/ClaimVerdictCode"
+          },
+          "language": {
+            "$ref": "#/components/schemas/LanguageCode"
+          },
+          "lexical_overlap": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Lexical Overlap"
+          },
+          "cosine_similarity": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Cosine Similarity"
+          },
+          "bm25_score": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Bm25 Score"
+          },
+          "ngram_overlap": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Ngram Overlap"
+          },
+          "embed_similarity": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Embed Similarity"
+          },
+          "combined_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Combined Score"
+          },
+          "evidence_clause": {
+            "type": "string",
+            "title": "Evidence Clause"
+          },
+          "evidence_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Index"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/CitationSpan"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "fabricated_citations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fabricated Citations"
+          },
+          "unmatched_numbers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unmatched Numbers"
+          },
+          "unmatched_currencies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unmatched Currencies"
+          },
+          "unmatched_dates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unmatched Dates"
+          },
+          "policy_violations": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyViolation"
+            },
+            "type": "array",
+            "title": "Policy Violations"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "index",
+          "claim",
+          "start",
+          "end",
+          "verdict",
+          "language",
+          "lexical_overlap",
+          "cosine_similarity",
+          "bm25_score",
+          "ngram_overlap",
+          "embed_similarity",
+          "combined_score",
+          "evidence_clause",
+          "reason"
+        ],
+        "title": "ClaimAuditResult"
+      },
+      "ClaimVerdictCode": {
+        "type": "string",
+        "enum": [
+          "SUPPORTED",
+          "WEAK",
+          "NUMERIC_MISMATCH",
+          "CURRENCY_MISMATCH",
+          "DATE_MISMATCH",
+          "EXCEPTION_MISSING",
+          "CONTRADICTION",
+          "FABRICATED_CITATION",
+          "POLICY_BLOCK",
+          "UNSUPPORTED"
+        ],
+        "title": "ClaimVerdictCode"
+      },
+      "ComplianceTrendPoint": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "title": "Day"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "runs": {
+            "type": "integer",
+            "title": "Runs"
+          },
+          "avg_grounded_pct": {
+            "type": "number",
+            "title": "Avg Grounded Pct"
+          },
+          "total_blocks": {
+            "type": "integer",
+            "title": "Total Blocks"
+          },
+          "total_warnings": {
+            "type": "integer",
+            "title": "Total Warnings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "day",
+          "language",
+          "runs",
+          "avg_grounded_pct",
+          "total_blocks",
+          "total_warnings"
+        ],
+        "title": "ComplianceTrendPoint"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "checks": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Checks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version",
+          "checks"
+        ],
+        "title": "HealthResponse"
+      },
+      "LanguageCode": {
+        "type": "string",
+        "enum": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "title": "LanguageCode"
+      },
+      "PolicyPackDef": {
+        "properties": {
+          "pack_id": {
+            "type": "string",
+            "title": "Pack Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "default": "1.0.0"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "title": "Jurisdiction",
+            "default": "IN / Global"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyRuleDef"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Rules"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pack_id",
+          "name",
+          "description",
+          "rules"
+        ],
+        "title": "PolicyPackDef"
+      },
+      "PolicyRuleDef": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/SeverityTier"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Languages"
+          },
+          "predicate": {
+            "type": "string",
+            "title": "Predicate"
+          },
+          "patterns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Patterns"
+          },
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Keywords"
+          },
+          "disclaimer_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Disclaimer Keywords"
+          },
+          "require_citation": {
+            "type": "boolean",
+            "title": "Require Citation",
+            "default": false
+          },
+          "target": {
+            "type": "string",
+            "title": "Target",
+            "default": "answer"
+          },
+          "remediation": {
+            "type": "string",
+            "title": "Remediation",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rule_id",
+          "title",
+          "severity",
+          "category",
+          "description",
+          "predicate"
+        ],
+        "title": "PolicyRuleDef"
+      },
+      "PolicyValidateRequest": {
+        "properties": {
+          "pack": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Pack"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pack"
+        ],
+        "title": "PolicyValidateRequest"
+      },
+      "PolicyViolation": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "pack_id": {
+            "type": "string",
+            "title": "Pack Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/SeverityTier"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "matched_text": {
+            "type": "string",
+            "title": "Matched Text"
+          },
+          "start": {
+            "type": "integer",
+            "title": "Start",
+            "default": 0
+          },
+          "end": {
+            "type": "integer",
+            "title": "End",
+            "default": 0
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "remediation": {
+            "type": "string",
+            "title": "Remediation",
+            "default": ""
+          },
+          "claim_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claim Index"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rule_id",
+          "pack_id",
+          "title",
+          "severity",
+          "category",
+          "matched_text",
+          "message"
+        ],
+        "title": "PolicyViolation"
+      },
+      "SeverityTier": {
+        "type": "string",
+        "enum": [
+          "BLOCK",
+          "WARN",
+          "INFO"
+        ],
+        "title": "SeverityTier"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

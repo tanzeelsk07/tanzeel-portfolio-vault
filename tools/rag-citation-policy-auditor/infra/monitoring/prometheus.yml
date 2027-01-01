@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 15s
+
+rule_files:
+  - prometheus-rules.yaml
+
+scrape_configs:
+  - job_name: rag-citation-policy-auditor
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["rag-auditor-api:8003"]

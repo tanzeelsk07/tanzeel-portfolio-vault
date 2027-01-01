@@ -1,0 +1,24 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/tanzeelsk07/rag-citation-policy-auditor
+  tag: "3.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8003
+
+env:
+  APP_ENV: production
+  LOG_FORMAT: json
+  SQLITE_PATH: /tmp/audit_store.db
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 160Mi
+  limits:
+    cpu: 600m
+    memory: 512Mi

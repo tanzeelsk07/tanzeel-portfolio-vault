@@ -1,0 +1,15 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "pack": {
+      "additionalProperties": true,
+      "title": "Pack",
+      "type": "object"
+    }
+  },
+  "required": [
+    "pack"
+  ],
+  "title": "PolicyValidateRequest",
+  "type": "object"
+}

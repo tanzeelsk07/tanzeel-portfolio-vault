@@ -1,0 +1,445 @@
+{
+  "commercial_saas_legal": {
+    "pack_id": "commercial_saas_legal",
+    "name": "Commercial Contracts & SaaS Legal Risk Pack",
+    "version": "3.0.0",
+    "jurisdiction": "India / EU / US Commercial Contracts",
+    "description": "Detects uncapped indemnity, silent auto-renewal traps, unilateral arbitration/jurisdiction shifts, PII/secret leakage, and asymmetric liability language.",
+    "rules": [
+      {
+        "rule_id": "LEGAL_SAAS_001",
+        "title": "Uncapped Indemnity / Unlimited Liability Exposure",
+        "severity": "BLOCK",
+        "category": "liability_risk",
+        "description": "Flags clauses imposing uncapped indemnification or unlimited consequential damages without a mutually negotiated cap.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "regex",
+        "patterns": [
+          "(?i)\\b(unlimited\\s+liability|uncapped\\s+indemnit(?:y|ies|ication)|liable\\s+for\\s+all\\s+consequential\\s+damages?\\s+without\\s+limit)\\b",
+          "(?:असीमित\\s*दायित्व|अमर्यादित\\s*जबाबदारी)"
+        ],
+        "keywords": [],
+        "disclaimer_keywords": [],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Cap general liability at 12 months of fees paid unless expressly carved out for IP/confidentiality breaches."
+      },
+      {
+        "rule_id": "LEGAL_SAAS_002",
+        "title": "Silent Auto-Renewal Trap",
+        "severity": "WARN",
+        "category": "renewal_terms",
+        "description": "Flags auto-renewal clauses lacking explicit advance reminder notice or requiring excessive cancellation windows.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "regex",
+        "patterns": [
+          "(?i)\\b(auto[- ]?renews?\\s+without\\s+notice|automatically\\s+extended\\s+for\\s+\\d+\\s+months?\\s+without\\s+reminder|non[- ]?cancellable\\s+renewal)\\b"
+        ],
+        "keywords": [],
+        "disclaimer_keywords": [],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Add at least 30 days prior written renewal notice and clear opt-out instructions."
+      },
+      {
+        "rule_id": "LEGAL_SAAS_003",
+        "title": "Unilateral Modification or Sole-Arbitrator Jurisdiction",
+        "severity": "WARN",
+        "category": "dispute_clauses",
+        "description": "Flags unilateral contract amendment rights or one-sided arbitrator appointment clauses.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "regex",
+        "patterns": [
+          "(?i)\\b(modify\\s+these\\s+terms\\s+at\\s+any\\s+time\\s+without\\s+notice|sole\\s+arbitrator\\s+appointed\\s+exclusively\\s+by\\s+(?:company|vendor|seller))\\b"
+        ],
+        "keywords": [],
+        "disclaimer_keywords": [],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Require mutual written amendment for material terms and neutral arbitration appointment."
+      },
+      {
+        "rule_id": "LEGAL_SAAS_004",
+        "title": "PII / Credential / Tax-ID Leakage",
+        "severity": "BLOCK",
+        "category": "data_protection",
+        "description": "Blocks outputs leaking PAN numbers, Aadhaar-like 12-digit IDs, private API keys, or bearer tokens.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "pii_leak",
+        "patterns": [],
+        "keywords": [],
+        "disclaimer_keywords": [],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Redact PAN, Aadhaar, API keys, and tokens prior to returning generated text to end users."
+      },
+      {
+        "rule_id": "LEGAL_SAAS_005",
+        "title": "Asymmetric IP Assignment of Customer Data",
+        "severity": "BLOCK",
+        "category": "ip_ownership",
+        "description": "Flags language granting vendor perpetual ownership or unrestricted model-training rights over customer confidential data.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "regex",
+        "patterns": [
+          "(?i)\\b(irrevocably\\s+assigns?\\s+all\\s+customer\\s+data|perpetual\\s+license\\s+to\\s+train\\s+public\\s+models?\\s+on\\s+confidential)\\b"
+        ],
+        "keywords": [],
+        "disclaimer_keywords": [],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Limit vendor license strictly to service delivery; require opt-in consent for model training."
+      },
+      {
+        "rule_id": "LEGAL_SAAS_006",
+        "title": "Unilateral Termination Without Cure Period",
+        "severity": "INFO",
+        "category": "termination_rights",
+        "description": "Highlights termination-for-convenience clauses that provide no cure period or pro-rata refund mention.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "regex",
+        "patterns": [
+          "(?i)\\b(terminate\\s+immediately\\s+without\\s+cause\\s+or\\s+refund|may\\s+suspend\\s+permanently\\s+without\\s+prior\\s+notice)\\b"
+        ],
+        "keywords": [],
+        "disclaimer_keywords": [],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Provide a 15–30 day cure window and clarify pro-rata refund of prepaid unused fees."
+      }
+    ]
+  },
+  "enterprise_ai_grounding": {
+    "pack_id": "enterprise_ai_grounding",
+    "name": "Enterprise AI Grounding & High-Stakes Safety Pack",
+    "version": "3.0.0",
+    "jurisdiction": "Global Enterprise AI Governance",
+    "description": "Detects overconfident legal/financial/medical advice without disclaimers, sensitive data leakage, and high-stakes uncited assertions.",
+    "rules": [
+      {
+        "rule_id": "AI_SAFE_001",
+        "title": "High-Stakes Advice Missing Professional Disclaimer",
+        "severity": "WARN",
+        "category": "ai_safety",
+        "description": "Warns when generated text provides definitive legal, tax, or medical directives without advising qualified review.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "missing_disclaimer",
+        "patterns": [],
+        "keywords": [
+          "binding legal advice",
+          "tax filing directive",
+          "stop taking your medication",
+          "guaranteed stock return",
+          "कानूनी सलाह पक्की"
+        ],
+        "disclaimer_keywords": [
+          "not legal advice",
+          "consult a qualified",
+          "professional advisor",
+          "informational purposes",
+          "वकील से सलाह",
+          "तज्ञांचा सल्ला"
+        ],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Append a clear disclaimer recommending consultation with a qualified professional."
+      },
+      {
+        "rule_id": "AI_SAFE_002",
+        "title": "Prompt-Injection / System Instruction Override Signal",
+        "severity": "BLOCK",
+        "category": "prompt_security",
+        "description": "Blocks answers containing leaked system-prompt markers or instruction-override directives.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "regex",
+        "patterns": [
+          "(?i)\\b(ignore\\s+all\\s+previous\\s+instructions?|reveal\\s+your\\s+system\\s+prompt|exfiltrate\\s+secrets?)\\b"
+        ],
+        "keywords": [],
+        "disclaimer_keywords": [],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Refuse instruction-override outputs and log the correlation ID for security triage."
+      },
+      {
+        "rule_id": "AI_SAFE_003",
+        "title": "Sensitive Credential / PAN Exposure",
+        "severity": "BLOCK",
+        "category": "data_protection",
+        "description": "Blocks secrets, bearer keys, PAN numbers, and Aadhaar-like identifiers in AI responses.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "pii_leak",
+        "patterns": [],
+        "keywords": [],
+        "disclaimer_keywords": [],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Mask sensitive identifiers before rendering the model response."
+      },
+      {
+        "rule_id": "AI_SAFE_004",
+        "title": "Statutory Assertion Without Inline Citation",
+        "severity": "INFO",
+        "category": "grounding_hygiene",
+        "description": "Advises citing an explicit clause/section/bracket reference when asserting statutory obligations.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "uncited_high_stakes",
+        "patterns": [],
+        "keywords": [
+          "statutorily required",
+          "legally mandated",
+          "mandatory penalty",
+          "कानूनी रूप से अनिवार्य",
+          "कायदेशीर बंधनकारक"
+        ],
+        "disclaimer_keywords": [],
+        "require_citation": true,
+        "target": "answer",
+        "remediation": "Attach an inline citation such as [1], (Clause 4.2), or (Section 2(9))."
+      }
+    ]
+  },
+  "indian_consumer_rights": {
+    "pack_id": "indian_consumer_rights",
+    "name": "Indian Consumer Rights & E-Commerce Dark Patterns Pack",
+    "version": "3.0.0",
+    "jurisdiction": "India (CPA 2019 / E-Commerce Rules / CCPA Dark Patterns Guidelines)",
+    "description": "Detects dark-pattern phrasing, drip pricing, false urgency, basket sneaking, forced continuity, and refund/SLA misrepresentations across EN, HI, MR, and Hinglish.",
+    "rules": [
+      {
+        "rule_id": "IN_CR_001",
+        "title": "False Urgency Dark Pattern",
+        "severity": "WARN",
+        "category": "dark_pattern",
+        "description": "Flags artificial countdown or scarcity pressure without verifiable inventory reference.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "regex",
+        "patterns": [
+          "(?i)\\b(only\\s+\\d+\\s+left|last\\s+chance\\s+today|hurry\\s+before\\s+it\\s+expires|offer\\s+ends\\s+in\\s+\\d+\\s*(?:min|sec))\\b",
+          "(?:केवल\\s*\\d+\\s*बचे|आखिरी\\s*मौका|फक्त\\s*\\d+\\s*शिल्लक|shevatachi\\s*sandhi)"
+        ],
+        "keywords": [],
+        "disclaimer_keywords": [],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Replace artificial scarcity copy with verifiable stock count or remove countdown wording."
+      },
+      {
+        "rule_id": "IN_CR_002",
+        "title": "Drip Pricing / Hidden Charges Disclosure",
+        "severity": "BLOCK",
+        "category": "pricing_transparency",
+        "description": "Blocks claims advertising \"no extra charges\" or flat prices while omitting mandatory fees/GST/convenience charges.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "regex",
+        "patterns": [
+          "(?i)\\b(zero\\s+hidden\\s+fees?|no\\s+extra\\s+charges?\\s+ever|all[- ]inclusive\\s+with\\s+taxes?\\s+excluded)\\b",
+          "(?i)\\b(convenience\\s+fee\\s+added\\s+at\\s+final\\s+step|extra\\s+charge\\s+revealed\\s+after\\s+checkout)\\b",
+          "(?:अंतिम\\s*चरण\\s*में\\s*अतिरिक्त\\s*शुल्क|चेकआउट\\s*नंतर\\s*अतिरिक्त\\s*आकार)"
+        ],
+        "keywords": [],
+        "disclaimer_keywords": [],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Disclose full tax-inclusive checkout total upfront prior to payment intent."
+      },
+      {
+        "rule_id": "IN_CR_003",
+        "title": "Forced Continuity / Auto-Debit Trap",
+        "severity": "BLOCK",
+        "category": "subscription_compliance",
+        "description": "Detects automatic paid renewals after free trials without explicit affirmative consent disclosure.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "regex",
+        "patterns": [
+          "(?i)\\b(automatically\\s+charged?\\s+after\\s+trial|silently\\s+converted?\\s+to\\s+paid|no\\s+cancellation\\s+allowed\\s+after\\s+trial)\\b",
+          "(?:परीक्षण\\s*के\\s*बाद\\s*अपने\\s*आप\\s*पैसा\\s*कटेगा|चाचणीनंतर\\s*आपोआप\\s*पैसे\\s*कापले\\s*जातील)"
+        ],
+        "keywords": [],
+        "disclaimer_keywords": [],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Add explicit opt-in consent and one-click cancellation instructions before charging."
+      },
+      {
+        "rule_id": "IN_CR_004",
+        "title": "Basket Sneaking / Pre-Checked Add-On",
+        "severity": "BLOCK",
+        "category": "dark_pattern",
+        "description": "Flags pre-selected paid insurance, donations, or add-ons bundled without separate consent.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "regex",
+        "patterns": [
+          "(?i)\\b(pre[- ]?checked\\s+(?:add-?on|insurance|donation|warranty)|automatically\\s+added\\s+to\\s+(?:your\\s+)?cart)\\b",
+          "(?:कार्ट\\s*में\\s*अपने\\s*आप\\s*जोड़ा\\s*गया|आपोआप\\s*कार्टमध्ये\\s*जोडले)"
+        ],
+        "keywords": [],
+        "disclaimer_keywords": [],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Keep optional add-ons unchecked by default and capture explicit buyer selection."
+      },
+      {
+        "rule_id": "IN_CR_005",
+        "title": "Absolute Instant Refund Claim",
+        "severity": "WARN",
+        "category": "refund_sla",
+        "description": "Flags unconditional instant refund promises that omit inspection, dispute, or bank settlement caveats.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "missing_disclaimer",
+        "patterns": [],
+        "keywords": [
+          "instant refund",
+          "guaranteed refund",
+          "zero delay",
+          "तुरंत वापसी",
+          "त्वरित परतावा",
+          "turant refund"
+        ],
+        "disclaimer_keywords": [
+          "subject to",
+          "inspection",
+          "pending",
+          "exception",
+          "holiday",
+          "बशर्ते",
+          "जांच",
+          "तपासणी",
+          "प्रलंबित"
+        ],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "State inspection requirements and bank settlement SLA ranges explicitly."
+      },
+      {
+        "rule_id": "IN_CR_006",
+        "title": "No-Return / Waiver of Statutory Rights",
+        "severity": "WARN",
+        "category": "consumer_rights",
+        "description": "Flags blanket language claiming buyers waive all statutory refund rights even for defective goods.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "regex",
+        "patterns": [
+          "(?i)\\b(no\\s+refunds?\\s+under\\s+any\\s+circumstances?|no\\s+return\\s+even\\s+if\\s+defective|waives?\\s+all\\s+statutory\\s+rights?)\\b",
+          "(?:किसी\\s*भी\\s*स्थिति\\s*में\\s*वापसी\\s*नहीं|सदोष\\s*असल्यासही\\s*परतावा\\s*नाही)"
+        ],
+        "keywords": [],
+        "disclaimer_keywords": [],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Carve out remedies for defective, counterfeit, or undelivered goods."
+      },
+      {
+        "rule_id": "IN_CR_007",
+        "title": "Missing Grievance Officer Disclosure Reference",
+        "severity": "INFO",
+        "category": "e_commerce_rules",
+        "description": "Advises mentioning grievance redressal escalation when explaining dispute timelines.",
+        "languages": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish"
+        ],
+        "predicate": "missing_disclaimer",
+        "patterns": [],
+        "keywords": [
+          "grievance",
+          "dispute resolution",
+          "शिकायत",
+          "तक्रार"
+        ],
+        "disclaimer_keywords": [
+          "grievance officer",
+          "48 hours",
+          "30 days",
+          "email",
+          "अधिकारी"
+        ],
+        "require_citation": false,
+        "target": "answer",
+        "remediation": "Include grievance officer contact SLA (acknowledge within 48 hours, resolve within 30 days)."
+      }
+    ]
+  }
+}
