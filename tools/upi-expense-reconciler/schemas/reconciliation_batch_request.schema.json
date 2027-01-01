@@ -1,0 +1,242 @@
+{
+  "$defs": {
+    "NormalizedBankRecord": {
+      "additionalProperties": false,
+      "description": "Canonical bank settlement statement record.",
+      "properties": {
+        "bank_id": {
+          "title": "Bank Id",
+          "type": "string"
+        },
+        "ref_id": {
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "tx_date": {
+          "format": "date-time",
+          "title": "Tx Date",
+          "type": "string"
+        },
+        "status": {
+          "default": "SETTLED",
+          "title": "Status",
+          "type": "string"
+        },
+        "amount": {
+          "title": "Amount",
+          "type": "number"
+        },
+        "institution": {
+          "default": "generic_bank",
+          "title": "Institution",
+          "type": "string"
+        },
+        "narration": {
+          "default": "",
+          "title": "Narration",
+          "type": "string"
+        },
+        "merchant_hint": {
+          "default": "",
+          "title": "Merchant Hint",
+          "type": "string"
+        },
+        "currency": {
+          "default": "INR",
+          "title": "Currency",
+          "type": "string"
+        },
+        "row_number": {
+          "default": 0,
+          "title": "Row Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "bank_id",
+        "ref_id",
+        "tx_date",
+        "amount"
+      ],
+      "title": "NormalizedBankRecord",
+      "type": "object"
+    },
+    "NormalizedUpiRecord": {
+      "additionalProperties": false,
+      "description": "Canonical UPI/wallet transaction normalized from any supported institution.",
+      "properties": {
+        "tx_id": {
+          "title": "Tx Id",
+          "type": "string"
+        },
+        "ref_id": {
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "tx_date": {
+          "format": "date-time",
+          "title": "Tx Date",
+          "type": "string"
+        },
+        "merchant": {
+          "title": "Merchant",
+          "type": "string"
+        },
+        "vpa": {
+          "default": "",
+          "title": "Vpa",
+          "type": "string"
+        },
+        "category": {
+          "default": "Uncategorized",
+          "title": "Category",
+          "type": "string"
+        },
+        "tx_type": {
+          "default": "DEBIT",
+          "title": "Tx Type",
+          "type": "string"
+        },
+        "status": {
+          "default": "COMPLETED",
+          "title": "Status",
+          "type": "string"
+        },
+        "amount": {
+          "title": "Amount",
+          "type": "number"
+        },
+        "institution": {
+          "default": "generic_upi",
+          "title": "Institution",
+          "type": "string"
+        },
+        "currency": {
+          "default": "INR",
+          "title": "Currency",
+          "type": "string"
+        },
+        "row_number": {
+          "default": 0,
+          "title": "Row Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tx_id",
+        "ref_id",
+        "tx_date",
+        "merchant",
+        "amount"
+      ],
+      "title": "NormalizedUpiRecord",
+      "type": "object"
+    },
+    "ReconciliationConfigSchema": {
+      "additionalProperties": false,
+      "description": "Tunable parameters for the 6-stage reconciliation pipeline.",
+      "properties": {
+        "duplicate_window_minutes": {
+          "default": 30,
+          "maximum": 1440,
+          "minimum": 1,
+          "title": "Duplicate Window Minutes",
+          "type": "integer"
+        },
+        "fuzzy_window_minutes": {
+          "default": 120,
+          "maximum": 10080,
+          "minimum": 1,
+          "title": "Fuzzy Window Minutes",
+          "type": "integer"
+        },
+        "rounding_tolerance_inr": {
+          "default": 0.05,
+          "maximum": 5.0,
+          "minimum": 0.0,
+          "title": "Rounding Tolerance Inr",
+          "type": "number"
+        },
+        "high_value_threshold_inr": {
+          "default": 10000.0,
+          "minimum": 100.0,
+          "title": "High Value Threshold Inr",
+          "type": "number"
+        },
+        "settlement_sla_hours": {
+          "default": 48.0,
+          "maximum": 720.0,
+          "minimum": 1.0,
+          "title": "Settlement Sla Hours",
+          "type": "number"
+        },
+        "merchant_similarity_threshold": {
+          "default": 0.62,
+          "maximum": 1.0,
+          "minimum": 0.1,
+          "title": "Merchant Similarity Threshold",
+          "type": "number"
+        },
+        "split_max_legs": {
+          "default": 4,
+          "maximum": 6,
+          "minimum": 2,
+          "title": "Split Max Legs",
+          "type": "integer"
+        },
+        "enable_split_matching": {
+          "default": true,
+          "title": "Enable Split Matching",
+          "type": "boolean"
+        },
+        "enable_fuzzy_matching": {
+          "default": true,
+          "title": "Enable Fuzzy Matching",
+          "type": "boolean"
+        }
+      },
+      "title": "ReconciliationConfigSchema",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "batch_label": {
+      "default": "manual-api-batch",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Batch Label",
+      "type": "string"
+    },
+    "upi_rows": {
+      "items": {
+        "$ref": "#/$defs/NormalizedUpiRecord"
+      },
+      "maxItems": 25000,
+      "minItems": 1,
+      "title": "Upi Rows",
+      "type": "array"
+    },
+    "bank_rows": {
+      "items": {
+        "$ref": "#/$defs/NormalizedBankRecord"
+      },
+      "maxItems": 25000,
+      "title": "Bank Rows",
+      "type": "array"
+    },
+    "config": {
+      "$ref": "#/$defs/ReconciliationConfigSchema"
+    },
+    "persist": {
+      "default": true,
+      "title": "Persist",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "upi_rows"
+  ],
+  "title": "ReconciliationBatchRequest",
+  "type": "object"
+}

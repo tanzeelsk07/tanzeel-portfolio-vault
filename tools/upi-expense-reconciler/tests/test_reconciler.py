@@ -1,8 +1,9 @@
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-import sqlite3
-from reconciler import load_csv_rows, reconcile_records, persist_sqlite, format_markdown, format_csv
+
+from reconciler import format_csv, format_markdown, load_csv_rows, persist_sqlite, reconcile_records
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 

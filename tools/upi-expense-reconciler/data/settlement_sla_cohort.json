@@ -1,0 +1,4502 @@
+[
+  {
+    "ref_id": "810000000001",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-01 11:00:00",
+    "settled_timestamp_ist": "2026-08-01 18:51:00",
+    "settlement_lag_hours": 7.85,
+    "sla_breached": false,
+    "amount_inr": 6793.07
+  },
+  {
+    "ref_id": "810000000002",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-01 13:00:00",
+    "settled_timestamp_ist": "2026-08-01 14:05:24",
+    "settlement_lag_hours": 1.09,
+    "sla_breached": false,
+    "amount_inr": 4757.29
+  },
+  {
+    "ref_id": "810000000003",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-01 15:00:00",
+    "settled_timestamp_ist": "2026-08-02 05:31:12",
+    "settlement_lag_hours": 14.52,
+    "sla_breached": false,
+    "amount_inr": 13124.55
+  },
+  {
+    "ref_id": "810000000004",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-01 17:00:00",
+    "settled_timestamp_ist": "2026-08-01 22:57:00",
+    "settlement_lag_hours": 5.95,
+    "sla_breached": false,
+    "amount_inr": 2709.33
+  },
+  {
+    "ref_id": "810000000005",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-01 19:00:00",
+    "settled_timestamp_ist": "2026-08-02 03:32:24",
+    "settlement_lag_hours": 8.54,
+    "sla_breached": false,
+    "amount_inr": 4098.68
+  },
+  {
+    "ref_id": "810000000006",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-01 21:00:00",
+    "settled_timestamp_ist": "2026-08-03 12:05:24",
+    "settlement_lag_hours": 39.09,
+    "sla_breached": false,
+    "amount_inr": 1221.81
+  },
+  {
+    "ref_id": "810000000007",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-01 23:00:00",
+    "settled_timestamp_ist": "2026-08-02 13:48:00",
+    "settlement_lag_hours": 14.8,
+    "sla_breached": false,
+    "amount_inr": 4465.1
+  },
+  {
+    "ref_id": "810000000008",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-02 01:00:00",
+    "settled_timestamp_ist": "2026-08-02 10:33:00",
+    "settlement_lag_hours": 9.55,
+    "sla_breached": false,
+    "amount_inr": 10923.68
+  },
+  {
+    "ref_id": "810000000009",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-02 03:00:00",
+    "settled_timestamp_ist": "2026-08-03 05:16:48",
+    "settlement_lag_hours": 26.28,
+    "sla_breached": false,
+    "amount_inr": 12449.86
+  },
+  {
+    "ref_id": "810000000010",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-02 05:00:00",
+    "settled_timestamp_ist": "2026-08-02 11:14:24",
+    "settlement_lag_hours": 6.24,
+    "sla_breached": false,
+    "amount_inr": 3405.68
+  },
+  {
+    "ref_id": "810000000011",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-02 07:00:00",
+    "settled_timestamp_ist": "2026-08-04 00:38:24",
+    "settlement_lag_hours": 41.64,
+    "sla_breached": false,
+    "amount_inr": 4974.59
+  },
+  {
+    "ref_id": "810000000012",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-02 09:00:00",
+    "settled_timestamp_ist": "2026-08-02 17:08:24",
+    "settlement_lag_hours": 8.14,
+    "sla_breached": false,
+    "amount_inr": 3276.11
+  },
+  {
+    "ref_id": "810000000013",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-02 11:00:00",
+    "settled_timestamp_ist": "2026-08-03 03:05:24",
+    "settlement_lag_hours": 16.09,
+    "sla_breached": false,
+    "amount_inr": 2478.51
+  },
+  {
+    "ref_id": "810000000014",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-02 13:00:00",
+    "settled_timestamp_ist": "2026-08-03 11:22:12",
+    "settlement_lag_hours": 22.37,
+    "sla_breached": false,
+    "amount_inr": 5496.26
+  },
+  {
+    "ref_id": "810000000015",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-02 15:00:00",
+    "settled_timestamp_ist": "2026-08-03 01:27:00",
+    "settlement_lag_hours": 10.45,
+    "sla_breached": false,
+    "amount_inr": 4652.28
+  },
+  {
+    "ref_id": "810000000016",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-02 17:00:00",
+    "settled_timestamp_ist": "2026-08-04 16:30:00",
+    "settlement_lag_hours": 47.5,
+    "sla_breached": false,
+    "amount_inr": 11186.74
+  },
+  {
+    "ref_id": "810000000017",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-02 19:00:00",
+    "settled_timestamp_ist": "2026-08-03 14:30:00",
+    "settlement_lag_hours": 19.5,
+    "sla_breached": false,
+    "amount_inr": 12492.21
+  },
+  {
+    "ref_id": "810000000018",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-02 21:00:00",
+    "settled_timestamp_ist": "2026-08-03 00:13:48",
+    "settlement_lag_hours": 3.23,
+    "sla_breached": false,
+    "amount_inr": 6962.49
+  },
+  {
+    "ref_id": "810000000019",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-02 23:00:00",
+    "settled_timestamp_ist": "2026-08-03 14:10:48",
+    "settlement_lag_hours": 15.18,
+    "sla_breached": false,
+    "amount_inr": 4052.72
+  },
+  {
+    "ref_id": "810000000020",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-03 01:00:00",
+    "settled_timestamp_ist": "2026-08-03 14:58:12",
+    "settlement_lag_hours": 13.97,
+    "sla_breached": false,
+    "amount_inr": 6079.69
+  },
+  {
+    "ref_id": "810000000021",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-03 03:00:00",
+    "settled_timestamp_ist": "2026-08-04 11:40:12",
+    "settlement_lag_hours": 32.67,
+    "sla_breached": false,
+    "amount_inr": 11039.42
+  },
+  {
+    "ref_id": "810000000022",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-03 05:00:00",
+    "settled_timestamp_ist": "2026-08-03 11:34:48",
+    "settlement_lag_hours": 6.58,
+    "sla_breached": false,
+    "amount_inr": 1159.44
+  },
+  {
+    "ref_id": "810000000023",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-03 07:00:00",
+    "settled_timestamp_ist": "2026-08-04 10:32:24",
+    "settlement_lag_hours": 27.54,
+    "sla_breached": false,
+    "amount_inr": 8924.14
+  },
+  {
+    "ref_id": "810000000024",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-03 09:00:00",
+    "settled_timestamp_ist": "2026-08-04 06:10:48",
+    "settlement_lag_hours": 21.18,
+    "sla_breached": false,
+    "amount_inr": 7350.06
+  },
+  {
+    "ref_id": "810000000025",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-03 11:00:00",
+    "settled_timestamp_ist": "2026-08-03 12:25:12",
+    "settlement_lag_hours": 1.42,
+    "sla_breached": false,
+    "amount_inr": 3425.08
+  },
+  {
+    "ref_id": "810000000026",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-03 13:00:00",
+    "settled_timestamp_ist": "2026-08-03 16:54:36",
+    "settlement_lag_hours": 3.91,
+    "sla_breached": false,
+    "amount_inr": 4476.62
+  },
+  {
+    "ref_id": "810000000027",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-03 15:00:00",
+    "settled_timestamp_ist": "2026-08-04 05:09:36",
+    "settlement_lag_hours": 14.16,
+    "sla_breached": false,
+    "amount_inr": 7410.53
+  },
+  {
+    "ref_id": "810000000028",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-03 17:00:00",
+    "settled_timestamp_ist": "2026-08-03 21:09:00",
+    "settlement_lag_hours": 4.15,
+    "sla_breached": false,
+    "amount_inr": 525.89
+  },
+  {
+    "ref_id": "810000000029",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-03 19:00:00",
+    "settled_timestamp_ist": "2026-08-04 12:55:48",
+    "settlement_lag_hours": 17.93,
+    "sla_breached": false,
+    "amount_inr": 8892.2
+  },
+  {
+    "ref_id": "810000000030",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-03 21:00:00",
+    "settled_timestamp_ist": "2026-08-04 02:03:00",
+    "settlement_lag_hours": 5.05,
+    "sla_breached": false,
+    "amount_inr": 319.82
+  },
+  {
+    "ref_id": "810000000031",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-03 23:00:00",
+    "settled_timestamp_ist": "2026-08-04 02:31:48",
+    "settlement_lag_hours": 3.53,
+    "sla_breached": false,
+    "amount_inr": 9153.55
+  },
+  {
+    "ref_id": "810000000032",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-04 01:00:00",
+    "settled_timestamp_ist": "2026-08-04 15:15:36",
+    "settlement_lag_hours": 14.26,
+    "sla_breached": false,
+    "amount_inr": 7499.19
+  },
+  {
+    "ref_id": "810000000033",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-04 03:00:00",
+    "settled_timestamp_ist": "2026-08-04 20:39:00",
+    "settlement_lag_hours": 17.65,
+    "sla_breached": false,
+    "amount_inr": 11937.01
+  },
+  {
+    "ref_id": "810000000034",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-04 05:00:00",
+    "settled_timestamp_ist": "2026-08-04 18:29:24",
+    "settlement_lag_hours": 13.49,
+    "sla_breached": false,
+    "amount_inr": 11965.56
+  },
+  {
+    "ref_id": "810000000035",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-04 07:00:00",
+    "settled_timestamp_ist": "2026-08-04 12:38:24",
+    "settlement_lag_hours": 5.64,
+    "sla_breached": false,
+    "amount_inr": 2788.42
+  },
+  {
+    "ref_id": "810000000036",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-04 09:00:00",
+    "settled_timestamp_ist": "2026-08-05 12:47:24",
+    "settlement_lag_hours": 27.79,
+    "sla_breached": false,
+    "amount_inr": 3575.92
+  },
+  {
+    "ref_id": "810000000037",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-04 11:00:00",
+    "settled_timestamp_ist": "2026-08-04 12:20:24",
+    "settlement_lag_hours": 1.34,
+    "sla_breached": false,
+    "amount_inr": 10189.1
+  },
+  {
+    "ref_id": "810000000038",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-04 13:00:00",
+    "settled_timestamp_ist": "2026-08-04 22:43:12",
+    "settlement_lag_hours": 9.72,
+    "sla_breached": false,
+    "amount_inr": 9312.4
+  },
+  {
+    "ref_id": "810000000039",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-04 15:00:00",
+    "settled_timestamp_ist": "2026-08-05 07:52:48",
+    "settlement_lag_hours": 16.88,
+    "sla_breached": false,
+    "amount_inr": 2313.28
+  },
+  {
+    "ref_id": "810000000040",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-04 17:00:00",
+    "settled_timestamp_ist": "2026-08-04 22:22:48",
+    "settlement_lag_hours": 5.38,
+    "sla_breached": false,
+    "amount_inr": 9619.2
+  },
+  {
+    "ref_id": "810000000041",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-04 19:00:00",
+    "settled_timestamp_ist": "2026-08-05 09:28:12",
+    "settlement_lag_hours": 14.47,
+    "sla_breached": false,
+    "amount_inr": 11396.72
+  },
+  {
+    "ref_id": "810000000042",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-04 21:00:00",
+    "settled_timestamp_ist": "2026-08-05 04:25:12",
+    "settlement_lag_hours": 7.42,
+    "sla_breached": false,
+    "amount_inr": 6283.04
+  },
+  {
+    "ref_id": "810000000043",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-04 23:00:00",
+    "settled_timestamp_ist": "2026-08-05 22:06:00",
+    "settlement_lag_hours": 23.1,
+    "sla_breached": false,
+    "amount_inr": 6504.22
+  },
+  {
+    "ref_id": "810000000044",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-05 01:00:00",
+    "settled_timestamp_ist": "2026-08-06 04:14:24",
+    "settlement_lag_hours": 27.24,
+    "sla_breached": false,
+    "amount_inr": 14311.55
+  },
+  {
+    "ref_id": "810000000045",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-05 03:00:00",
+    "settled_timestamp_ist": "2026-08-05 13:05:24",
+    "settlement_lag_hours": 10.09,
+    "sla_breached": false,
+    "amount_inr": 6278.6
+  },
+  {
+    "ref_id": "810000000046",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-05 05:00:00",
+    "settled_timestamp_ist": "2026-08-07 10:09:00",
+    "settlement_lag_hours": 53.15,
+    "sla_breached": true,
+    "amount_inr": 3595.77
+  },
+  {
+    "ref_id": "810000000047",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-05 07:00:00",
+    "settled_timestamp_ist": "2026-08-05 19:58:12",
+    "settlement_lag_hours": 12.97,
+    "sla_breached": false,
+    "amount_inr": 6035.19
+  },
+  {
+    "ref_id": "810000000048",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-05 09:00:00",
+    "settled_timestamp_ist": "2026-08-06 07:37:48",
+    "settlement_lag_hours": 22.63,
+    "sla_breached": false,
+    "amount_inr": 12590.49
+  },
+  {
+    "ref_id": "810000000049",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-05 11:00:00",
+    "settled_timestamp_ist": "2026-08-06 08:02:24",
+    "settlement_lag_hours": 21.04,
+    "sla_breached": false,
+    "amount_inr": 6803.95
+  },
+  {
+    "ref_id": "810000000050",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-05 13:00:00",
+    "settled_timestamp_ist": "2026-08-05 22:19:12",
+    "settlement_lag_hours": 9.32,
+    "sla_breached": false,
+    "amount_inr": 12116.97
+  },
+  {
+    "ref_id": "810000000051",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-05 15:00:00",
+    "settled_timestamp_ist": "2026-08-07 15:27:36",
+    "settlement_lag_hours": 48.46,
+    "sla_breached": true,
+    "amount_inr": 2286.67
+  },
+  {
+    "ref_id": "810000000052",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-05 17:00:00",
+    "settled_timestamp_ist": "2026-08-06 06:19:12",
+    "settlement_lag_hours": 13.32,
+    "sla_breached": false,
+    "amount_inr": 3072.05
+  },
+  {
+    "ref_id": "810000000053",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-05 19:00:00",
+    "settled_timestamp_ist": "2026-08-06 07:57:00",
+    "settlement_lag_hours": 12.95,
+    "sla_breached": false,
+    "amount_inr": 8506.67
+  },
+  {
+    "ref_id": "810000000054",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-05 21:00:00",
+    "settled_timestamp_ist": "2026-08-06 14:31:12",
+    "settlement_lag_hours": 17.52,
+    "sla_breached": false,
+    "amount_inr": 3784.95
+  },
+  {
+    "ref_id": "810000000055",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-05 23:00:00",
+    "settled_timestamp_ist": "2026-08-06 03:27:00",
+    "settlement_lag_hours": 4.45,
+    "sla_breached": false,
+    "amount_inr": 4008.08
+  },
+  {
+    "ref_id": "810000000056",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-06 01:00:00",
+    "settled_timestamp_ist": "2026-08-08 00:25:48",
+    "settlement_lag_hours": 47.43,
+    "sla_breached": false,
+    "amount_inr": 1595.19
+  },
+  {
+    "ref_id": "810000000057",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-06 03:00:00",
+    "settled_timestamp_ist": "2026-08-06 09:09:00",
+    "settlement_lag_hours": 6.15,
+    "sla_breached": false,
+    "amount_inr": 1362.66
+  },
+  {
+    "ref_id": "810000000058",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-06 05:00:00",
+    "settled_timestamp_ist": "2026-08-06 21:29:24",
+    "settlement_lag_hours": 16.49,
+    "sla_breached": false,
+    "amount_inr": 11066.5
+  },
+  {
+    "ref_id": "810000000059",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-06 07:00:00",
+    "settled_timestamp_ist": "2026-08-06 11:45:36",
+    "settlement_lag_hours": 4.76,
+    "sla_breached": false,
+    "amount_inr": 5907.28
+  },
+  {
+    "ref_id": "810000000060",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-06 09:00:00",
+    "settled_timestamp_ist": "2026-08-06 17:22:12",
+    "settlement_lag_hours": 8.37,
+    "sla_breached": false,
+    "amount_inr": 4581.87
+  },
+  {
+    "ref_id": "810000000061",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-06 11:00:00",
+    "settled_timestamp_ist": "2026-08-08 12:06:00",
+    "settlement_lag_hours": 49.1,
+    "sla_breached": true,
+    "amount_inr": 7760.7
+  },
+  {
+    "ref_id": "810000000062",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-06 13:00:00",
+    "settled_timestamp_ist": "2026-08-06 16:26:24",
+    "settlement_lag_hours": 3.44,
+    "sla_breached": false,
+    "amount_inr": 1326.76
+  },
+  {
+    "ref_id": "810000000063",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-06 15:00:00",
+    "settled_timestamp_ist": "2026-08-07 23:46:12",
+    "settlement_lag_hours": 32.77,
+    "sla_breached": false,
+    "amount_inr": 3735.5
+  },
+  {
+    "ref_id": "810000000064",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-06 17:00:00",
+    "settled_timestamp_ist": "2026-08-06 19:50:24",
+    "settlement_lag_hours": 2.84,
+    "sla_breached": false,
+    "amount_inr": 2972.4
+  },
+  {
+    "ref_id": "810000000065",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-06 19:00:00",
+    "settled_timestamp_ist": "2026-08-07 00:42:36",
+    "settlement_lag_hours": 5.71,
+    "sla_breached": false,
+    "amount_inr": 8217.14
+  },
+  {
+    "ref_id": "810000000066",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-06 21:00:00",
+    "settled_timestamp_ist": "2026-08-08 10:12:00",
+    "settlement_lag_hours": 37.2,
+    "sla_breached": false,
+    "amount_inr": 2218.4
+  },
+  {
+    "ref_id": "810000000067",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-06 23:00:00",
+    "settled_timestamp_ist": "2026-08-07 12:51:00",
+    "settlement_lag_hours": 13.85,
+    "sla_breached": false,
+    "amount_inr": 9554.11
+  },
+  {
+    "ref_id": "810000000068",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-07 01:00:00",
+    "settled_timestamp_ist": "2026-08-08 10:04:12",
+    "settlement_lag_hours": 33.07,
+    "sla_breached": false,
+    "amount_inr": 12439.51
+  },
+  {
+    "ref_id": "810000000069",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-07 03:00:00",
+    "settled_timestamp_ist": "2026-08-07 14:16:12",
+    "settlement_lag_hours": 11.27,
+    "sla_breached": false,
+    "amount_inr": 12534.0
+  },
+  {
+    "ref_id": "810000000070",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-07 05:00:00",
+    "settled_timestamp_ist": "2026-08-07 14:57:00",
+    "settlement_lag_hours": 9.95,
+    "sla_breached": false,
+    "amount_inr": 2734.2
+  },
+  {
+    "ref_id": "810000000071",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-07 07:00:00",
+    "settled_timestamp_ist": "2026-08-08 15:54:36",
+    "settlement_lag_hours": 32.91,
+    "sla_breached": false,
+    "amount_inr": 13485.48
+  },
+  {
+    "ref_id": "810000000072",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-07 09:00:00",
+    "settled_timestamp_ist": "2026-08-07 20:28:12",
+    "settlement_lag_hours": 11.47,
+    "sla_breached": false,
+    "amount_inr": 2985.89
+  },
+  {
+    "ref_id": "810000000073",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-07 11:00:00",
+    "settled_timestamp_ist": "2026-08-08 13:16:12",
+    "settlement_lag_hours": 26.27,
+    "sla_breached": false,
+    "amount_inr": 1470.86
+  },
+  {
+    "ref_id": "810000000074",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-07 13:00:00",
+    "settled_timestamp_ist": "2026-08-08 02:34:48",
+    "settlement_lag_hours": 13.58,
+    "sla_breached": false,
+    "amount_inr": 10246.16
+  },
+  {
+    "ref_id": "810000000075",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-07 15:00:00",
+    "settled_timestamp_ist": "2026-08-07 16:28:48",
+    "settlement_lag_hours": 1.48,
+    "sla_breached": false,
+    "amount_inr": 2888.27
+  },
+  {
+    "ref_id": "810000000076",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-07 17:00:00",
+    "settled_timestamp_ist": "2026-08-08 04:57:36",
+    "settlement_lag_hours": 11.96,
+    "sla_breached": false,
+    "amount_inr": 8287.44
+  },
+  {
+    "ref_id": "810000000077",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-07 19:00:00",
+    "settled_timestamp_ist": "2026-08-08 12:24:00",
+    "settlement_lag_hours": 17.4,
+    "sla_breached": false,
+    "amount_inr": 7600.92
+  },
+  {
+    "ref_id": "810000000078",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-07 21:00:00",
+    "settled_timestamp_ist": "2026-08-08 14:29:24",
+    "settlement_lag_hours": 17.49,
+    "sla_breached": false,
+    "amount_inr": 5699.28
+  },
+  {
+    "ref_id": "810000000079",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-07 23:00:00",
+    "settled_timestamp_ist": "2026-08-09 01:16:12",
+    "settlement_lag_hours": 26.27,
+    "sla_breached": false,
+    "amount_inr": 7347.29
+  },
+  {
+    "ref_id": "810000000080",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-08 01:00:00",
+    "settled_timestamp_ist": "2026-08-08 08:42:36",
+    "settlement_lag_hours": 7.71,
+    "sla_breached": false,
+    "amount_inr": 972.6
+  },
+  {
+    "ref_id": "810000000081",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-08 03:00:00",
+    "settled_timestamp_ist": "2026-08-10 01:28:12",
+    "settlement_lag_hours": 46.47,
+    "sla_breached": false,
+    "amount_inr": 13597.38
+  },
+  {
+    "ref_id": "810000000082",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-08 05:00:00",
+    "settled_timestamp_ist": "2026-08-08 09:25:12",
+    "settlement_lag_hours": 4.42,
+    "sla_breached": false,
+    "amount_inr": 7061.27
+  },
+  {
+    "ref_id": "810000000083",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-08 07:00:00",
+    "settled_timestamp_ist": "2026-08-09 05:27:36",
+    "settlement_lag_hours": 22.46,
+    "sla_breached": false,
+    "amount_inr": 1461.76
+  },
+  {
+    "ref_id": "810000000084",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-08 09:00:00",
+    "settled_timestamp_ist": "2026-08-09 05:06:36",
+    "settlement_lag_hours": 20.11,
+    "sla_breached": false,
+    "amount_inr": 8239.56
+  },
+  {
+    "ref_id": "810000000085",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-08 11:00:00",
+    "settled_timestamp_ist": "2026-08-08 15:29:24",
+    "settlement_lag_hours": 4.49,
+    "sla_breached": false,
+    "amount_inr": 7564.81
+  },
+  {
+    "ref_id": "810000000086",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-08 13:00:00",
+    "settled_timestamp_ist": "2026-08-08 18:39:00",
+    "settlement_lag_hours": 5.65,
+    "sla_breached": false,
+    "amount_inr": 14047.55
+  },
+  {
+    "ref_id": "810000000087",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-08 15:00:00",
+    "settled_timestamp_ist": "2026-08-09 03:49:48",
+    "settlement_lag_hours": 12.83,
+    "sla_breached": false,
+    "amount_inr": 6750.85
+  },
+  {
+    "ref_id": "810000000088",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-08 17:00:00",
+    "settled_timestamp_ist": "2026-08-08 18:45:36",
+    "settlement_lag_hours": 1.76,
+    "sla_breached": false,
+    "amount_inr": 2544.81
+  },
+  {
+    "ref_id": "810000000089",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-08 19:00:00",
+    "settled_timestamp_ist": "2026-08-09 15:40:12",
+    "settlement_lag_hours": 20.67,
+    "sla_breached": false,
+    "amount_inr": 8288.62
+  },
+  {
+    "ref_id": "810000000090",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-08 21:00:00",
+    "settled_timestamp_ist": "2026-08-09 03:32:24",
+    "settlement_lag_hours": 6.54,
+    "sla_breached": false,
+    "amount_inr": 13149.51
+  },
+  {
+    "ref_id": "810000000091",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-08 23:00:00",
+    "settled_timestamp_ist": "2026-08-09 03:43:12",
+    "settlement_lag_hours": 4.72,
+    "sla_breached": false,
+    "amount_inr": 2904.12
+  },
+  {
+    "ref_id": "810000000092",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-09 01:00:00",
+    "settled_timestamp_ist": "2026-08-09 10:01:12",
+    "settlement_lag_hours": 9.02,
+    "sla_breached": false,
+    "amount_inr": 2434.48
+  },
+  {
+    "ref_id": "810000000093",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-09 03:00:00",
+    "settled_timestamp_ist": "2026-08-09 23:18:00",
+    "settlement_lag_hours": 20.3,
+    "sla_breached": false,
+    "amount_inr": 3920.23
+  },
+  {
+    "ref_id": "810000000094",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-09 05:00:00",
+    "settled_timestamp_ist": "2026-08-09 12:53:24",
+    "settlement_lag_hours": 7.89,
+    "sla_breached": false,
+    "amount_inr": 6311.93
+  },
+  {
+    "ref_id": "810000000095",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-09 07:00:00",
+    "settled_timestamp_ist": "2026-08-09 19:04:48",
+    "settlement_lag_hours": 12.08,
+    "sla_breached": false,
+    "amount_inr": 8826.11
+  },
+  {
+    "ref_id": "810000000096",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-09 09:00:00",
+    "settled_timestamp_ist": "2026-08-10 01:25:48",
+    "settlement_lag_hours": 16.43,
+    "sla_breached": false,
+    "amount_inr": 9480.4
+  },
+  {
+    "ref_id": "810000000097",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-09 11:00:00",
+    "settled_timestamp_ist": "2026-08-09 18:03:00",
+    "settlement_lag_hours": 7.05,
+    "sla_breached": false,
+    "amount_inr": 2468.05
+  },
+  {
+    "ref_id": "810000000098",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-09 13:00:00",
+    "settled_timestamp_ist": "2026-08-10 19:17:24",
+    "settlement_lag_hours": 30.29,
+    "sla_breached": false,
+    "amount_inr": 9221.4
+  },
+  {
+    "ref_id": "810000000099",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-09 15:00:00",
+    "settled_timestamp_ist": "2026-08-10 16:12:00",
+    "settlement_lag_hours": 25.2,
+    "sla_breached": false,
+    "amount_inr": 949.02
+  },
+  {
+    "ref_id": "810000000100",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-09 17:00:00",
+    "settled_timestamp_ist": "2026-08-10 05:42:00",
+    "settlement_lag_hours": 12.7,
+    "sla_breached": false,
+    "amount_inr": 2585.0
+  },
+  {
+    "ref_id": "810000000101",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-09 19:00:00",
+    "settled_timestamp_ist": "2026-08-11 07:35:24",
+    "settlement_lag_hours": 36.59,
+    "sla_breached": false,
+    "amount_inr": 11672.29
+  },
+  {
+    "ref_id": "810000000102",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-09 21:00:00",
+    "settled_timestamp_ist": "2026-08-10 08:42:00",
+    "settlement_lag_hours": 11.7,
+    "sla_breached": false,
+    "amount_inr": 9506.03
+  },
+  {
+    "ref_id": "810000000103",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-09 23:00:00",
+    "settled_timestamp_ist": "2026-08-10 17:31:48",
+    "settlement_lag_hours": 18.53,
+    "sla_breached": false,
+    "amount_inr": 11007.86
+  },
+  {
+    "ref_id": "810000000104",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-10 01:00:00",
+    "settled_timestamp_ist": "2026-08-10 08:51:00",
+    "settlement_lag_hours": 7.85,
+    "sla_breached": false,
+    "amount_inr": 2725.58
+  },
+  {
+    "ref_id": "810000000105",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-10 03:00:00",
+    "settled_timestamp_ist": "2026-08-10 09:57:00",
+    "settlement_lag_hours": 6.95,
+    "sla_breached": false,
+    "amount_inr": 10402.9
+  },
+  {
+    "ref_id": "810000000106",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-10 05:00:00",
+    "settled_timestamp_ist": "2026-08-10 17:46:48",
+    "settlement_lag_hours": 12.78,
+    "sla_breached": false,
+    "amount_inr": 9370.34
+  },
+  {
+    "ref_id": "810000000107",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-10 07:00:00",
+    "settled_timestamp_ist": "2026-08-10 23:31:48",
+    "settlement_lag_hours": 16.53,
+    "sla_breached": false,
+    "amount_inr": 12258.05
+  },
+  {
+    "ref_id": "810000000108",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-10 09:00:00",
+    "settled_timestamp_ist": "2026-08-11 11:31:48",
+    "settlement_lag_hours": 26.53,
+    "sla_breached": false,
+    "amount_inr": 10447.55
+  },
+  {
+    "ref_id": "810000000109",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-10 11:00:00",
+    "settled_timestamp_ist": "2026-08-10 21:55:12",
+    "settlement_lag_hours": 10.92,
+    "sla_breached": false,
+    "amount_inr": 1113.69
+  },
+  {
+    "ref_id": "810000000110",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-10 13:00:00",
+    "settled_timestamp_ist": "2026-08-10 16:55:48",
+    "settlement_lag_hours": 3.93,
+    "sla_breached": false,
+    "amount_inr": 6720.44
+  },
+  {
+    "ref_id": "810000000111",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-10 15:00:00",
+    "settled_timestamp_ist": "2026-08-11 17:01:12",
+    "settlement_lag_hours": 26.02,
+    "sla_breached": false,
+    "amount_inr": 4905.69
+  },
+  {
+    "ref_id": "810000000112",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-10 17:00:00",
+    "settled_timestamp_ist": "2026-08-11 09:16:48",
+    "settlement_lag_hours": 16.28,
+    "sla_breached": false,
+    "amount_inr": 6009.18
+  },
+  {
+    "ref_id": "810000000113",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-10 19:00:00",
+    "settled_timestamp_ist": "2026-08-11 12:38:24",
+    "settlement_lag_hours": 17.64,
+    "sla_breached": false,
+    "amount_inr": 13811.51
+  },
+  {
+    "ref_id": "810000000114",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-10 21:00:00",
+    "settled_timestamp_ist": "2026-08-11 10:19:12",
+    "settlement_lag_hours": 13.32,
+    "sla_breached": false,
+    "amount_inr": 6049.31
+  },
+  {
+    "ref_id": "810000000115",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-10 23:00:00",
+    "settled_timestamp_ist": "2026-08-11 06:04:12",
+    "settlement_lag_hours": 7.07,
+    "sla_breached": false,
+    "amount_inr": 4069.81
+  },
+  {
+    "ref_id": "810000000116",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-11 01:00:00",
+    "settled_timestamp_ist": "2026-08-11 22:28:12",
+    "settlement_lag_hours": 21.47,
+    "sla_breached": false,
+    "amount_inr": 8595.92
+  },
+  {
+    "ref_id": "810000000117",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-11 03:00:00",
+    "settled_timestamp_ist": "2026-08-11 18:09:00",
+    "settlement_lag_hours": 15.15,
+    "sla_breached": false,
+    "amount_inr": 666.75
+  },
+  {
+    "ref_id": "810000000118",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-11 05:00:00",
+    "settled_timestamp_ist": "2026-08-12 12:04:48",
+    "settlement_lag_hours": 31.08,
+    "sla_breached": false,
+    "amount_inr": 6460.56
+  },
+  {
+    "ref_id": "810000000119",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-11 07:00:00",
+    "settled_timestamp_ist": "2026-08-11 20:01:48",
+    "settlement_lag_hours": 13.03,
+    "sla_breached": false,
+    "amount_inr": 9583.4
+  },
+  {
+    "ref_id": "810000000120",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-11 09:00:00",
+    "settled_timestamp_ist": "2026-08-11 12:13:12",
+    "settlement_lag_hours": 3.22,
+    "sla_breached": false,
+    "amount_inr": 11065.28
+  },
+  {
+    "ref_id": "810000000121",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-11 11:00:00",
+    "settled_timestamp_ist": "2026-08-13 17:03:00",
+    "settlement_lag_hours": 54.05,
+    "sla_breached": true,
+    "amount_inr": 238.57
+  },
+  {
+    "ref_id": "810000000122",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-11 13:00:00",
+    "settled_timestamp_ist": "2026-08-11 15:24:36",
+    "settlement_lag_hours": 2.41,
+    "sla_breached": false,
+    "amount_inr": 13796.71
+  },
+  {
+    "ref_id": "810000000123",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-11 15:00:00",
+    "settled_timestamp_ist": "2026-08-12 02:07:48",
+    "settlement_lag_hours": 11.13,
+    "sla_breached": false,
+    "amount_inr": 9277.25
+  },
+  {
+    "ref_id": "810000000124",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-11 17:00:00",
+    "settled_timestamp_ist": "2026-08-12 15:29:24",
+    "settlement_lag_hours": 22.49,
+    "sla_breached": false,
+    "amount_inr": 5911.58
+  },
+  {
+    "ref_id": "810000000125",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-11 19:00:00",
+    "settled_timestamp_ist": "2026-08-12 06:18:00",
+    "settlement_lag_hours": 11.3,
+    "sla_breached": false,
+    "amount_inr": 13067.52
+  },
+  {
+    "ref_id": "810000000126",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-11 21:00:00",
+    "settled_timestamp_ist": "2026-08-12 15:49:12",
+    "settlement_lag_hours": 18.82,
+    "sla_breached": false,
+    "amount_inr": 5582.49
+  },
+  {
+    "ref_id": "810000000127",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-11 23:00:00",
+    "settled_timestamp_ist": "2026-08-12 07:34:48",
+    "settlement_lag_hours": 8.58,
+    "sla_breached": false,
+    "amount_inr": 8006.06
+  },
+  {
+    "ref_id": "810000000128",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-12 01:00:00",
+    "settled_timestamp_ist": "2026-08-12 16:22:12",
+    "settlement_lag_hours": 15.37,
+    "sla_breached": false,
+    "amount_inr": 5808.64
+  },
+  {
+    "ref_id": "810000000129",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-12 03:00:00",
+    "settled_timestamp_ist": "2026-08-13 05:00:00",
+    "settlement_lag_hours": 26.0,
+    "sla_breached": false,
+    "amount_inr": 12278.49
+  },
+  {
+    "ref_id": "810000000130",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-12 05:00:00",
+    "settled_timestamp_ist": "2026-08-12 15:04:48",
+    "settlement_lag_hours": 10.08,
+    "sla_breached": false,
+    "amount_inr": 780.2
+  },
+  {
+    "ref_id": "810000000131",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-12 07:00:00",
+    "settled_timestamp_ist": "2026-08-12 16:04:12",
+    "settlement_lag_hours": 9.07,
+    "sla_breached": false,
+    "amount_inr": 7281.24
+  },
+  {
+    "ref_id": "810000000132",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-12 09:00:00",
+    "settled_timestamp_ist": "2026-08-12 23:47:24",
+    "settlement_lag_hours": 14.79,
+    "sla_breached": false,
+    "amount_inr": 1435.5
+  },
+  {
+    "ref_id": "810000000133",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-12 11:00:00",
+    "settled_timestamp_ist": "2026-08-13 00:17:24",
+    "settlement_lag_hours": 13.29,
+    "sla_breached": false,
+    "amount_inr": 8873.72
+  },
+  {
+    "ref_id": "810000000134",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-12 13:00:00",
+    "settled_timestamp_ist": "2026-08-13 14:12:00",
+    "settlement_lag_hours": 25.2,
+    "sla_breached": false,
+    "amount_inr": 11683.67
+  },
+  {
+    "ref_id": "810000000135",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-12 15:00:00",
+    "settled_timestamp_ist": "2026-08-12 22:15:36",
+    "settlement_lag_hours": 7.26,
+    "sla_breached": false,
+    "amount_inr": 6397.56
+  },
+  {
+    "ref_id": "810000000136",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-12 17:00:00",
+    "settled_timestamp_ist": "2026-08-14 14:42:00",
+    "settlement_lag_hours": 45.7,
+    "sla_breached": false,
+    "amount_inr": 1527.8
+  },
+  {
+    "ref_id": "810000000137",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-12 19:00:00",
+    "settled_timestamp_ist": "2026-08-12 21:54:00",
+    "settlement_lag_hours": 2.9,
+    "sla_breached": false,
+    "amount_inr": 8175.79
+  },
+  {
+    "ref_id": "810000000138",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-12 21:00:00",
+    "settled_timestamp_ist": "2026-08-13 03:58:48",
+    "settlement_lag_hours": 6.98,
+    "sla_breached": false,
+    "amount_inr": 3619.7
+  },
+  {
+    "ref_id": "810000000139",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-12 23:00:00",
+    "settled_timestamp_ist": "2026-08-13 18:20:24",
+    "settlement_lag_hours": 19.34,
+    "sla_breached": false,
+    "amount_inr": 1820.08
+  },
+  {
+    "ref_id": "810000000140",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-13 01:00:00",
+    "settled_timestamp_ist": "2026-08-13 09:28:48",
+    "settlement_lag_hours": 8.48,
+    "sla_breached": false,
+    "amount_inr": 1575.75
+  },
+  {
+    "ref_id": "810000000141",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-13 03:00:00",
+    "settled_timestamp_ist": "2026-08-14 13:12:36",
+    "settlement_lag_hours": 34.21,
+    "sla_breached": false,
+    "amount_inr": 5621.37
+  },
+  {
+    "ref_id": "810000000142",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-13 05:00:00",
+    "settled_timestamp_ist": "2026-08-14 02:59:24",
+    "settlement_lag_hours": 21.99,
+    "sla_breached": false,
+    "amount_inr": 208.02
+  },
+  {
+    "ref_id": "810000000143",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-13 07:00:00",
+    "settled_timestamp_ist": "2026-08-14 00:07:48",
+    "settlement_lag_hours": 17.13,
+    "sla_breached": false,
+    "amount_inr": 12156.15
+  },
+  {
+    "ref_id": "810000000144",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-13 09:00:00",
+    "settled_timestamp_ist": "2026-08-14 04:38:24",
+    "settlement_lag_hours": 19.64,
+    "sla_breached": false,
+    "amount_inr": 11613.57
+  },
+  {
+    "ref_id": "810000000145",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-13 11:00:00",
+    "settled_timestamp_ist": "2026-08-13 21:52:12",
+    "settlement_lag_hours": 10.87,
+    "sla_breached": false,
+    "amount_inr": 6411.6
+  },
+  {
+    "ref_id": "810000000146",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-13 13:00:00",
+    "settled_timestamp_ist": "2026-08-15 19:47:24",
+    "settlement_lag_hours": 54.79,
+    "sla_breached": true,
+    "amount_inr": 12925.69
+  },
+  {
+    "ref_id": "810000000147",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-13 15:00:00",
+    "settled_timestamp_ist": "2026-08-14 11:25:12",
+    "settlement_lag_hours": 20.42,
+    "sla_breached": false,
+    "amount_inr": 7493.03
+  },
+  {
+    "ref_id": "810000000148",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-13 17:00:00",
+    "settled_timestamp_ist": "2026-08-14 10:12:36",
+    "settlement_lag_hours": 17.21,
+    "sla_breached": false,
+    "amount_inr": 12865.14
+  },
+  {
+    "ref_id": "810000000149",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-13 19:00:00",
+    "settled_timestamp_ist": "2026-08-14 10:46:12",
+    "settlement_lag_hours": 15.77,
+    "sla_breached": false,
+    "amount_inr": 6351.43
+  },
+  {
+    "ref_id": "810000000150",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-13 21:00:00",
+    "settled_timestamp_ist": "2026-08-14 10:15:00",
+    "settlement_lag_hours": 13.25,
+    "sla_breached": false,
+    "amount_inr": 14456.33
+  },
+  {
+    "ref_id": "810000000151",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-13 23:00:00",
+    "settled_timestamp_ist": "2026-08-15 02:01:48",
+    "settlement_lag_hours": 27.03,
+    "sla_breached": false,
+    "amount_inr": 7576.34
+  },
+  {
+    "ref_id": "810000000152",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-14 01:00:00",
+    "settled_timestamp_ist": "2026-08-14 17:10:48",
+    "settlement_lag_hours": 16.18,
+    "sla_breached": false,
+    "amount_inr": 9950.76
+  },
+  {
+    "ref_id": "810000000153",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-14 03:00:00",
+    "settled_timestamp_ist": "2026-08-15 09:29:24",
+    "settlement_lag_hours": 30.49,
+    "sla_breached": false,
+    "amount_inr": 11986.25
+  },
+  {
+    "ref_id": "810000000154",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-14 05:00:00",
+    "settled_timestamp_ist": "2026-08-15 06:47:24",
+    "settlement_lag_hours": 25.79,
+    "sla_breached": false,
+    "amount_inr": 11586.88
+  },
+  {
+    "ref_id": "810000000155",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-14 07:00:00",
+    "settled_timestamp_ist": "2026-08-14 20:30:36",
+    "settlement_lag_hours": 13.51,
+    "sla_breached": false,
+    "amount_inr": 2886.24
+  },
+  {
+    "ref_id": "810000000156",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-14 09:00:00",
+    "settled_timestamp_ist": "2026-08-15 17:57:00",
+    "settlement_lag_hours": 32.95,
+    "sla_breached": false,
+    "amount_inr": 11847.83
+  },
+  {
+    "ref_id": "810000000157",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-14 11:00:00",
+    "settled_timestamp_ist": "2026-08-14 19:59:24",
+    "settlement_lag_hours": 8.99,
+    "sla_breached": false,
+    "amount_inr": 7295.24
+  },
+  {
+    "ref_id": "810000000158",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-14 13:00:00",
+    "settled_timestamp_ist": "2026-08-15 17:26:24",
+    "settlement_lag_hours": 28.44,
+    "sla_breached": false,
+    "amount_inr": 4655.88
+  },
+  {
+    "ref_id": "810000000159",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-14 15:00:00",
+    "settled_timestamp_ist": "2026-08-15 18:06:00",
+    "settlement_lag_hours": 27.1,
+    "sla_breached": false,
+    "amount_inr": 8022.46
+  },
+  {
+    "ref_id": "810000000160",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-14 17:00:00",
+    "settled_timestamp_ist": "2026-08-14 19:37:12",
+    "settlement_lag_hours": 2.62,
+    "sla_breached": false,
+    "amount_inr": 9272.75
+  },
+  {
+    "ref_id": "810000000161",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-14 19:00:00",
+    "settled_timestamp_ist": "2026-08-16 01:19:48",
+    "settlement_lag_hours": 30.33,
+    "sla_breached": false,
+    "amount_inr": 14350.37
+  },
+  {
+    "ref_id": "810000000162",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-14 21:00:00",
+    "settled_timestamp_ist": "2026-08-15 18:34:12",
+    "settlement_lag_hours": 21.57,
+    "sla_breached": false,
+    "amount_inr": 3178.4
+  },
+  {
+    "ref_id": "810000000163",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-14 23:00:00",
+    "settled_timestamp_ist": "2026-08-15 20:31:48",
+    "settlement_lag_hours": 21.53,
+    "sla_breached": false,
+    "amount_inr": 14169.2
+  },
+  {
+    "ref_id": "810000000164",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-15 01:00:00",
+    "settled_timestamp_ist": "2026-08-16 01:23:24",
+    "settlement_lag_hours": 24.39,
+    "sla_breached": false,
+    "amount_inr": 13652.61
+  },
+  {
+    "ref_id": "810000000165",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-15 03:00:00",
+    "settled_timestamp_ist": "2026-08-15 09:55:12",
+    "settlement_lag_hours": 6.92,
+    "sla_breached": false,
+    "amount_inr": 10771.41
+  },
+  {
+    "ref_id": "810000000166",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-15 05:00:00",
+    "settled_timestamp_ist": "2026-08-16 03:43:12",
+    "settlement_lag_hours": 22.72,
+    "sla_breached": false,
+    "amount_inr": 7474.0
+  },
+  {
+    "ref_id": "810000000167",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-15 07:00:00",
+    "settled_timestamp_ist": "2026-08-15 20:40:48",
+    "settlement_lag_hours": 13.68,
+    "sla_breached": false,
+    "amount_inr": 331.81
+  },
+  {
+    "ref_id": "810000000168",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-15 09:00:00",
+    "settled_timestamp_ist": "2026-08-16 02:22:12",
+    "settlement_lag_hours": 17.37,
+    "sla_breached": false,
+    "amount_inr": 8611.04
+  },
+  {
+    "ref_id": "810000000169",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-15 11:00:00",
+    "settled_timestamp_ist": "2026-08-15 17:20:24",
+    "settlement_lag_hours": 6.34,
+    "sla_breached": false,
+    "amount_inr": 549.91
+  },
+  {
+    "ref_id": "810000000170",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-15 13:00:00",
+    "settled_timestamp_ist": "2026-08-15 13:34:12",
+    "settlement_lag_hours": 0.57,
+    "sla_breached": false,
+    "amount_inr": 5680.84
+  },
+  {
+    "ref_id": "810000000171",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-15 15:00:00",
+    "settled_timestamp_ist": "2026-08-17 00:16:48",
+    "settlement_lag_hours": 33.28,
+    "sla_breached": false,
+    "amount_inr": 8058.95
+  },
+  {
+    "ref_id": "810000000172",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-15 17:00:00",
+    "settled_timestamp_ist": "2026-08-16 12:34:12",
+    "settlement_lag_hours": 19.57,
+    "sla_breached": false,
+    "amount_inr": 14155.06
+  },
+  {
+    "ref_id": "810000000173",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-15 19:00:00",
+    "settled_timestamp_ist": "2026-08-16 12:57:36",
+    "settlement_lag_hours": 17.96,
+    "sla_breached": false,
+    "amount_inr": 13783.15
+  },
+  {
+    "ref_id": "810000000174",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-15 21:00:00",
+    "settled_timestamp_ist": "2026-08-16 02:05:24",
+    "settlement_lag_hours": 5.09,
+    "sla_breached": false,
+    "amount_inr": 11536.19
+  },
+  {
+    "ref_id": "810000000175",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-15 23:00:00",
+    "settled_timestamp_ist": "2026-08-16 03:09:36",
+    "settlement_lag_hours": 4.16,
+    "sla_breached": false,
+    "amount_inr": 3548.38
+  },
+  {
+    "ref_id": "810000000176",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-16 01:00:00",
+    "settled_timestamp_ist": "2026-08-16 18:36:00",
+    "settlement_lag_hours": 17.6,
+    "sla_breached": false,
+    "amount_inr": 1237.89
+  },
+  {
+    "ref_id": "810000000177",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-16 03:00:00",
+    "settled_timestamp_ist": "2026-08-16 21:35:24",
+    "settlement_lag_hours": 18.59,
+    "sla_breached": false,
+    "amount_inr": 2945.9
+  },
+  {
+    "ref_id": "810000000178",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-16 05:00:00",
+    "settled_timestamp_ist": "2026-08-16 16:53:24",
+    "settlement_lag_hours": 11.89,
+    "sla_breached": false,
+    "amount_inr": 14250.07
+  },
+  {
+    "ref_id": "810000000179",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-16 07:00:00",
+    "settled_timestamp_ist": "2026-08-17 08:26:24",
+    "settlement_lag_hours": 25.44,
+    "sla_breached": false,
+    "amount_inr": 5956.35
+  },
+  {
+    "ref_id": "810000000180",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-16 09:00:00",
+    "settled_timestamp_ist": "2026-08-16 14:32:24",
+    "settlement_lag_hours": 5.54,
+    "sla_breached": false,
+    "amount_inr": 7564.12
+  },
+  {
+    "ref_id": "810000000181",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-16 11:00:00",
+    "settled_timestamp_ist": "2026-08-17 06:09:00",
+    "settlement_lag_hours": 19.15,
+    "sla_breached": false,
+    "amount_inr": 9205.99
+  },
+  {
+    "ref_id": "810000000182",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-16 13:00:00",
+    "settled_timestamp_ist": "2026-08-17 02:25:48",
+    "settlement_lag_hours": 13.43,
+    "sla_breached": false,
+    "amount_inr": 9612.08
+  },
+  {
+    "ref_id": "810000000183",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-16 15:00:00",
+    "settled_timestamp_ist": "2026-08-17 16:08:24",
+    "settlement_lag_hours": 25.14,
+    "sla_breached": false,
+    "amount_inr": 13995.44
+  },
+  {
+    "ref_id": "810000000184",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-16 17:00:00",
+    "settled_timestamp_ist": "2026-08-17 11:36:00",
+    "settlement_lag_hours": 18.6,
+    "sla_breached": false,
+    "amount_inr": 7665.09
+  },
+  {
+    "ref_id": "810000000185",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-16 19:00:00",
+    "settled_timestamp_ist": "2026-08-17 02:31:12",
+    "settlement_lag_hours": 7.52,
+    "sla_breached": false,
+    "amount_inr": 393.04
+  },
+  {
+    "ref_id": "810000000186",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-16 21:00:00",
+    "settled_timestamp_ist": "2026-08-18 14:23:24",
+    "settlement_lag_hours": 41.39,
+    "sla_breached": false,
+    "amount_inr": 9199.56
+  },
+  {
+    "ref_id": "810000000187",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-16 23:00:00",
+    "settled_timestamp_ist": "2026-08-17 14:10:12",
+    "settlement_lag_hours": 15.17,
+    "sla_breached": false,
+    "amount_inr": 2129.14
+  },
+  {
+    "ref_id": "810000000188",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-17 01:00:00",
+    "settled_timestamp_ist": "2026-08-18 00:00:00",
+    "settlement_lag_hours": 23.0,
+    "sla_breached": false,
+    "amount_inr": 2635.76
+  },
+  {
+    "ref_id": "810000000189",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-17 03:00:00",
+    "settled_timestamp_ist": "2026-08-17 11:48:00",
+    "settlement_lag_hours": 8.8,
+    "sla_breached": false,
+    "amount_inr": 2065.6
+  },
+  {
+    "ref_id": "810000000190",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-17 05:00:00",
+    "settled_timestamp_ist": "2026-08-17 10:12:36",
+    "settlement_lag_hours": 5.21,
+    "sla_breached": false,
+    "amount_inr": 9773.64
+  },
+  {
+    "ref_id": "810000000191",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-17 07:00:00",
+    "settled_timestamp_ist": "2026-08-18 01:18:36",
+    "settlement_lag_hours": 18.31,
+    "sla_breached": false,
+    "amount_inr": 3069.77
+  },
+  {
+    "ref_id": "810000000192",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-17 09:00:00",
+    "settled_timestamp_ist": "2026-08-17 10:42:36",
+    "settlement_lag_hours": 1.71,
+    "sla_breached": false,
+    "amount_inr": 10246.05
+  },
+  {
+    "ref_id": "810000000193",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-17 11:00:00",
+    "settled_timestamp_ist": "2026-08-18 07:46:12",
+    "settlement_lag_hours": 20.77,
+    "sla_breached": false,
+    "amount_inr": 3641.03
+  },
+  {
+    "ref_id": "810000000194",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-17 13:00:00",
+    "settled_timestamp_ist": "2026-08-18 09:21:36",
+    "settlement_lag_hours": 20.36,
+    "sla_breached": false,
+    "amount_inr": 588.77
+  },
+  {
+    "ref_id": "810000000195",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-17 15:00:00",
+    "settled_timestamp_ist": "2026-08-17 16:32:24",
+    "settlement_lag_hours": 1.54,
+    "sla_breached": false,
+    "amount_inr": 13741.45
+  },
+  {
+    "ref_id": "810000000196",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-17 17:00:00",
+    "settled_timestamp_ist": "2026-08-19 15:01:12",
+    "settlement_lag_hours": 46.02,
+    "sla_breached": false,
+    "amount_inr": 2126.69
+  },
+  {
+    "ref_id": "810000000197",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-17 19:00:00",
+    "settled_timestamp_ist": "2026-08-18 04:49:12",
+    "settlement_lag_hours": 9.82,
+    "sla_breached": false,
+    "amount_inr": 4530.29
+  },
+  {
+    "ref_id": "810000000198",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-17 21:00:00",
+    "settled_timestamp_ist": "2026-08-18 08:43:48",
+    "settlement_lag_hours": 11.73,
+    "sla_breached": false,
+    "amount_inr": 7443.16
+  },
+  {
+    "ref_id": "810000000199",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-17 23:00:00",
+    "settled_timestamp_ist": "2026-08-18 16:51:36",
+    "settlement_lag_hours": 17.86,
+    "sla_breached": false,
+    "amount_inr": 12135.18
+  },
+  {
+    "ref_id": "810000000200",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-18 01:00:00",
+    "settled_timestamp_ist": "2026-08-18 06:46:48",
+    "settlement_lag_hours": 5.78,
+    "sla_breached": false,
+    "amount_inr": 12938.37
+  },
+  {
+    "ref_id": "810000000201",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-18 03:00:00",
+    "settled_timestamp_ist": "2026-08-18 09:28:48",
+    "settlement_lag_hours": 6.48,
+    "sla_breached": false,
+    "amount_inr": 13214.95
+  },
+  {
+    "ref_id": "810000000202",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-18 05:00:00",
+    "settled_timestamp_ist": "2026-08-18 15:56:24",
+    "settlement_lag_hours": 10.94,
+    "sla_breached": false,
+    "amount_inr": 12949.85
+  },
+  {
+    "ref_id": "810000000203",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-18 07:00:00",
+    "settled_timestamp_ist": "2026-08-18 23:34:12",
+    "settlement_lag_hours": 16.57,
+    "sla_breached": false,
+    "amount_inr": 4404.82
+  },
+  {
+    "ref_id": "810000000204",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-18 09:00:00",
+    "settled_timestamp_ist": "2026-08-18 16:54:00",
+    "settlement_lag_hours": 7.9,
+    "sla_breached": false,
+    "amount_inr": 14041.68
+  },
+  {
+    "ref_id": "810000000205",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-18 11:00:00",
+    "settled_timestamp_ist": "2026-08-18 19:11:24",
+    "settlement_lag_hours": 8.19,
+    "sla_breached": false,
+    "amount_inr": 5941.38
+  },
+  {
+    "ref_id": "810000000206",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-18 13:00:00",
+    "settled_timestamp_ist": "2026-08-20 16:55:48",
+    "settlement_lag_hours": 51.93,
+    "sla_breached": true,
+    "amount_inr": 13021.56
+  },
+  {
+    "ref_id": "810000000207",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-18 15:00:00",
+    "settled_timestamp_ist": "2026-08-18 17:49:12",
+    "settlement_lag_hours": 2.82,
+    "sla_breached": false,
+    "amount_inr": 4815.03
+  },
+  {
+    "ref_id": "810000000208",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-18 17:00:00",
+    "settled_timestamp_ist": "2026-08-19 14:24:00",
+    "settlement_lag_hours": 21.4,
+    "sla_breached": false,
+    "amount_inr": 5764.47
+  },
+  {
+    "ref_id": "810000000209",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-18 19:00:00",
+    "settled_timestamp_ist": "2026-08-19 07:18:00",
+    "settlement_lag_hours": 12.3,
+    "sla_breached": false,
+    "amount_inr": 7327.06
+  },
+  {
+    "ref_id": "810000000210",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-18 21:00:00",
+    "settled_timestamp_ist": "2026-08-19 07:18:00",
+    "settlement_lag_hours": 10.3,
+    "sla_breached": false,
+    "amount_inr": 7122.87
+  },
+  {
+    "ref_id": "810000000211",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-18 23:00:00",
+    "settled_timestamp_ist": "2026-08-19 22:12:00",
+    "settlement_lag_hours": 23.2,
+    "sla_breached": false,
+    "amount_inr": 9589.04
+  },
+  {
+    "ref_id": "810000000212",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-19 01:00:00",
+    "settled_timestamp_ist": "2026-08-19 02:25:48",
+    "settlement_lag_hours": 1.43,
+    "sla_breached": false,
+    "amount_inr": 246.85
+  },
+  {
+    "ref_id": "810000000213",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-19 03:00:00",
+    "settled_timestamp_ist": "2026-08-19 06:22:12",
+    "settlement_lag_hours": 3.37,
+    "sla_breached": false,
+    "amount_inr": 9323.55
+  },
+  {
+    "ref_id": "810000000214",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-19 05:00:00",
+    "settled_timestamp_ist": "2026-08-20 08:24:36",
+    "settlement_lag_hours": 27.41,
+    "sla_breached": false,
+    "amount_inr": 14228.78
+  },
+  {
+    "ref_id": "810000000215",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-19 07:00:00",
+    "settled_timestamp_ist": "2026-08-19 17:13:48",
+    "settlement_lag_hours": 10.23,
+    "sla_breached": false,
+    "amount_inr": 2793.53
+  },
+  {
+    "ref_id": "810000000216",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-19 09:00:00",
+    "settled_timestamp_ist": "2026-08-20 14:43:12",
+    "settlement_lag_hours": 29.72,
+    "sla_breached": false,
+    "amount_inr": 622.39
+  },
+  {
+    "ref_id": "810000000217",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-19 11:00:00",
+    "settled_timestamp_ist": "2026-08-19 23:14:24",
+    "settlement_lag_hours": 12.24,
+    "sla_breached": false,
+    "amount_inr": 13607.34
+  },
+  {
+    "ref_id": "810000000218",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-19 13:00:00",
+    "settled_timestamp_ist": "2026-08-20 11:55:12",
+    "settlement_lag_hours": 22.92,
+    "sla_breached": false,
+    "amount_inr": 1220.96
+  },
+  {
+    "ref_id": "810000000219",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-19 15:00:00",
+    "settled_timestamp_ist": "2026-08-20 00:51:36",
+    "settlement_lag_hours": 9.86,
+    "sla_breached": false,
+    "amount_inr": 11325.21
+  },
+  {
+    "ref_id": "810000000220",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-19 17:00:00",
+    "settled_timestamp_ist": "2026-08-20 00:37:48",
+    "settlement_lag_hours": 7.63,
+    "sla_breached": false,
+    "amount_inr": 5139.83
+  },
+  {
+    "ref_id": "810000000221",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-19 19:00:00",
+    "settled_timestamp_ist": "2026-08-21 21:07:12",
+    "settlement_lag_hours": 50.12,
+    "sla_breached": true,
+    "amount_inr": 7256.06
+  },
+  {
+    "ref_id": "810000000222",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-19 21:00:00",
+    "settled_timestamp_ist": "2026-08-20 04:37:12",
+    "settlement_lag_hours": 7.62,
+    "sla_breached": false,
+    "amount_inr": 3691.53
+  },
+  {
+    "ref_id": "810000000223",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-19 23:00:00",
+    "settled_timestamp_ist": "2026-08-20 11:28:48",
+    "settlement_lag_hours": 12.48,
+    "sla_breached": false,
+    "amount_inr": 14308.28
+  },
+  {
+    "ref_id": "810000000224",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-20 01:00:00",
+    "settled_timestamp_ist": "2026-08-21 00:13:12",
+    "settlement_lag_hours": 23.22,
+    "sla_breached": false,
+    "amount_inr": 4817.2
+  },
+  {
+    "ref_id": "810000000225",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-20 03:00:00",
+    "settled_timestamp_ist": "2026-08-20 09:33:00",
+    "settlement_lag_hours": 6.55,
+    "sla_breached": false,
+    "amount_inr": 13806.84
+  },
+  {
+    "ref_id": "810000000226",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-20 05:00:00",
+    "settled_timestamp_ist": "2026-08-21 05:02:24",
+    "settlement_lag_hours": 24.04,
+    "sla_breached": false,
+    "amount_inr": 4484.39
+  },
+  {
+    "ref_id": "810000000227",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-20 07:00:00",
+    "settled_timestamp_ist": "2026-08-21 01:21:36",
+    "settlement_lag_hours": 18.36,
+    "sla_breached": false,
+    "amount_inr": 8975.83
+  },
+  {
+    "ref_id": "810000000228",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-20 09:00:00",
+    "settled_timestamp_ist": "2026-08-20 18:21:00",
+    "settlement_lag_hours": 9.35,
+    "sla_breached": false,
+    "amount_inr": 3295.48
+  },
+  {
+    "ref_id": "810000000229",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-20 11:00:00",
+    "settled_timestamp_ist": "2026-08-20 23:06:00",
+    "settlement_lag_hours": 12.1,
+    "sla_breached": false,
+    "amount_inr": 12768.87
+  },
+  {
+    "ref_id": "810000000230",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-20 13:00:00",
+    "settled_timestamp_ist": "2026-08-21 02:17:24",
+    "settlement_lag_hours": 13.29,
+    "sla_breached": false,
+    "amount_inr": 13344.89
+  },
+  {
+    "ref_id": "810000000231",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-20 15:00:00",
+    "settled_timestamp_ist": "2026-08-21 05:13:48",
+    "settlement_lag_hours": 14.23,
+    "sla_breached": false,
+    "amount_inr": 10068.32
+  },
+  {
+    "ref_id": "810000000232",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-20 17:00:00",
+    "settled_timestamp_ist": "2026-08-21 07:49:12",
+    "settlement_lag_hours": 14.82,
+    "sla_breached": false,
+    "amount_inr": 1926.08
+  },
+  {
+    "ref_id": "810000000233",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-20 19:00:00",
+    "settled_timestamp_ist": "2026-08-21 06:01:12",
+    "settlement_lag_hours": 11.02,
+    "sla_breached": false,
+    "amount_inr": 2919.63
+  },
+  {
+    "ref_id": "810000000234",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-20 21:00:00",
+    "settled_timestamp_ist": "2026-08-21 10:33:36",
+    "settlement_lag_hours": 13.56,
+    "sla_breached": false,
+    "amount_inr": 3044.43
+  },
+  {
+    "ref_id": "810000000235",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-20 23:00:00",
+    "settled_timestamp_ist": "2026-08-21 09:31:48",
+    "settlement_lag_hours": 10.53,
+    "sla_breached": false,
+    "amount_inr": 1704.85
+  },
+  {
+    "ref_id": "810000000236",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-21 01:00:00",
+    "settled_timestamp_ist": "2026-08-22 04:27:00",
+    "settlement_lag_hours": 27.45,
+    "sla_breached": false,
+    "amount_inr": 7372.48
+  },
+  {
+    "ref_id": "810000000237",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-21 03:00:00",
+    "settled_timestamp_ist": "2026-08-21 08:49:12",
+    "settlement_lag_hours": 5.82,
+    "sla_breached": false,
+    "amount_inr": 1220.86
+  },
+  {
+    "ref_id": "810000000238",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-21 05:00:00",
+    "settled_timestamp_ist": "2026-08-22 08:27:36",
+    "settlement_lag_hours": 27.46,
+    "sla_breached": false,
+    "amount_inr": 4307.98
+  },
+  {
+    "ref_id": "810000000239",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-21 07:00:00",
+    "settled_timestamp_ist": "2026-08-22 01:40:12",
+    "settlement_lag_hours": 18.67,
+    "sla_breached": false,
+    "amount_inr": 7056.41
+  },
+  {
+    "ref_id": "810000000240",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-21 09:00:00",
+    "settled_timestamp_ist": "2026-08-21 20:09:00",
+    "settlement_lag_hours": 11.15,
+    "sla_breached": false,
+    "amount_inr": 4600.71
+  },
+  {
+    "ref_id": "810000000241",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-21 11:00:00",
+    "settled_timestamp_ist": "2026-08-23 18:48:00",
+    "settlement_lag_hours": 55.8,
+    "sla_breached": true,
+    "amount_inr": 4615.4
+  },
+  {
+    "ref_id": "810000000242",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-21 13:00:00",
+    "settled_timestamp_ist": "2026-08-21 21:52:12",
+    "settlement_lag_hours": 8.87,
+    "sla_breached": false,
+    "amount_inr": 8132.6
+  },
+  {
+    "ref_id": "810000000243",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-21 15:00:00",
+    "settled_timestamp_ist": "2026-08-22 09:58:12",
+    "settlement_lag_hours": 18.97,
+    "sla_breached": false,
+    "amount_inr": 3939.78
+  },
+  {
+    "ref_id": "810000000244",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-21 17:00:00",
+    "settled_timestamp_ist": "2026-08-22 18:27:36",
+    "settlement_lag_hours": 25.46,
+    "sla_breached": false,
+    "amount_inr": 8054.97
+  },
+  {
+    "ref_id": "810000000245",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-21 19:00:00",
+    "settled_timestamp_ist": "2026-08-22 04:09:36",
+    "settlement_lag_hours": 9.16,
+    "sla_breached": false,
+    "amount_inr": 7224.23
+  },
+  {
+    "ref_id": "810000000246",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-21 21:00:00",
+    "settled_timestamp_ist": "2026-08-23 00:52:12",
+    "settlement_lag_hours": 27.87,
+    "sla_breached": false,
+    "amount_inr": 7986.41
+  },
+  {
+    "ref_id": "810000000247",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-21 23:00:00",
+    "settled_timestamp_ist": "2026-08-22 05:24:36",
+    "settlement_lag_hours": 6.41,
+    "sla_breached": false,
+    "amount_inr": 734.31
+  },
+  {
+    "ref_id": "810000000248",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-22 01:00:00",
+    "settled_timestamp_ist": "2026-08-22 20:00:36",
+    "settlement_lag_hours": 19.01,
+    "sla_breached": false,
+    "amount_inr": 9164.83
+  },
+  {
+    "ref_id": "810000000249",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-22 03:00:00",
+    "settled_timestamp_ist": "2026-08-23 03:04:12",
+    "settlement_lag_hours": 24.07,
+    "sla_breached": false,
+    "amount_inr": 10651.91
+  },
+  {
+    "ref_id": "810000000250",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-22 05:00:00",
+    "settled_timestamp_ist": "2026-08-22 06:22:48",
+    "settlement_lag_hours": 1.38,
+    "sla_breached": false,
+    "amount_inr": 2183.33
+  },
+  {
+    "ref_id": "810000000251",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-22 07:00:00",
+    "settled_timestamp_ist": "2026-08-23 15:00:36",
+    "settlement_lag_hours": 32.01,
+    "sla_breached": false,
+    "amount_inr": 13876.1
+  },
+  {
+    "ref_id": "810000000252",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-22 09:00:00",
+    "settled_timestamp_ist": "2026-08-22 13:31:48",
+    "settlement_lag_hours": 4.53,
+    "sla_breached": false,
+    "amount_inr": 10495.68
+  },
+  {
+    "ref_id": "810000000253",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-22 11:00:00",
+    "settled_timestamp_ist": "2026-08-22 22:49:48",
+    "settlement_lag_hours": 11.83,
+    "sla_breached": false,
+    "amount_inr": 6065.81
+  },
+  {
+    "ref_id": "810000000254",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-22 13:00:00",
+    "settled_timestamp_ist": "2026-08-22 14:55:48",
+    "settlement_lag_hours": 1.93,
+    "sla_breached": false,
+    "amount_inr": 3183.76
+  },
+  {
+    "ref_id": "810000000255",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-22 15:00:00",
+    "settled_timestamp_ist": "2026-08-22 19:50:24",
+    "settlement_lag_hours": 4.84,
+    "sla_breached": false,
+    "amount_inr": 3648.84
+  },
+  {
+    "ref_id": "810000000256",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-22 17:00:00",
+    "settled_timestamp_ist": "2026-08-24 19:07:48",
+    "settlement_lag_hours": 50.13,
+    "sla_breached": true,
+    "amount_inr": 11782.06
+  },
+  {
+    "ref_id": "810000000257",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-22 19:00:00",
+    "settled_timestamp_ist": "2026-08-23 04:24:00",
+    "settlement_lag_hours": 9.4,
+    "sla_breached": false,
+    "amount_inr": 10478.41
+  },
+  {
+    "ref_id": "810000000258",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-22 21:00:00",
+    "settled_timestamp_ist": "2026-08-23 12:45:36",
+    "settlement_lag_hours": 15.76,
+    "sla_breached": false,
+    "amount_inr": 5784.79
+  },
+  {
+    "ref_id": "810000000259",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-22 23:00:00",
+    "settled_timestamp_ist": "2026-08-23 12:55:12",
+    "settlement_lag_hours": 13.92,
+    "sla_breached": false,
+    "amount_inr": 11044.78
+  },
+  {
+    "ref_id": "810000000260",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-23 01:00:00",
+    "settled_timestamp_ist": "2026-08-23 10:27:36",
+    "settlement_lag_hours": 9.46,
+    "sla_breached": false,
+    "amount_inr": 14312.78
+  },
+  {
+    "ref_id": "810000000261",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-23 03:00:00",
+    "settled_timestamp_ist": "2026-08-25 08:35:24",
+    "settlement_lag_hours": 53.59,
+    "sla_breached": true,
+    "amount_inr": 13447.96
+  },
+  {
+    "ref_id": "810000000262",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-23 05:00:00",
+    "settled_timestamp_ist": "2026-08-23 16:59:24",
+    "settlement_lag_hours": 11.99,
+    "sla_breached": false,
+    "amount_inr": 8526.79
+  },
+  {
+    "ref_id": "810000000263",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-23 07:00:00",
+    "settled_timestamp_ist": "2026-08-24 07:50:24",
+    "settlement_lag_hours": 24.84,
+    "sla_breached": false,
+    "amount_inr": 8722.32
+  },
+  {
+    "ref_id": "810000000264",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-23 09:00:00",
+    "settled_timestamp_ist": "2026-08-23 13:59:24",
+    "settlement_lag_hours": 4.99,
+    "sla_breached": false,
+    "amount_inr": 5270.69
+  },
+  {
+    "ref_id": "810000000265",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-23 11:00:00",
+    "settled_timestamp_ist": "2026-08-23 13:55:48",
+    "settlement_lag_hours": 2.93,
+    "sla_breached": false,
+    "amount_inr": 12784.87
+  },
+  {
+    "ref_id": "810000000266",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-23 13:00:00",
+    "settled_timestamp_ist": "2026-08-25 18:53:24",
+    "settlement_lag_hours": 53.89,
+    "sla_breached": true,
+    "amount_inr": 5007.63
+  },
+  {
+    "ref_id": "810000000267",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-23 15:00:00",
+    "settled_timestamp_ist": "2026-08-23 20:07:12",
+    "settlement_lag_hours": 5.12,
+    "sla_breached": false,
+    "amount_inr": 3358.29
+  },
+  {
+    "ref_id": "810000000268",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-23 17:00:00",
+    "settled_timestamp_ist": "2026-08-24 07:35:24",
+    "settlement_lag_hours": 14.59,
+    "sla_breached": false,
+    "amount_inr": 2609.83
+  },
+  {
+    "ref_id": "810000000269",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-23 19:00:00",
+    "settled_timestamp_ist": "2026-08-24 06:33:00",
+    "settlement_lag_hours": 11.55,
+    "sla_breached": false,
+    "amount_inr": 2852.39
+  },
+  {
+    "ref_id": "810000000270",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-23 21:00:00",
+    "settled_timestamp_ist": "2026-08-24 05:54:00",
+    "settlement_lag_hours": 8.9,
+    "sla_breached": false,
+    "amount_inr": 2412.64
+  },
+  {
+    "ref_id": "810000000271",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-23 23:00:00",
+    "settled_timestamp_ist": "2026-08-24 12:08:24",
+    "settlement_lag_hours": 13.14,
+    "sla_breached": false,
+    "amount_inr": 7352.88
+  },
+  {
+    "ref_id": "810000000272",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-24 01:00:00",
+    "settled_timestamp_ist": "2026-08-24 07:08:24",
+    "settlement_lag_hours": 6.14,
+    "sla_breached": false,
+    "amount_inr": 9903.02
+  },
+  {
+    "ref_id": "810000000273",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-24 03:00:00",
+    "settled_timestamp_ist": "2026-08-24 08:33:00",
+    "settlement_lag_hours": 5.55,
+    "sla_breached": false,
+    "amount_inr": 10975.77
+  },
+  {
+    "ref_id": "810000000274",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-24 05:00:00",
+    "settled_timestamp_ist": "2026-08-24 16:39:36",
+    "settlement_lag_hours": 11.66,
+    "sla_breached": false,
+    "amount_inr": 1783.72
+  },
+  {
+    "ref_id": "810000000275",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-24 07:00:00",
+    "settled_timestamp_ist": "2026-08-24 12:49:48",
+    "settlement_lag_hours": 5.83,
+    "sla_breached": false,
+    "amount_inr": 3672.74
+  },
+  {
+    "ref_id": "810000000276",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-24 09:00:00",
+    "settled_timestamp_ist": "2026-08-25 22:13:12",
+    "settlement_lag_hours": 37.22,
+    "sla_breached": false,
+    "amount_inr": 10915.95
+  },
+  {
+    "ref_id": "810000000277",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-24 11:00:00",
+    "settled_timestamp_ist": "2026-08-24 19:28:48",
+    "settlement_lag_hours": 8.48,
+    "sla_breached": false,
+    "amount_inr": 12893.65
+  },
+  {
+    "ref_id": "810000000278",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-24 13:00:00",
+    "settled_timestamp_ist": "2026-08-24 16:09:36",
+    "settlement_lag_hours": 3.16,
+    "sla_breached": false,
+    "amount_inr": 8393.29
+  },
+  {
+    "ref_id": "810000000279",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-24 15:00:00",
+    "settled_timestamp_ist": "2026-08-25 12:17:24",
+    "settlement_lag_hours": 21.29,
+    "sla_breached": false,
+    "amount_inr": 3578.69
+  },
+  {
+    "ref_id": "810000000280",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-24 17:00:00",
+    "settled_timestamp_ist": "2026-08-25 06:24:00",
+    "settlement_lag_hours": 13.4,
+    "sla_breached": false,
+    "amount_inr": 8278.55
+  },
+  {
+    "ref_id": "810000000281",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-24 19:00:00",
+    "settled_timestamp_ist": "2026-08-24 22:28:48",
+    "settlement_lag_hours": 3.48,
+    "sla_breached": false,
+    "amount_inr": 4863.78
+  },
+  {
+    "ref_id": "810000000282",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-24 21:00:00",
+    "settled_timestamp_ist": "2026-08-25 10:31:48",
+    "settlement_lag_hours": 13.53,
+    "sla_breached": false,
+    "amount_inr": 4509.69
+  },
+  {
+    "ref_id": "810000000283",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-24 23:00:00",
+    "settled_timestamp_ist": "2026-08-25 08:33:00",
+    "settlement_lag_hours": 9.55,
+    "sla_breached": false,
+    "amount_inr": 11409.81
+  },
+  {
+    "ref_id": "810000000284",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-25 01:00:00",
+    "settled_timestamp_ist": "2026-08-25 10:22:12",
+    "settlement_lag_hours": 9.37,
+    "sla_breached": false,
+    "amount_inr": 10549.11
+  },
+  {
+    "ref_id": "810000000285",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-25 03:00:00",
+    "settled_timestamp_ist": "2026-08-25 08:09:00",
+    "settlement_lag_hours": 5.15,
+    "sla_breached": false,
+    "amount_inr": 5839.66
+  },
+  {
+    "ref_id": "810000000286",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-25 05:00:00",
+    "settled_timestamp_ist": "2026-08-26 15:34:48",
+    "settlement_lag_hours": 34.58,
+    "sla_breached": false,
+    "amount_inr": 2421.85
+  },
+  {
+    "ref_id": "810000000287",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-25 07:00:00",
+    "settled_timestamp_ist": "2026-08-25 23:33:00",
+    "settlement_lag_hours": 16.55,
+    "sla_breached": false,
+    "amount_inr": 6623.86
+  },
+  {
+    "ref_id": "810000000288",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-25 09:00:00",
+    "settled_timestamp_ist": "2026-08-25 15:54:36",
+    "settlement_lag_hours": 6.91,
+    "sla_breached": false,
+    "amount_inr": 12437.87
+  },
+  {
+    "ref_id": "810000000289",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-25 11:00:00",
+    "settled_timestamp_ist": "2026-08-26 02:34:48",
+    "settlement_lag_hours": 15.58,
+    "sla_breached": false,
+    "amount_inr": 879.58
+  },
+  {
+    "ref_id": "810000000290",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-25 13:00:00",
+    "settled_timestamp_ist": "2026-08-26 02:21:00",
+    "settlement_lag_hours": 13.35,
+    "sla_breached": false,
+    "amount_inr": 1895.04
+  },
+  {
+    "ref_id": "810000000291",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-25 15:00:00",
+    "settled_timestamp_ist": "2026-08-26 16:02:24",
+    "settlement_lag_hours": 25.04,
+    "sla_breached": false,
+    "amount_inr": 7674.1
+  },
+  {
+    "ref_id": "810000000292",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-25 17:00:00",
+    "settled_timestamp_ist": "2026-08-25 18:56:24",
+    "settlement_lag_hours": 1.94,
+    "sla_breached": false,
+    "amount_inr": 10741.11
+  },
+  {
+    "ref_id": "810000000293",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-25 19:00:00",
+    "settled_timestamp_ist": "2026-08-26 05:00:00",
+    "settlement_lag_hours": 10.0,
+    "sla_breached": false,
+    "amount_inr": 8003.98
+  },
+  {
+    "ref_id": "810000000294",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-25 21:00:00",
+    "settled_timestamp_ist": "2026-08-26 12:54:36",
+    "settlement_lag_hours": 15.91,
+    "sla_breached": false,
+    "amount_inr": 8120.33
+  },
+  {
+    "ref_id": "810000000295",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-25 23:00:00",
+    "settled_timestamp_ist": "2026-08-26 03:07:48",
+    "settlement_lag_hours": 4.13,
+    "sla_breached": false,
+    "amount_inr": 5866.35
+  },
+  {
+    "ref_id": "810000000296",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-26 01:00:00",
+    "settled_timestamp_ist": "2026-08-27 09:22:12",
+    "settlement_lag_hours": 32.37,
+    "sla_breached": false,
+    "amount_inr": 2936.43
+  },
+  {
+    "ref_id": "810000000297",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-26 03:00:00",
+    "settled_timestamp_ist": "2026-08-26 21:13:12",
+    "settlement_lag_hours": 18.22,
+    "sla_breached": false,
+    "amount_inr": 14073.96
+  },
+  {
+    "ref_id": "810000000298",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-26 05:00:00",
+    "settled_timestamp_ist": "2026-08-27 09:58:12",
+    "settlement_lag_hours": 28.97,
+    "sla_breached": false,
+    "amount_inr": 3511.9
+  },
+  {
+    "ref_id": "810000000299",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-26 07:00:00",
+    "settled_timestamp_ist": "2026-08-27 05:54:36",
+    "settlement_lag_hours": 22.91,
+    "sla_breached": false,
+    "amount_inr": 3209.94
+  },
+  {
+    "ref_id": "810000000300",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-26 09:00:00",
+    "settled_timestamp_ist": "2026-08-26 19:10:12",
+    "settlement_lag_hours": 10.17,
+    "sla_breached": false,
+    "amount_inr": 2898.09
+  },
+  {
+    "ref_id": "810000000301",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-26 11:00:00",
+    "settled_timestamp_ist": "2026-08-26 21:36:00",
+    "settlement_lag_hours": 10.6,
+    "sla_breached": false,
+    "amount_inr": 5125.38
+  },
+  {
+    "ref_id": "810000000302",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-26 13:00:00",
+    "settled_timestamp_ist": "2026-08-27 03:52:48",
+    "settlement_lag_hours": 14.88,
+    "sla_breached": false,
+    "amount_inr": 10054.08
+  },
+  {
+    "ref_id": "810000000303",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-26 15:00:00",
+    "settled_timestamp_ist": "2026-08-26 16:36:00",
+    "settlement_lag_hours": 1.6,
+    "sla_breached": false,
+    "amount_inr": 981.62
+  },
+  {
+    "ref_id": "810000000304",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-26 17:00:00",
+    "settled_timestamp_ist": "2026-08-27 08:18:36",
+    "settlement_lag_hours": 15.31,
+    "sla_breached": false,
+    "amount_inr": 2884.58
+  },
+  {
+    "ref_id": "810000000305",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-26 19:00:00",
+    "settled_timestamp_ist": "2026-08-27 04:40:12",
+    "settlement_lag_hours": 9.67,
+    "sla_breached": false,
+    "amount_inr": 2842.03
+  },
+  {
+    "ref_id": "810000000306",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-26 21:00:00",
+    "settled_timestamp_ist": "2026-08-28 23:43:48",
+    "settlement_lag_hours": 50.73,
+    "sla_breached": true,
+    "amount_inr": 3267.96
+  },
+  {
+    "ref_id": "810000000307",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-26 23:00:00",
+    "settled_timestamp_ist": "2026-08-27 00:33:00",
+    "settlement_lag_hours": 1.55,
+    "sla_breached": false,
+    "amount_inr": 2421.38
+  },
+  {
+    "ref_id": "810000000308",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-27 01:00:00",
+    "settled_timestamp_ist": "2026-08-27 19:45:00",
+    "settlement_lag_hours": 18.75,
+    "sla_breached": false,
+    "amount_inr": 6274.63
+  },
+  {
+    "ref_id": "810000000309",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-27 03:00:00",
+    "settled_timestamp_ist": "2026-08-28 01:16:12",
+    "settlement_lag_hours": 22.27,
+    "sla_breached": false,
+    "amount_inr": 12174.18
+  },
+  {
+    "ref_id": "810000000310",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-27 05:00:00",
+    "settled_timestamp_ist": "2026-08-27 09:19:12",
+    "settlement_lag_hours": 4.32,
+    "sla_breached": false,
+    "amount_inr": 14069.99
+  },
+  {
+    "ref_id": "810000000311",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-27 07:00:00",
+    "settled_timestamp_ist": "2026-08-27 10:46:12",
+    "settlement_lag_hours": 3.77,
+    "sla_breached": false,
+    "amount_inr": 8110.07
+  },
+  {
+    "ref_id": "810000000312",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-27 09:00:00",
+    "settled_timestamp_ist": "2026-08-27 12:37:12",
+    "settlement_lag_hours": 3.62,
+    "sla_breached": false,
+    "amount_inr": 5305.39
+  },
+  {
+    "ref_id": "810000000313",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-27 11:00:00",
+    "settled_timestamp_ist": "2026-08-28 00:08:24",
+    "settlement_lag_hours": 13.14,
+    "sla_breached": false,
+    "amount_inr": 6567.31
+  },
+  {
+    "ref_id": "810000000314",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-27 13:00:00",
+    "settled_timestamp_ist": "2026-08-27 14:19:12",
+    "settlement_lag_hours": 1.32,
+    "sla_breached": false,
+    "amount_inr": 5995.55
+  },
+  {
+    "ref_id": "810000000315",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-27 15:00:00",
+    "settled_timestamp_ist": "2026-08-27 23:42:00",
+    "settlement_lag_hours": 8.7,
+    "sla_breached": false,
+    "amount_inr": 5238.37
+  },
+  {
+    "ref_id": "810000000316",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-27 17:00:00",
+    "settled_timestamp_ist": "2026-08-28 20:28:48",
+    "settlement_lag_hours": 27.48,
+    "sla_breached": false,
+    "amount_inr": 2879.02
+  },
+  {
+    "ref_id": "810000000317",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-27 19:00:00",
+    "settled_timestamp_ist": "2026-08-28 07:33:36",
+    "settlement_lag_hours": 12.56,
+    "sla_breached": false,
+    "amount_inr": 13740.0
+  },
+  {
+    "ref_id": "810000000318",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-27 21:00:00",
+    "settled_timestamp_ist": "2026-08-28 12:54:36",
+    "settlement_lag_hours": 15.91,
+    "sla_breached": false,
+    "amount_inr": 2541.48
+  },
+  {
+    "ref_id": "810000000319",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-27 23:00:00",
+    "settled_timestamp_ist": "2026-08-28 07:31:48",
+    "settlement_lag_hours": 8.53,
+    "sla_breached": false,
+    "amount_inr": 11613.59
+  },
+  {
+    "ref_id": "810000000320",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-28 01:00:00",
+    "settled_timestamp_ist": "2026-08-28 06:52:48",
+    "settlement_lag_hours": 5.88,
+    "sla_breached": false,
+    "amount_inr": 13036.78
+  },
+  {
+    "ref_id": "810000000321",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-28 03:00:00",
+    "settled_timestamp_ist": "2026-08-28 09:01:48",
+    "settlement_lag_hours": 6.03,
+    "sla_breached": false,
+    "amount_inr": 5960.59
+  },
+  {
+    "ref_id": "810000000322",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-28 05:00:00",
+    "settled_timestamp_ist": "2026-08-28 20:52:12",
+    "settlement_lag_hours": 15.87,
+    "sla_breached": false,
+    "amount_inr": 1534.35
+  },
+  {
+    "ref_id": "810000000323",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-28 07:00:00",
+    "settled_timestamp_ist": "2026-08-29 16:45:36",
+    "settlement_lag_hours": 33.76,
+    "sla_breached": false,
+    "amount_inr": 11552.19
+  },
+  {
+    "ref_id": "810000000324",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-28 09:00:00",
+    "settled_timestamp_ist": "2026-08-28 17:21:36",
+    "settlement_lag_hours": 8.36,
+    "sla_breached": false,
+    "amount_inr": 8389.82
+  },
+  {
+    "ref_id": "810000000325",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-28 11:00:00",
+    "settled_timestamp_ist": "2026-08-28 15:46:48",
+    "settlement_lag_hours": 4.78,
+    "sla_breached": false,
+    "amount_inr": 3502.15
+  },
+  {
+    "ref_id": "810000000326",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-28 13:00:00",
+    "settled_timestamp_ist": "2026-08-30 15:51:36",
+    "settlement_lag_hours": 50.86,
+    "sla_breached": true,
+    "amount_inr": 1520.81
+  },
+  {
+    "ref_id": "810000000327",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-28 15:00:00",
+    "settled_timestamp_ist": "2026-08-29 02:45:36",
+    "settlement_lag_hours": 11.76,
+    "sla_breached": false,
+    "amount_inr": 3833.93
+  },
+  {
+    "ref_id": "810000000328",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-28 17:00:00",
+    "settled_timestamp_ist": "2026-08-29 17:39:36",
+    "settlement_lag_hours": 24.66,
+    "sla_breached": false,
+    "amount_inr": 1549.31
+  },
+  {
+    "ref_id": "810000000329",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-28 19:00:00",
+    "settled_timestamp_ist": "2026-08-28 20:39:00",
+    "settlement_lag_hours": 1.65,
+    "sla_breached": false,
+    "amount_inr": 2896.7
+  },
+  {
+    "ref_id": "810000000330",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-28 21:00:00",
+    "settled_timestamp_ist": "2026-08-29 09:04:12",
+    "settlement_lag_hours": 12.07,
+    "sla_breached": false,
+    "amount_inr": 13404.16
+  },
+  {
+    "ref_id": "810000000331",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-28 23:00:00",
+    "settled_timestamp_ist": "2026-08-29 08:59:24",
+    "settlement_lag_hours": 9.99,
+    "sla_breached": false,
+    "amount_inr": 8004.86
+  },
+  {
+    "ref_id": "810000000332",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-29 01:00:00",
+    "settled_timestamp_ist": "2026-08-29 01:59:24",
+    "settlement_lag_hours": 0.99,
+    "sla_breached": false,
+    "amount_inr": 4632.14
+  },
+  {
+    "ref_id": "810000000333",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-29 03:00:00",
+    "settled_timestamp_ist": "2026-08-30 08:46:48",
+    "settlement_lag_hours": 29.78,
+    "sla_breached": false,
+    "amount_inr": 8740.73
+  },
+  {
+    "ref_id": "810000000334",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-29 05:00:00",
+    "settled_timestamp_ist": "2026-08-30 00:05:24",
+    "settlement_lag_hours": 19.09,
+    "sla_breached": false,
+    "amount_inr": 9791.65
+  },
+  {
+    "ref_id": "810000000335",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-29 07:00:00",
+    "settled_timestamp_ist": "2026-08-29 13:43:48",
+    "settlement_lag_hours": 6.73,
+    "sla_breached": false,
+    "amount_inr": 2811.71
+  },
+  {
+    "ref_id": "810000000336",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-29 09:00:00",
+    "settled_timestamp_ist": "2026-08-31 10:33:00",
+    "settlement_lag_hours": 49.55,
+    "sla_breached": true,
+    "amount_inr": 6599.47
+  },
+  {
+    "ref_id": "810000000337",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-29 11:00:00",
+    "settled_timestamp_ist": "2026-08-30 07:15:00",
+    "settlement_lag_hours": 20.25,
+    "sla_breached": false,
+    "amount_inr": 9735.4
+  },
+  {
+    "ref_id": "810000000338",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-29 13:00:00",
+    "settled_timestamp_ist": "2026-08-30 02:23:24",
+    "settlement_lag_hours": 13.39,
+    "sla_breached": false,
+    "amount_inr": 701.45
+  },
+  {
+    "ref_id": "810000000339",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-29 15:00:00",
+    "settled_timestamp_ist": "2026-08-29 16:46:12",
+    "settlement_lag_hours": 1.77,
+    "sla_breached": false,
+    "amount_inr": 6647.07
+  },
+  {
+    "ref_id": "810000000340",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-29 17:00:00",
+    "settled_timestamp_ist": "2026-08-30 00:16:12",
+    "settlement_lag_hours": 7.27,
+    "sla_breached": false,
+    "amount_inr": 3193.2
+  },
+  {
+    "ref_id": "810000000341",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-29 19:00:00",
+    "settled_timestamp_ist": "2026-08-29 23:09:36",
+    "settlement_lag_hours": 4.16,
+    "sla_breached": false,
+    "amount_inr": 3926.11
+  },
+  {
+    "ref_id": "810000000342",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-29 21:00:00",
+    "settled_timestamp_ist": "2026-08-30 03:46:48",
+    "settlement_lag_hours": 6.78,
+    "sla_breached": false,
+    "amount_inr": 4693.95
+  },
+  {
+    "ref_id": "810000000343",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-29 23:00:00",
+    "settled_timestamp_ist": "2026-08-30 13:33:36",
+    "settlement_lag_hours": 14.56,
+    "sla_breached": false,
+    "amount_inr": 6199.76
+  },
+  {
+    "ref_id": "810000000344",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-30 01:00:00",
+    "settled_timestamp_ist": "2026-08-30 15:33:00",
+    "settlement_lag_hours": 14.55,
+    "sla_breached": false,
+    "amount_inr": 1825.46
+  },
+  {
+    "ref_id": "810000000345",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-30 03:00:00",
+    "settled_timestamp_ist": "2026-08-30 10:38:24",
+    "settlement_lag_hours": 7.64,
+    "sla_breached": false,
+    "amount_inr": 13677.05
+  },
+  {
+    "ref_id": "810000000346",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-30 05:00:00",
+    "settled_timestamp_ist": "2026-09-01 01:13:48",
+    "settlement_lag_hours": 44.23,
+    "sla_breached": false,
+    "amount_inr": 11125.21
+  },
+  {
+    "ref_id": "810000000347",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-30 07:00:00",
+    "settled_timestamp_ist": "2026-08-30 11:36:36",
+    "settlement_lag_hours": 4.61,
+    "sla_breached": false,
+    "amount_inr": 12812.95
+  },
+  {
+    "ref_id": "810000000348",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-30 09:00:00",
+    "settled_timestamp_ist": "2026-08-31 03:21:36",
+    "settlement_lag_hours": 18.36,
+    "sla_breached": false,
+    "amount_inr": 677.41
+  },
+  {
+    "ref_id": "810000000349",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-30 11:00:00",
+    "settled_timestamp_ist": "2026-08-31 14:39:00",
+    "settlement_lag_hours": 27.65,
+    "sla_breached": false,
+    "amount_inr": 5938.84
+  },
+  {
+    "ref_id": "810000000350",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-30 13:00:00",
+    "settled_timestamp_ist": "2026-08-30 15:29:24",
+    "settlement_lag_hours": 2.49,
+    "sla_breached": false,
+    "amount_inr": 11180.53
+  },
+  {
+    "ref_id": "810000000351",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-30 15:00:00",
+    "settled_timestamp_ist": "2026-08-31 10:18:36",
+    "settlement_lag_hours": 19.31,
+    "sla_breached": false,
+    "amount_inr": 6122.99
+  },
+  {
+    "ref_id": "810000000352",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-30 17:00:00",
+    "settled_timestamp_ist": "2026-08-30 23:37:12",
+    "settlement_lag_hours": 6.62,
+    "sla_breached": false,
+    "amount_inr": 2215.93
+  },
+  {
+    "ref_id": "810000000353",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-30 19:00:00",
+    "settled_timestamp_ist": "2026-08-31 17:46:48",
+    "settlement_lag_hours": 22.78,
+    "sla_breached": false,
+    "amount_inr": 9645.73
+  },
+  {
+    "ref_id": "810000000354",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-30 21:00:00",
+    "settled_timestamp_ist": "2026-08-31 08:30:36",
+    "settlement_lag_hours": 11.51,
+    "sla_breached": false,
+    "amount_inr": 14129.71
+  },
+  {
+    "ref_id": "810000000355",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-30 23:00:00",
+    "settled_timestamp_ist": "2026-08-31 04:36:36",
+    "settlement_lag_hours": 5.61,
+    "sla_breached": false,
+    "amount_inr": 2221.15
+  },
+  {
+    "ref_id": "810000000356",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-31 01:00:00",
+    "settled_timestamp_ist": "2026-08-31 13:27:00",
+    "settlement_lag_hours": 12.45,
+    "sla_breached": false,
+    "amount_inr": 3191.14
+  },
+  {
+    "ref_id": "810000000357",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-31 03:00:00",
+    "settled_timestamp_ist": "2026-08-31 23:15:00",
+    "settlement_lag_hours": 20.25,
+    "sla_breached": false,
+    "amount_inr": 1111.92
+  },
+  {
+    "ref_id": "810000000358",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-31 05:00:00",
+    "settled_timestamp_ist": "2026-08-31 08:33:36",
+    "settlement_lag_hours": 3.56,
+    "sla_breached": false,
+    "amount_inr": 5554.16
+  },
+  {
+    "ref_id": "810000000359",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-31 07:00:00",
+    "settled_timestamp_ist": "2026-09-01 07:49:48",
+    "settlement_lag_hours": 24.83,
+    "sla_breached": false,
+    "amount_inr": 5434.12
+  },
+  {
+    "ref_id": "810000000360",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-31 09:00:00",
+    "settled_timestamp_ist": "2026-08-31 15:52:48",
+    "settlement_lag_hours": 6.88,
+    "sla_breached": false,
+    "amount_inr": 12842.27
+  },
+  {
+    "ref_id": "810000000361",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-31 11:00:00",
+    "settled_timestamp_ist": "2026-08-31 13:28:48",
+    "settlement_lag_hours": 2.48,
+    "sla_breached": false,
+    "amount_inr": 3500.92
+  },
+  {
+    "ref_id": "810000000362",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-31 13:00:00",
+    "settled_timestamp_ist": "2026-08-31 19:04:48",
+    "settlement_lag_hours": 6.08,
+    "sla_breached": false,
+    "amount_inr": 10974.52
+  },
+  {
+    "ref_id": "810000000363",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-08-31 15:00:00",
+    "settled_timestamp_ist": "2026-09-01 22:26:24",
+    "settlement_lag_hours": 31.44,
+    "sla_breached": false,
+    "amount_inr": 6064.31
+  },
+  {
+    "ref_id": "810000000364",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-08-31 17:00:00",
+    "settled_timestamp_ist": "2026-09-01 02:32:24",
+    "settlement_lag_hours": 9.54,
+    "sla_breached": false,
+    "amount_inr": 2600.77
+  },
+  {
+    "ref_id": "810000000365",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-08-31 19:00:00",
+    "settled_timestamp_ist": "2026-09-01 03:19:12",
+    "settlement_lag_hours": 8.32,
+    "sla_breached": false,
+    "amount_inr": 3091.11
+  },
+  {
+    "ref_id": "810000000366",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-08-31 21:00:00",
+    "settled_timestamp_ist": "2026-09-02 14:33:00",
+    "settlement_lag_hours": 41.55,
+    "sla_breached": false,
+    "amount_inr": 12913.02
+  },
+  {
+    "ref_id": "810000000367",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-08-31 23:00:00",
+    "settled_timestamp_ist": "2026-09-01 07:40:48",
+    "settlement_lag_hours": 8.68,
+    "sla_breached": false,
+    "amount_inr": 11794.02
+  },
+  {
+    "ref_id": "810000000368",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-01 01:00:00",
+    "settled_timestamp_ist": "2026-09-02 03:30:36",
+    "settlement_lag_hours": 26.51,
+    "sla_breached": false,
+    "amount_inr": 11399.89
+  },
+  {
+    "ref_id": "810000000369",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-01 03:00:00",
+    "settled_timestamp_ist": "2026-09-02 01:37:12",
+    "settlement_lag_hours": 22.62,
+    "sla_breached": false,
+    "amount_inr": 5673.18
+  },
+  {
+    "ref_id": "810000000370",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-01 05:00:00",
+    "settled_timestamp_ist": "2026-09-01 10:07:48",
+    "settlement_lag_hours": 5.13,
+    "sla_breached": false,
+    "amount_inr": 5503.9
+  },
+  {
+    "ref_id": "810000000371",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-01 07:00:00",
+    "settled_timestamp_ist": "2026-09-01 10:11:24",
+    "settlement_lag_hours": 3.19,
+    "sla_breached": false,
+    "amount_inr": 7549.74
+  },
+  {
+    "ref_id": "810000000372",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-01 09:00:00",
+    "settled_timestamp_ist": "2026-09-01 15:09:36",
+    "settlement_lag_hours": 6.16,
+    "sla_breached": false,
+    "amount_inr": 12895.54
+  },
+  {
+    "ref_id": "810000000373",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-01 11:00:00",
+    "settled_timestamp_ist": "2026-09-02 15:12:00",
+    "settlement_lag_hours": 28.2,
+    "sla_breached": false,
+    "amount_inr": 12672.49
+  },
+  {
+    "ref_id": "810000000374",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-01 13:00:00",
+    "settled_timestamp_ist": "2026-09-02 06:50:24",
+    "settlement_lag_hours": 17.84,
+    "sla_breached": false,
+    "amount_inr": 13140.22
+  },
+  {
+    "ref_id": "810000000375",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-01 15:00:00",
+    "settled_timestamp_ist": "2026-09-01 17:40:12",
+    "settlement_lag_hours": 2.67,
+    "sla_breached": false,
+    "amount_inr": 13896.51
+  },
+  {
+    "ref_id": "810000000376",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-01 17:00:00",
+    "settled_timestamp_ist": "2026-09-02 14:47:24",
+    "settlement_lag_hours": 21.79,
+    "sla_breached": false,
+    "amount_inr": 815.46
+  },
+  {
+    "ref_id": "810000000377",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-01 19:00:00",
+    "settled_timestamp_ist": "2026-09-01 23:56:24",
+    "settlement_lag_hours": 4.94,
+    "sla_breached": false,
+    "amount_inr": 5773.19
+  },
+  {
+    "ref_id": "810000000378",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-01 21:00:00",
+    "settled_timestamp_ist": "2026-09-02 02:55:12",
+    "settlement_lag_hours": 5.92,
+    "sla_breached": false,
+    "amount_inr": 9189.15
+  },
+  {
+    "ref_id": "810000000379",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-01 23:00:00",
+    "settled_timestamp_ist": "2026-09-02 07:45:36",
+    "settlement_lag_hours": 8.76,
+    "sla_breached": false,
+    "amount_inr": 13025.97
+  },
+  {
+    "ref_id": "810000000380",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-02 01:00:00",
+    "settled_timestamp_ist": "2026-09-02 02:00:36",
+    "settlement_lag_hours": 1.01,
+    "sla_breached": false,
+    "amount_inr": 6945.25
+  },
+  {
+    "ref_id": "810000000381",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-02 03:00:00",
+    "settled_timestamp_ist": "2026-09-02 19:10:48",
+    "settlement_lag_hours": 16.18,
+    "sla_breached": false,
+    "amount_inr": 8105.32
+  },
+  {
+    "ref_id": "810000000382",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-02 05:00:00",
+    "settled_timestamp_ist": "2026-09-02 05:58:48",
+    "settlement_lag_hours": 0.98,
+    "sla_breached": false,
+    "amount_inr": 6333.39
+  },
+  {
+    "ref_id": "810000000383",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-02 07:00:00",
+    "settled_timestamp_ist": "2026-09-02 15:36:36",
+    "settlement_lag_hours": 8.61,
+    "sla_breached": false,
+    "amount_inr": 1343.77
+  },
+  {
+    "ref_id": "810000000384",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-02 09:00:00",
+    "settled_timestamp_ist": "2026-09-03 07:31:12",
+    "settlement_lag_hours": 22.52,
+    "sla_breached": false,
+    "amount_inr": 8860.81
+  },
+  {
+    "ref_id": "810000000385",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-02 11:00:00",
+    "settled_timestamp_ist": "2026-09-02 18:18:00",
+    "settlement_lag_hours": 7.3,
+    "sla_breached": false,
+    "amount_inr": 1868.51
+  },
+  {
+    "ref_id": "810000000386",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-02 13:00:00",
+    "settled_timestamp_ist": "2026-09-03 19:38:24",
+    "settlement_lag_hours": 30.64,
+    "sla_breached": false,
+    "amount_inr": 1901.54
+  },
+  {
+    "ref_id": "810000000387",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-02 15:00:00",
+    "settled_timestamp_ist": "2026-09-03 02:01:48",
+    "settlement_lag_hours": 11.03,
+    "sla_breached": false,
+    "amount_inr": 5296.68
+  },
+  {
+    "ref_id": "810000000388",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-02 17:00:00",
+    "settled_timestamp_ist": "2026-09-03 02:16:12",
+    "settlement_lag_hours": 9.27,
+    "sla_breached": false,
+    "amount_inr": 6236.12
+  },
+  {
+    "ref_id": "810000000389",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-02 19:00:00",
+    "settled_timestamp_ist": "2026-09-03 02:16:12",
+    "settlement_lag_hours": 7.27,
+    "sla_breached": false,
+    "amount_inr": 3851.15
+  },
+  {
+    "ref_id": "810000000390",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-02 21:00:00",
+    "settled_timestamp_ist": "2026-09-03 05:53:24",
+    "settlement_lag_hours": 8.89,
+    "sla_breached": false,
+    "amount_inr": 6051.67
+  },
+  {
+    "ref_id": "810000000391",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-02 23:00:00",
+    "settled_timestamp_ist": "2026-09-04 21:08:24",
+    "settlement_lag_hours": 46.14,
+    "sla_breached": false,
+    "amount_inr": 6289.37
+  },
+  {
+    "ref_id": "810000000392",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-03 01:00:00",
+    "settled_timestamp_ist": "2026-09-03 17:13:48",
+    "settlement_lag_hours": 16.23,
+    "sla_breached": false,
+    "amount_inr": 9404.62
+  },
+  {
+    "ref_id": "810000000393",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-03 03:00:00",
+    "settled_timestamp_ist": "2026-09-03 12:13:12",
+    "settlement_lag_hours": 9.22,
+    "sla_breached": false,
+    "amount_inr": 7684.71
+  },
+  {
+    "ref_id": "810000000394",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-03 05:00:00",
+    "settled_timestamp_ist": "2026-09-04 00:52:12",
+    "settlement_lag_hours": 19.87,
+    "sla_breached": false,
+    "amount_inr": 2664.94
+  },
+  {
+    "ref_id": "810000000395",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-03 07:00:00",
+    "settled_timestamp_ist": "2026-09-03 11:55:48",
+    "settlement_lag_hours": 4.93,
+    "sla_breached": false,
+    "amount_inr": 13721.02
+  },
+  {
+    "ref_id": "810000000396",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-03 09:00:00",
+    "settled_timestamp_ist": "2026-09-05 12:10:48",
+    "settlement_lag_hours": 51.18,
+    "sla_breached": true,
+    "amount_inr": 13299.42
+  },
+  {
+    "ref_id": "810000000397",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-03 11:00:00",
+    "settled_timestamp_ist": "2026-09-03 11:49:48",
+    "settlement_lag_hours": 0.83,
+    "sla_breached": false,
+    "amount_inr": 5857.86
+  },
+  {
+    "ref_id": "810000000398",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-03 13:00:00",
+    "settled_timestamp_ist": "2026-09-04 03:39:00",
+    "settlement_lag_hours": 14.65,
+    "sla_breached": false,
+    "amount_inr": 3237.67
+  },
+  {
+    "ref_id": "810000000399",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-03 15:00:00",
+    "settled_timestamp_ist": "2026-09-03 17:12:00",
+    "settlement_lag_hours": 2.2,
+    "sla_breached": false,
+    "amount_inr": 6783.42
+  },
+  {
+    "ref_id": "810000000400",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-03 17:00:00",
+    "settled_timestamp_ist": "2026-09-04 01:07:12",
+    "settlement_lag_hours": 8.12,
+    "sla_breached": false,
+    "amount_inr": 5802.06
+  },
+  {
+    "ref_id": "810000000401",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-03 19:00:00",
+    "settled_timestamp_ist": "2026-09-05 08:03:00",
+    "settlement_lag_hours": 37.05,
+    "sla_breached": false,
+    "amount_inr": 11934.32
+  },
+  {
+    "ref_id": "810000000402",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-03 21:00:00",
+    "settled_timestamp_ist": "2026-09-04 02:28:12",
+    "settlement_lag_hours": 5.47,
+    "sla_breached": false,
+    "amount_inr": 2114.62
+  },
+  {
+    "ref_id": "810000000403",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-03 23:00:00",
+    "settled_timestamp_ist": "2026-09-04 08:30:00",
+    "settlement_lag_hours": 9.5,
+    "sla_breached": false,
+    "amount_inr": 13813.57
+  },
+  {
+    "ref_id": "810000000404",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-04 01:00:00",
+    "settled_timestamp_ist": "2026-09-04 05:03:00",
+    "settlement_lag_hours": 4.05,
+    "sla_breached": false,
+    "amount_inr": 11805.53
+  },
+  {
+    "ref_id": "810000000405",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-04 03:00:00",
+    "settled_timestamp_ist": "2026-09-04 10:52:48",
+    "settlement_lag_hours": 7.88,
+    "sla_breached": false,
+    "amount_inr": 13707.71
+  },
+  {
+    "ref_id": "810000000406",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-04 05:00:00",
+    "settled_timestamp_ist": "2026-09-05 21:07:48",
+    "settlement_lag_hours": 40.13,
+    "sla_breached": false,
+    "amount_inr": 4882.13
+  },
+  {
+    "ref_id": "810000000407",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-04 07:00:00",
+    "settled_timestamp_ist": "2026-09-05 01:03:00",
+    "settlement_lag_hours": 18.05,
+    "sla_breached": false,
+    "amount_inr": 11257.84
+  },
+  {
+    "ref_id": "810000000408",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-04 09:00:00",
+    "settled_timestamp_ist": "2026-09-05 02:07:12",
+    "settlement_lag_hours": 17.12,
+    "sla_breached": false,
+    "amount_inr": 13225.97
+  },
+  {
+    "ref_id": "810000000409",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-04 11:00:00",
+    "settled_timestamp_ist": "2026-09-04 19:37:48",
+    "settlement_lag_hours": 8.63,
+    "sla_breached": false,
+    "amount_inr": 6144.61
+  },
+  {
+    "ref_id": "810000000410",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-04 13:00:00",
+    "settled_timestamp_ist": "2026-09-04 13:36:00",
+    "settlement_lag_hours": 0.6,
+    "sla_breached": false,
+    "amount_inr": 14215.38
+  },
+  {
+    "ref_id": "810000000411",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-04 15:00:00",
+    "settled_timestamp_ist": "2026-09-05 05:13:12",
+    "settlement_lag_hours": 14.22,
+    "sla_breached": false,
+    "amount_inr": 6200.93
+  },
+  {
+    "ref_id": "810000000412",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-04 17:00:00",
+    "settled_timestamp_ist": "2026-09-04 18:44:24",
+    "settlement_lag_hours": 1.74,
+    "sla_breached": false,
+    "amount_inr": 10868.35
+  },
+  {
+    "ref_id": "810000000413",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-04 19:00:00",
+    "settled_timestamp_ist": "2026-09-04 23:43:12",
+    "settlement_lag_hours": 4.72,
+    "sla_breached": false,
+    "amount_inr": 4464.0
+  },
+  {
+    "ref_id": "810000000414",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-04 21:00:00",
+    "settled_timestamp_ist": "2026-09-05 20:10:12",
+    "settlement_lag_hours": 23.17,
+    "sla_breached": false,
+    "amount_inr": 5946.76
+  },
+  {
+    "ref_id": "810000000415",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-04 23:00:00",
+    "settled_timestamp_ist": "2026-09-05 12:48:36",
+    "settlement_lag_hours": 13.81,
+    "sla_breached": false,
+    "amount_inr": 241.48
+  },
+  {
+    "ref_id": "810000000416",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-05 01:00:00",
+    "settled_timestamp_ist": "2026-09-05 03:10:12",
+    "settlement_lag_hours": 2.17,
+    "sla_breached": false,
+    "amount_inr": 2743.73
+  },
+  {
+    "ref_id": "810000000417",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-05 03:00:00",
+    "settled_timestamp_ist": "2026-09-05 10:08:24",
+    "settlement_lag_hours": 7.14,
+    "sla_breached": false,
+    "amount_inr": 4604.33
+  },
+  {
+    "ref_id": "810000000418",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-05 05:00:00",
+    "settled_timestamp_ist": "2026-09-05 23:32:24",
+    "settlement_lag_hours": 18.54,
+    "sla_breached": false,
+    "amount_inr": 13094.53
+  },
+  {
+    "ref_id": "810000000419",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-05 07:00:00",
+    "settled_timestamp_ist": "2026-09-06 03:37:12",
+    "settlement_lag_hours": 20.62,
+    "sla_breached": false,
+    "amount_inr": 13572.22
+  },
+  {
+    "ref_id": "810000000420",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-05 09:00:00",
+    "settled_timestamp_ist": "2026-09-05 10:51:00",
+    "settlement_lag_hours": 1.85,
+    "sla_breached": false,
+    "amount_inr": 2494.01
+  },
+  {
+    "ref_id": "810000000421",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-05 11:00:00",
+    "settled_timestamp_ist": "2026-09-06 07:16:48",
+    "settlement_lag_hours": 20.28,
+    "sla_breached": false,
+    "amount_inr": 127.64
+  },
+  {
+    "ref_id": "810000000422",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-05 13:00:00",
+    "settled_timestamp_ist": "2026-09-05 20:28:48",
+    "settlement_lag_hours": 7.48,
+    "sla_breached": false,
+    "amount_inr": 7609.54
+  },
+  {
+    "ref_id": "810000000423",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-05 15:00:00",
+    "settled_timestamp_ist": "2026-09-06 14:45:36",
+    "settlement_lag_hours": 23.76,
+    "sla_breached": false,
+    "amount_inr": 2523.25
+  },
+  {
+    "ref_id": "810000000424",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-05 17:00:00",
+    "settled_timestamp_ist": "2026-09-06 07:07:48",
+    "settlement_lag_hours": 14.13,
+    "sla_breached": false,
+    "amount_inr": 11986.25
+  },
+  {
+    "ref_id": "810000000425",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-05 19:00:00",
+    "settled_timestamp_ist": "2026-09-06 02:51:36",
+    "settlement_lag_hours": 7.86,
+    "sla_breached": false,
+    "amount_inr": 6182.15
+  },
+  {
+    "ref_id": "810000000426",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-05 21:00:00",
+    "settled_timestamp_ist": "2026-09-06 07:08:24",
+    "settlement_lag_hours": 10.14,
+    "sla_breached": false,
+    "amount_inr": 9194.62
+  },
+  {
+    "ref_id": "810000000427",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-05 23:00:00",
+    "settled_timestamp_ist": "2026-09-06 15:31:12",
+    "settlement_lag_hours": 16.52,
+    "sla_breached": false,
+    "amount_inr": 668.87
+  },
+  {
+    "ref_id": "810000000428",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-06 01:00:00",
+    "settled_timestamp_ist": "2026-09-07 04:18:36",
+    "settlement_lag_hours": 27.31,
+    "sla_breached": false,
+    "amount_inr": 13976.12
+  },
+  {
+    "ref_id": "810000000429",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-06 03:00:00",
+    "settled_timestamp_ist": "2026-09-07 01:03:00",
+    "settlement_lag_hours": 22.05,
+    "sla_breached": false,
+    "amount_inr": 924.22
+  },
+  {
+    "ref_id": "810000000430",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-06 05:00:00",
+    "settled_timestamp_ist": "2026-09-06 16:00:00",
+    "settlement_lag_hours": 11.0,
+    "sla_breached": false,
+    "amount_inr": 12364.22
+  },
+  {
+    "ref_id": "810000000431",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-06 07:00:00",
+    "settled_timestamp_ist": "2026-09-08 02:59:24",
+    "settlement_lag_hours": 43.99,
+    "sla_breached": false,
+    "amount_inr": 9509.49
+  },
+  {
+    "ref_id": "810000000432",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-06 09:00:00",
+    "settled_timestamp_ist": "2026-09-06 16:48:00",
+    "settlement_lag_hours": 7.8,
+    "sla_breached": false,
+    "amount_inr": 4780.25
+  },
+  {
+    "ref_id": "810000000433",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-06 11:00:00",
+    "settled_timestamp_ist": "2026-09-07 17:43:12",
+    "settlement_lag_hours": 30.72,
+    "sla_breached": false,
+    "amount_inr": 3781.65
+  },
+  {
+    "ref_id": "810000000434",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-06 13:00:00",
+    "settled_timestamp_ist": "2026-09-07 03:01:12",
+    "settlement_lag_hours": 14.02,
+    "sla_breached": false,
+    "amount_inr": 3617.44
+  },
+  {
+    "ref_id": "810000000435",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-06 15:00:00",
+    "settled_timestamp_ist": "2026-09-06 22:15:00",
+    "settlement_lag_hours": 7.25,
+    "sla_breached": false,
+    "amount_inr": 12198.16
+  },
+  {
+    "ref_id": "810000000436",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-06 17:00:00",
+    "settled_timestamp_ist": "2026-09-07 10:39:36",
+    "settlement_lag_hours": 17.66,
+    "sla_breached": false,
+    "amount_inr": 10588.2
+  },
+  {
+    "ref_id": "810000000437",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-06 19:00:00",
+    "settled_timestamp_ist": "2026-09-07 16:55:48",
+    "settlement_lag_hours": 21.93,
+    "sla_breached": false,
+    "amount_inr": 7725.37
+  },
+  {
+    "ref_id": "810000000438",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-06 21:00:00",
+    "settled_timestamp_ist": "2026-09-08 04:06:00",
+    "settlement_lag_hours": 31.1,
+    "sla_breached": false,
+    "amount_inr": 8104.96
+  },
+  {
+    "ref_id": "810000000439",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-06 23:00:00",
+    "settled_timestamp_ist": "2026-09-07 15:45:36",
+    "settlement_lag_hours": 16.76,
+    "sla_breached": false,
+    "amount_inr": 9016.66
+  },
+  {
+    "ref_id": "810000000440",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-07 01:00:00",
+    "settled_timestamp_ist": "2026-09-07 08:08:24",
+    "settlement_lag_hours": 7.14,
+    "sla_breached": false,
+    "amount_inr": 6295.83
+  },
+  {
+    "ref_id": "810000000441",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-07 03:00:00",
+    "settled_timestamp_ist": "2026-09-07 23:07:48",
+    "settlement_lag_hours": 20.13,
+    "sla_breached": false,
+    "amount_inr": 4040.2
+  },
+  {
+    "ref_id": "810000000442",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-07 05:00:00",
+    "settled_timestamp_ist": "2026-09-07 22:25:48",
+    "settlement_lag_hours": 17.43,
+    "sla_breached": false,
+    "amount_inr": 12417.25
+  },
+  {
+    "ref_id": "810000000443",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-07 07:00:00",
+    "settled_timestamp_ist": "2026-09-08 06:39:36",
+    "settlement_lag_hours": 23.66,
+    "sla_breached": false,
+    "amount_inr": 7898.85
+  },
+  {
+    "ref_id": "810000000444",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-07 09:00:00",
+    "settled_timestamp_ist": "2026-09-08 02:55:12",
+    "settlement_lag_hours": 17.92,
+    "sla_breached": false,
+    "amount_inr": 8174.96
+  },
+  {
+    "ref_id": "810000000445",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-07 11:00:00",
+    "settled_timestamp_ist": "2026-09-08 00:34:12",
+    "settlement_lag_hours": 13.57,
+    "sla_breached": false,
+    "amount_inr": 13016.33
+  },
+  {
+    "ref_id": "810000000446",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-07 13:00:00",
+    "settled_timestamp_ist": "2026-09-09 20:33:36",
+    "settlement_lag_hours": 55.56,
+    "sla_breached": true,
+    "amount_inr": 7623.87
+  },
+  {
+    "ref_id": "810000000447",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-07 15:00:00",
+    "settled_timestamp_ist": "2026-09-08 02:30:00",
+    "settlement_lag_hours": 11.5,
+    "sla_breached": false,
+    "amount_inr": 12288.02
+  },
+  {
+    "ref_id": "810000000448",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-07 17:00:00",
+    "settled_timestamp_ist": "2026-09-08 07:05:24",
+    "settlement_lag_hours": 14.09,
+    "sla_breached": false,
+    "amount_inr": 10445.23
+  },
+  {
+    "ref_id": "810000000449",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-07 19:00:00",
+    "settled_timestamp_ist": "2026-09-08 21:06:00",
+    "settlement_lag_hours": 26.1,
+    "sla_breached": false,
+    "amount_inr": 9101.04
+  },
+  {
+    "ref_id": "810000000450",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-07 21:00:00",
+    "settled_timestamp_ist": "2026-09-08 03:40:48",
+    "settlement_lag_hours": 6.68,
+    "sla_breached": false,
+    "amount_inr": 2305.24
+  },
+  {
+    "ref_id": "810000000451",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-07 23:00:00",
+    "settled_timestamp_ist": "2026-09-08 05:58:48",
+    "settlement_lag_hours": 6.98,
+    "sla_breached": false,
+    "amount_inr": 194.59
+  },
+  {
+    "ref_id": "810000000452",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-08 01:00:00",
+    "settled_timestamp_ist": "2026-09-08 07:06:00",
+    "settlement_lag_hours": 6.1,
+    "sla_breached": false,
+    "amount_inr": 7948.42
+  },
+  {
+    "ref_id": "810000000453",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-08 03:00:00",
+    "settled_timestamp_ist": "2026-09-08 11:24:00",
+    "settlement_lag_hours": 8.4,
+    "sla_breached": false,
+    "amount_inr": 12486.14
+  },
+  {
+    "ref_id": "810000000454",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-08 05:00:00",
+    "settled_timestamp_ist": "2026-09-08 16:58:12",
+    "settlement_lag_hours": 11.97,
+    "sla_breached": false,
+    "amount_inr": 4360.61
+  },
+  {
+    "ref_id": "810000000455",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-08 07:00:00",
+    "settled_timestamp_ist": "2026-09-08 19:58:48",
+    "settlement_lag_hours": 12.98,
+    "sla_breached": false,
+    "amount_inr": 3219.34
+  },
+  {
+    "ref_id": "810000000456",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-08 09:00:00",
+    "settled_timestamp_ist": "2026-09-10 09:35:24",
+    "settlement_lag_hours": 48.59,
+    "sla_breached": true,
+    "amount_inr": 14242.42
+  },
+  {
+    "ref_id": "810000000457",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-08 11:00:00",
+    "settled_timestamp_ist": "2026-09-08 17:34:48",
+    "settlement_lag_hours": 6.58,
+    "sla_breached": false,
+    "amount_inr": 10436.25
+  },
+  {
+    "ref_id": "810000000458",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-08 13:00:00",
+    "settled_timestamp_ist": "2026-09-09 21:42:36",
+    "settlement_lag_hours": 32.71,
+    "sla_breached": false,
+    "amount_inr": 6907.2
+  },
+  {
+    "ref_id": "810000000459",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-08 15:00:00",
+    "settled_timestamp_ist": "2026-09-09 12:34:48",
+    "settlement_lag_hours": 21.58,
+    "sla_breached": false,
+    "amount_inr": 8686.88
+  },
+  {
+    "ref_id": "810000000460",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-08 17:00:00",
+    "settled_timestamp_ist": "2026-09-09 01:36:00",
+    "settlement_lag_hours": 8.6,
+    "sla_breached": false,
+    "amount_inr": 13247.87
+  },
+  {
+    "ref_id": "810000000461",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-08 19:00:00",
+    "settled_timestamp_ist": "2026-09-10 19:41:24",
+    "settlement_lag_hours": 48.69,
+    "sla_breached": true,
+    "amount_inr": 6914.73
+  },
+  {
+    "ref_id": "810000000462",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-08 21:00:00",
+    "settled_timestamp_ist": "2026-09-09 17:32:24",
+    "settlement_lag_hours": 20.54,
+    "sla_breached": false,
+    "amount_inr": 6101.43
+  },
+  {
+    "ref_id": "810000000463",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-08 23:00:00",
+    "settled_timestamp_ist": "2026-09-09 08:21:36",
+    "settlement_lag_hours": 9.36,
+    "sla_breached": false,
+    "amount_inr": 3753.7
+  },
+  {
+    "ref_id": "810000000464",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-09 01:00:00",
+    "settled_timestamp_ist": "2026-09-09 12:46:12",
+    "settlement_lag_hours": 11.77,
+    "sla_breached": false,
+    "amount_inr": 2877.52
+  },
+  {
+    "ref_id": "810000000465",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-09 03:00:00",
+    "settled_timestamp_ist": "2026-09-09 05:21:00",
+    "settlement_lag_hours": 2.35,
+    "sla_breached": false,
+    "amount_inr": 1644.64
+  },
+  {
+    "ref_id": "810000000466",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-09 05:00:00",
+    "settled_timestamp_ist": "2026-09-09 07:36:00",
+    "settlement_lag_hours": 2.6,
+    "sla_breached": false,
+    "amount_inr": 4364.02
+  },
+  {
+    "ref_id": "810000000467",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-09 07:00:00",
+    "settled_timestamp_ist": "2026-09-09 23:45:36",
+    "settlement_lag_hours": 16.76,
+    "sla_breached": false,
+    "amount_inr": 12560.76
+  },
+  {
+    "ref_id": "810000000468",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-09 09:00:00",
+    "settled_timestamp_ist": "2026-09-10 10:36:36",
+    "settlement_lag_hours": 25.61,
+    "sla_breached": false,
+    "amount_inr": 4511.96
+  },
+  {
+    "ref_id": "810000000469",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-09 11:00:00",
+    "settled_timestamp_ist": "2026-09-09 16:37:48",
+    "settlement_lag_hours": 5.63,
+    "sla_breached": false,
+    "amount_inr": 7563.48
+  },
+  {
+    "ref_id": "810000000470",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-09 13:00:00",
+    "settled_timestamp_ist": "2026-09-09 18:34:12",
+    "settlement_lag_hours": 5.57,
+    "sla_breached": false,
+    "amount_inr": 10983.85
+  },
+  {
+    "ref_id": "810000000471",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-09 15:00:00",
+    "settled_timestamp_ist": "2026-09-11 08:33:00",
+    "settlement_lag_hours": 41.55,
+    "sla_breached": false,
+    "amount_inr": 5797.85
+  },
+  {
+    "ref_id": "810000000472",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-09 17:00:00",
+    "settled_timestamp_ist": "2026-09-10 08:32:24",
+    "settlement_lag_hours": 15.54,
+    "sla_breached": false,
+    "amount_inr": 2706.51
+  },
+  {
+    "ref_id": "810000000473",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-09 19:00:00",
+    "settled_timestamp_ist": "2026-09-10 23:36:36",
+    "settlement_lag_hours": 28.61,
+    "sla_breached": false,
+    "amount_inr": 2117.06
+  },
+  {
+    "ref_id": "810000000474",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-09 21:00:00",
+    "settled_timestamp_ist": "2026-09-09 23:51:36",
+    "settlement_lag_hours": 2.86,
+    "sla_breached": false,
+    "amount_inr": 2623.62
+  },
+  {
+    "ref_id": "810000000475",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-09 23:00:00",
+    "settled_timestamp_ist": "2026-09-10 04:17:24",
+    "settlement_lag_hours": 5.29,
+    "sla_breached": false,
+    "amount_inr": 1804.55
+  },
+  {
+    "ref_id": "810000000476",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-10 01:00:00",
+    "settled_timestamp_ist": "2026-09-11 15:16:48",
+    "settlement_lag_hours": 38.28,
+    "sla_breached": false,
+    "amount_inr": 8893.93
+  },
+  {
+    "ref_id": "810000000477",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-10 03:00:00",
+    "settled_timestamp_ist": "2026-09-10 12:15:36",
+    "settlement_lag_hours": 9.26,
+    "sla_breached": false,
+    "amount_inr": 783.51
+  },
+  {
+    "ref_id": "810000000478",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-10 05:00:00",
+    "settled_timestamp_ist": "2026-09-10 17:04:48",
+    "settlement_lag_hours": 12.08,
+    "sla_breached": false,
+    "amount_inr": 5382.62
+  },
+  {
+    "ref_id": "810000000479",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-10 07:00:00",
+    "settled_timestamp_ist": "2026-09-11 10:33:00",
+    "settlement_lag_hours": 27.55,
+    "sla_breached": false,
+    "amount_inr": 180.95
+  },
+  {
+    "ref_id": "810000000480",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-10 09:00:00",
+    "settled_timestamp_ist": "2026-09-10 20:09:36",
+    "settlement_lag_hours": 11.16,
+    "sla_breached": false,
+    "amount_inr": 14459.52
+  },
+  {
+    "ref_id": "810000000481",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-10 11:00:00",
+    "settled_timestamp_ist": "2026-09-12 11:39:36",
+    "settlement_lag_hours": 48.66,
+    "sla_breached": true,
+    "amount_inr": 11256.35
+  },
+  {
+    "ref_id": "810000000482",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-10 13:00:00",
+    "settled_timestamp_ist": "2026-09-10 22:16:12",
+    "settlement_lag_hours": 9.27,
+    "sla_breached": false,
+    "amount_inr": 3021.48
+  },
+  {
+    "ref_id": "810000000483",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-10 15:00:00",
+    "settled_timestamp_ist": "2026-09-12 00:34:12",
+    "settlement_lag_hours": 33.57,
+    "sla_breached": false,
+    "amount_inr": 407.35
+  },
+  {
+    "ref_id": "810000000484",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-10 17:00:00",
+    "settled_timestamp_ist": "2026-09-11 05:32:24",
+    "settlement_lag_hours": 12.54,
+    "sla_breached": false,
+    "amount_inr": 1271.88
+  },
+  {
+    "ref_id": "810000000485",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-10 19:00:00",
+    "settled_timestamp_ist": "2026-09-11 04:28:12",
+    "settlement_lag_hours": 9.47,
+    "sla_breached": false,
+    "amount_inr": 12008.71
+  },
+  {
+    "ref_id": "810000000486",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-10 21:00:00",
+    "settled_timestamp_ist": "2026-09-12 08:31:48",
+    "settlement_lag_hours": 35.53,
+    "sla_breached": false,
+    "amount_inr": 2069.58
+  },
+  {
+    "ref_id": "810000000487",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-10 23:00:00",
+    "settled_timestamp_ist": "2026-09-11 05:39:36",
+    "settlement_lag_hours": 6.66,
+    "sla_breached": false,
+    "amount_inr": 5332.27
+  },
+  {
+    "ref_id": "810000000488",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-11 01:00:00",
+    "settled_timestamp_ist": "2026-09-11 16:04:12",
+    "settlement_lag_hours": 15.07,
+    "sla_breached": false,
+    "amount_inr": 13073.28
+  },
+  {
+    "ref_id": "810000000489",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-11 03:00:00",
+    "settled_timestamp_ist": "2026-09-11 15:20:24",
+    "settlement_lag_hours": 12.34,
+    "sla_breached": false,
+    "amount_inr": 12848.86
+  },
+  {
+    "ref_id": "810000000490",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-11 05:00:00",
+    "settled_timestamp_ist": "2026-09-11 11:15:36",
+    "settlement_lag_hours": 6.26,
+    "sla_breached": false,
+    "amount_inr": 12692.48
+  },
+  {
+    "ref_id": "810000000491",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-11 07:00:00",
+    "settled_timestamp_ist": "2026-09-13 14:57:00",
+    "settlement_lag_hours": 55.95,
+    "sla_breached": true,
+    "amount_inr": 132.59
+  },
+  {
+    "ref_id": "810000000492",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-11 09:00:00",
+    "settled_timestamp_ist": "2026-09-11 20:18:00",
+    "settlement_lag_hours": 11.3,
+    "sla_breached": false,
+    "amount_inr": 6825.73
+  },
+  {
+    "ref_id": "810000000493",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-11 11:00:00",
+    "settled_timestamp_ist": "2026-09-12 05:23:24",
+    "settlement_lag_hours": 18.39,
+    "sla_breached": false,
+    "amount_inr": 6325.56
+  },
+  {
+    "ref_id": "810000000494",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-11 13:00:00",
+    "settled_timestamp_ist": "2026-09-12 13:34:48",
+    "settlement_lag_hours": 24.58,
+    "sla_breached": false,
+    "amount_inr": 6963.68
+  },
+  {
+    "ref_id": "810000000495",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-11 15:00:00",
+    "settled_timestamp_ist": "2026-09-11 18:23:24",
+    "settlement_lag_hours": 3.39,
+    "sla_breached": false,
+    "amount_inr": 4450.22
+  },
+  {
+    "ref_id": "810000000496",
+    "bank": "sbi",
+    "tx_timestamp_ist": "2026-09-11 17:00:00",
+    "settled_timestamp_ist": "2026-09-14 01:00:00",
+    "settlement_lag_hours": 56.0,
+    "sla_breached": true,
+    "amount_inr": 3832.07
+  },
+  {
+    "ref_id": "810000000497",
+    "bank": "icici",
+    "tx_timestamp_ist": "2026-09-11 19:00:00",
+    "settled_timestamp_ist": "2026-09-12 09:44:24",
+    "settlement_lag_hours": 14.74,
+    "sla_breached": false,
+    "amount_inr": 3816.25
+  },
+  {
+    "ref_id": "810000000498",
+    "bank": "axis",
+    "tx_timestamp_ist": "2026-09-11 21:00:00",
+    "settled_timestamp_ist": "2026-09-13 02:50:24",
+    "settlement_lag_hours": 29.84,
+    "sla_breached": false,
+    "amount_inr": 6816.06
+  },
+  {
+    "ref_id": "810000000499",
+    "bank": "kotak",
+    "tx_timestamp_ist": "2026-09-11 23:00:00",
+    "settled_timestamp_ist": "2026-09-12 00:33:36",
+    "settlement_lag_hours": 1.56,
+    "sla_breached": false,
+    "amount_inr": 12028.17
+  },
+  {
+    "ref_id": "810000000500",
+    "bank": "hdfc",
+    "tx_timestamp_ist": "2026-09-12 01:00:00",
+    "settled_timestamp_ist": "2026-09-12 04:21:00",
+    "settlement_lag_hours": 3.35,
+    "sla_breached": false,
+    "amount_inr": 14268.38
+  }
+]

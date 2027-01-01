@@ -1,0 +1,87 @@
+{
+  "$defs": {
+    "Severity": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Explainable reconciliation anomaly with risk score and remediation guidance.",
+  "properties": {
+    "finding_id": {
+      "default": "",
+      "title": "Finding Id",
+      "type": "string"
+    },
+    "code": {
+      "title": "Code",
+      "type": "string"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "stage": {
+      "default": "reconcile",
+      "title": "Stage",
+      "type": "string"
+    },
+    "tx_id": {
+      "title": "Tx Id",
+      "type": "string"
+    },
+    "ref_id": {
+      "title": "Ref Id",
+      "type": "string"
+    },
+    "detail": {
+      "title": "Detail",
+      "type": "string"
+    },
+    "risk_score": {
+      "default": 0,
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Risk Score",
+      "type": "integer"
+    },
+    "reason_codes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reason Codes",
+      "type": "array"
+    },
+    "recommended_action": {
+      "default": "",
+      "title": "Recommended Action",
+      "type": "string"
+    },
+    "amount_delta": {
+      "default": 0.0,
+      "title": "Amount Delta",
+      "type": "number"
+    },
+    "matched_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Matched Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "code",
+    "severity",
+    "tx_id",
+    "ref_id",
+    "detail"
+  ],
+  "title": "FindingSchema",
+  "type": "object"
+}

@@ -1,0 +1,218 @@
+{
+  "$defs": {
+    "ColumnQualityStat": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "null_count": {
+          "title": "Null Count",
+          "type": "integer"
+        },
+        "null_rate": {
+          "title": "Null Rate",
+          "type": "number"
+        },
+        "unique_count": {
+          "title": "Unique Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "column",
+        "null_count",
+        "null_rate",
+        "unique_count"
+      ],
+      "title": "ColumnQualityStat",
+      "type": "object"
+    },
+    "OutlierRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "tx_id": {
+          "title": "Tx Id",
+          "type": "string"
+        },
+        "ref_id": {
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "amount": {
+          "title": "Amount",
+          "type": "number"
+        },
+        "z_score": {
+          "title": "Z Score",
+          "type": "number"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tx_id",
+        "ref_id",
+        "amount",
+        "z_score",
+        "method"
+      ],
+      "title": "OutlierRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Automated data-quality scorecard produced before/during reconciliation.",
+  "properties": {
+    "institution": {
+      "title": "Institution",
+      "type": "string"
+    },
+    "total_rows": {
+      "title": "Total Rows",
+      "type": "integer"
+    },
+    "valid_rows": {
+      "title": "Valid Rows",
+      "type": "integer"
+    },
+    "quarantined_rows": {
+      "title": "Quarantined Rows",
+      "type": "integer"
+    },
+    "expected_columns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Expected Columns",
+      "type": "array"
+    },
+    "observed_columns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Observed Columns",
+      "type": "array"
+    },
+    "missing_columns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Columns",
+      "type": "array"
+    },
+    "extra_columns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Extra Columns",
+      "type": "array"
+    },
+    "schema_drift_detected": {
+      "title": "Schema Drift Detected",
+      "type": "boolean"
+    },
+    "duplicate_ref_count": {
+      "title": "Duplicate Ref Count",
+      "type": "integer"
+    },
+    "duplicate_refs_sample": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Duplicate Refs Sample",
+      "type": "array"
+    },
+    "future_timestamp_count": {
+      "title": "Future Timestamp Count",
+      "type": "integer"
+    },
+    "non_monotonic_timestamp_count": {
+      "title": "Non Monotonic Timestamp Count",
+      "type": "integer"
+    },
+    "amount_min": {
+      "title": "Amount Min",
+      "type": "number"
+    },
+    "amount_median": {
+      "title": "Amount Median",
+      "type": "number"
+    },
+    "amount_p95": {
+      "title": "Amount P95",
+      "type": "number"
+    },
+    "amount_max": {
+      "title": "Amount Max",
+      "type": "number"
+    },
+    "amount_iqr": {
+      "title": "Amount Iqr",
+      "type": "number"
+    },
+    "outlier_count": {
+      "title": "Outlier Count",
+      "type": "integer"
+    },
+    "outliers_sample": {
+      "items": {
+        "$ref": "#/$defs/OutlierRecord"
+      },
+      "title": "Outliers Sample",
+      "type": "array"
+    },
+    "merchant_entropy_bits": {
+      "title": "Merchant Entropy Bits",
+      "type": "number"
+    },
+    "column_stats": {
+      "items": {
+        "$ref": "#/$defs/ColumnQualityStat"
+      },
+      "title": "Column Stats",
+      "type": "array"
+    },
+    "score": {
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Score",
+      "type": "number"
+    },
+    "grade": {
+      "title": "Grade",
+      "type": "string"
+    }
+  },
+  "required": [
+    "institution",
+    "total_rows",
+    "valid_rows",
+    "quarantined_rows",
+    "expected_columns",
+    "observed_columns",
+    "missing_columns",
+    "extra_columns",
+    "schema_drift_detected",
+    "duplicate_ref_count",
+    "duplicate_refs_sample",
+    "future_timestamp_count",
+    "non_monotonic_timestamp_count",
+    "amount_min",
+    "amount_median",
+    "amount_p95",
+    "amount_max",
+    "amount_iqr",
+    "outlier_count",
+    "outliers_sample",
+    "merchant_entropy_bits",
+    "column_stats",
+    "score",
+    "grade"
+  ],
+  "title": "QualityScorecardSchema",
+  "type": "object"
+}

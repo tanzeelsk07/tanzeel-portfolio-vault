@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "upi-reconciler.fullname" . }}-config
+  labels:
+    {{- include "upi-reconciler.labels" . | nindent 4 }}
+data:
+  LOG_FORMAT: {{ .Values.config.logFormat | quote }}
+  LOG_LEVEL: {{ .Values.config.logLevel | quote }}
+  DUPLICATE_WINDOW_MINUTES: {{ .Values.config.duplicateWindowMinutes | quote }}
+  ROUNDING_TOLERANCE_INR: {{ .Values.config.roundingToleranceInr | quote }}
+  SETTLEMENT_SLA_HOURS: {{ .Values.config.settlementSlaHours | quote }}
+  HIGH_VALUE_THRESHOLD_INR: {{ .Values.config.highValueThresholdInr | quote }}

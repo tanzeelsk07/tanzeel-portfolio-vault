@@ -1,0 +1,35 @@
+groups:
+  - name: upi-expense-reconciler.rules
+    rules:
+      - alert: ReconcilerHighErrorRate
+        expr: rate(upi_http_errors_total[5m]) / clamp_min(rate(upi_http_requests_total[5m]), 0.001) > 0.01
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "5xx error rate exceeded 1% on upi-expense-reconciler"
+          description: "Sustained server errors detected across reconciliation API routes."
+
+      - alert: ReconcilerHighLatencyP95
+        expr: (rate(upi_http_request_duration_seconds_sum[5m]) / clamp_min(rate(upi_http_request_duration_seconds_count[5m]), 0.001)) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Mean reconciliation request latency exceeded 500ms"
+
+      - alert: ReconcilerPendingVsSettledSpike
+        expr: increase(upi_anomalies_detected_total{code="PENDING_VS_SETTLED"}[15m]) > 25
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spike in PENDING_VS_SETTLED discrepancies across bank settlements"
+
+      - alert: ReconcilerQuarantineSurge
+        expr: increase(upi_rows_quarantined_total[15m]) > 100
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Malformed bank/UPI statement rows surging — inspect schema drift"

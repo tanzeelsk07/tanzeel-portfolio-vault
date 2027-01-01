@@ -1,0 +1,47 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/tanzeelsk07/upi-expense-reconciler
+  tag: "3.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8001
+
+config:
+  logFormat: json
+  logLevel: INFO
+  duplicateWindowMinutes: 30
+  roundingToleranceInr: 0.05
+  settlementSlaHours: 48.0
+  highValueThresholdInr: 10000.0
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+ingress:
+  enabled: false
+  className: nginx
+  hosts:
+    - host: reconciler.internal
+      paths:
+        - path: /
+          pathType: Prefix
+
+persistence:
+  enabled: false
+  size: 10Gi
+  accessMode: ReadWriteOnce

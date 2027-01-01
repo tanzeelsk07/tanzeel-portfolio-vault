@@ -150,15 +150,26 @@ def format_table(rows: list[ProjectMetrics], root_vault: ProjectMetrics, legacy_
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Measure clean source code size (MB & LOC) per project.")
+    parser.add_argument(
+        "targets",
+        nargs="*",
+        help="Optional project path(s) relative to repo root to measure directly.",
+    )
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON output.")
     parser.add_argument(
         "--strict",
         action="store_true",
-        help="Exit non-zero if any existing project falls outside 1.0 MB - 5.0 MB.",
+        help="Exit non-zero if any measured project falls outside 1.0 MB - 5.0 MB.",
     )
     args = parser.parse_args()
 
-    projects = [measure_dir(name, path) for name, path in discover_projects()]
+    if args.targets:
+        projects = []
+        for raw_target in args.targets:
+            target_path = (ROOT / raw_target).resolve()
+            projects.append(measure_dir(target_path.name, target_path))
+    else:
+        projects = [measure_dir(name, path) for name, path in discover_projects()]
     root_vault = measure_dir("tanzeel-portfolio-vault (all)", ROOT)
     legacy_repos = measure_dir("repos/* (legacy blueprints)", ROOT / "repos")
 

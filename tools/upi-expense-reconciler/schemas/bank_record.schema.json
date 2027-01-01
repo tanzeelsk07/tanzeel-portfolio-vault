@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "description": "Canonical bank settlement statement record.",
+  "properties": {
+    "bank_id": {
+      "title": "Bank Id",
+      "type": "string"
+    },
+    "ref_id": {
+      "title": "Ref Id",
+      "type": "string"
+    },
+    "tx_date": {
+      "format": "date-time",
+      "title": "Tx Date",
+      "type": "string"
+    },
+    "status": {
+      "default": "SETTLED",
+      "title": "Status",
+      "type": "string"
+    },
+    "amount": {
+      "title": "Amount",
+      "type": "number"
+    },
+    "institution": {
+      "default": "generic_bank",
+      "title": "Institution",
+      "type": "string"
+    },
+    "narration": {
+      "default": "",
+      "title": "Narration",
+      "type": "string"
+    },
+    "merchant_hint": {
+      "default": "",
+      "title": "Merchant Hint",
+      "type": "string"
+    },
+    "currency": {
+      "default": "INR",
+      "title": "Currency",
+      "type": "string"
+    },
+    "row_number": {
+      "default": 0,
+      "title": "Row Number",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "bank_id",
+    "ref_id",
+    "tx_date",
+    "amount"
+  ],
+  "title": "NormalizedBankRecord",
+  "type": "object"
+}

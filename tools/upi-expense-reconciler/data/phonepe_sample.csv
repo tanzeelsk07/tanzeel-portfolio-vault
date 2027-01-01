@@ -1,0 +1,3 @@
+Transaction ID,UTR,Date,Time,Merchant Name,UPI ID,Transaction Type,Status,Amount
+T2610020915,610000001001,02 Oct 2026,09:15 AM,FreshMart Grocery,freshmart@okaxis,DEBIT,COMPLETED,₹1,842.50
+T2610020922,610000001002,05 Oct 2026,11:30 AM,Cloud Books India,cloudbooks@paytm,REFUND,SUCCESS,Rs. 300.00

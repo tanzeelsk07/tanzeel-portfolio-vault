@@ -1,0 +1,11 @@
+apiVersion: v2
+name: upi-reconciler
+description: Helm chart for the Indian UPI & multi-bank settlement reconciliation REST service.
+type: application
+version: 3.0.0
+appVersion: "3.0.0"
+keywords:
+  - upi
+  - fintech
+  - reconciliation
+  - fastapi

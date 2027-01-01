@@ -1,0 +1,580 @@
+{
+  "$defs": {
+    "ColumnQualityStat": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "title": "Column",
+          "type": "string"
+        },
+        "null_count": {
+          "title": "Null Count",
+          "type": "integer"
+        },
+        "null_rate": {
+          "title": "Null Rate",
+          "type": "number"
+        },
+        "unique_count": {
+          "title": "Unique Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "column",
+        "null_count",
+        "null_rate",
+        "unique_count"
+      ],
+      "title": "ColumnQualityStat",
+      "type": "object"
+    },
+    "FindingSchema": {
+      "additionalProperties": false,
+      "description": "Explainable reconciliation anomaly with risk score and remediation guidance.",
+      "properties": {
+        "finding_id": {
+          "default": "",
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "stage": {
+          "default": "reconcile",
+          "title": "Stage",
+          "type": "string"
+        },
+        "tx_id": {
+          "title": "Tx Id",
+          "type": "string"
+        },
+        "ref_id": {
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "risk_score": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Risk Score",
+          "type": "integer"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "recommended_action": {
+          "default": "",
+          "title": "Recommended Action",
+          "type": "string"
+        },
+        "amount_delta": {
+          "default": 0.0,
+          "title": "Amount Delta",
+          "type": "number"
+        },
+        "matched_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Matched Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "tx_id",
+        "ref_id",
+        "detail"
+      ],
+      "title": "FindingSchema",
+      "type": "object"
+    },
+    "MatchLinkSchema": {
+      "additionalProperties": false,
+      "description": "Audit link proving how a UPI transaction reconciled against bank settlement(s).",
+      "properties": {
+        "match_type": {
+          "title": "Match Type",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "upi_tx_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Upi Tx Ids",
+          "type": "array"
+        },
+        "bank_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bank Ids",
+          "type": "array"
+        },
+        "ref_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ref Ids",
+          "type": "array"
+        },
+        "amount_upi": {
+          "title": "Amount Upi",
+          "type": "number"
+        },
+        "amount_bank": {
+          "title": "Amount Bank",
+          "type": "number"
+        },
+        "settlement_lag_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Settlement Lag Hours"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "match_type",
+        "confidence",
+        "upi_tx_ids",
+        "bank_ids",
+        "ref_ids",
+        "amount_upi",
+        "amount_bank"
+      ],
+      "title": "MatchLinkSchema",
+      "type": "object"
+    },
+    "OutlierRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "tx_id": {
+          "title": "Tx Id",
+          "type": "string"
+        },
+        "ref_id": {
+          "title": "Ref Id",
+          "type": "string"
+        },
+        "amount": {
+          "title": "Amount",
+          "type": "number"
+        },
+        "z_score": {
+          "title": "Z Score",
+          "type": "number"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tx_id",
+        "ref_id",
+        "amount",
+        "z_score",
+        "method"
+      ],
+      "title": "OutlierRecord",
+      "type": "object"
+    },
+    "QualityScorecardSchema": {
+      "additionalProperties": false,
+      "description": "Automated data-quality scorecard produced before/during reconciliation.",
+      "properties": {
+        "institution": {
+          "title": "Institution",
+          "type": "string"
+        },
+        "total_rows": {
+          "title": "Total Rows",
+          "type": "integer"
+        },
+        "valid_rows": {
+          "title": "Valid Rows",
+          "type": "integer"
+        },
+        "quarantined_rows": {
+          "title": "Quarantined Rows",
+          "type": "integer"
+        },
+        "expected_columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Columns",
+          "type": "array"
+        },
+        "observed_columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observed Columns",
+          "type": "array"
+        },
+        "missing_columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Columns",
+          "type": "array"
+        },
+        "extra_columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Columns",
+          "type": "array"
+        },
+        "schema_drift_detected": {
+          "title": "Schema Drift Detected",
+          "type": "boolean"
+        },
+        "duplicate_ref_count": {
+          "title": "Duplicate Ref Count",
+          "type": "integer"
+        },
+        "duplicate_refs_sample": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Duplicate Refs Sample",
+          "type": "array"
+        },
+        "future_timestamp_count": {
+          "title": "Future Timestamp Count",
+          "type": "integer"
+        },
+        "non_monotonic_timestamp_count": {
+          "title": "Non Monotonic Timestamp Count",
+          "type": "integer"
+        },
+        "amount_min": {
+          "title": "Amount Min",
+          "type": "number"
+        },
+        "amount_median": {
+          "title": "Amount Median",
+          "type": "number"
+        },
+        "amount_p95": {
+          "title": "Amount P95",
+          "type": "number"
+        },
+        "amount_max": {
+          "title": "Amount Max",
+          "type": "number"
+        },
+        "amount_iqr": {
+          "title": "Amount Iqr",
+          "type": "number"
+        },
+        "outlier_count": {
+          "title": "Outlier Count",
+          "type": "integer"
+        },
+        "outliers_sample": {
+          "items": {
+            "$ref": "#/$defs/OutlierRecord"
+          },
+          "title": "Outliers Sample",
+          "type": "array"
+        },
+        "merchant_entropy_bits": {
+          "title": "Merchant Entropy Bits",
+          "type": "number"
+        },
+        "column_stats": {
+          "items": {
+            "$ref": "#/$defs/ColumnQualityStat"
+          },
+          "title": "Column Stats",
+          "type": "array"
+        },
+        "score": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "grade": {
+          "title": "Grade",
+          "type": "string"
+        }
+      },
+      "required": [
+        "institution",
+        "total_rows",
+        "valid_rows",
+        "quarantined_rows",
+        "expected_columns",
+        "observed_columns",
+        "missing_columns",
+        "extra_columns",
+        "schema_drift_detected",
+        "duplicate_ref_count",
+        "duplicate_refs_sample",
+        "future_timestamp_count",
+        "non_monotonic_timestamp_count",
+        "amount_min",
+        "amount_median",
+        "amount_p95",
+        "amount_max",
+        "amount_iqr",
+        "outlier_count",
+        "outliers_sample",
+        "merchant_entropy_bits",
+        "column_stats",
+        "score",
+        "grade"
+      ],
+      "title": "QualityScorecardSchema",
+      "type": "object"
+    },
+    "ReconciliationSummarySchema": {
+      "additionalProperties": false,
+      "properties": {
+        "upi_rows": {
+          "title": "Upi Rows",
+          "type": "integer"
+        },
+        "bank_rows": {
+          "title": "Bank Rows",
+          "type": "integer"
+        },
+        "clean_matches": {
+          "title": "Clean Matches",
+          "type": "integer"
+        },
+        "fuzzy_matches": {
+          "default": 0,
+          "title": "Fuzzy Matches",
+          "type": "integer"
+        },
+        "split_matches": {
+          "default": 0,
+          "title": "Split Matches",
+          "type": "integer"
+        },
+        "refund_pairs": {
+          "default": 0,
+          "title": "Refund Pairs",
+          "type": "integer"
+        },
+        "findings_count": {
+          "title": "Findings Count",
+          "type": "integer"
+        },
+        "gross_spend": {
+          "title": "Gross Spend",
+          "type": "number"
+        },
+        "total_refunds": {
+          "title": "Total Refunds",
+          "type": "number"
+        },
+        "net_spend": {
+          "title": "Net Spend",
+          "type": "number"
+        },
+        "match_rate": {
+          "default": 0.0,
+          "title": "Match Rate",
+          "type": "number"
+        },
+        "quarantined_upi_rows": {
+          "default": 0,
+          "title": "Quarantined Upi Rows",
+          "type": "integer"
+        },
+        "quarantined_bank_rows": {
+          "default": 0,
+          "title": "Quarantined Bank Rows",
+          "type": "integer"
+        },
+        "sla_breach_count": {
+          "default": 0,
+          "title": "Sla Breach Count",
+          "type": "integer"
+        },
+        "avg_settlement_lag_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Avg Settlement Lag Hours"
+        },
+        "p95_settlement_lag_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P95 Settlement Lag Hours"
+        },
+        "processing_ms": {
+          "default": 0.0,
+          "title": "Processing Ms",
+          "type": "number"
+        },
+        "rows_per_sec": {
+          "default": 0.0,
+          "title": "Rows Per Sec",
+          "type": "number"
+        }
+      },
+      "required": [
+        "upi_rows",
+        "bank_rows",
+        "clean_matches",
+        "findings_count",
+        "gross_spend",
+        "total_refunds",
+        "net_spend"
+      ],
+      "title": "ReconciliationSummarySchema",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "batch_id": {
+      "title": "Batch Id",
+      "type": "string"
+    },
+    "batch_label": {
+      "default": "",
+      "title": "Batch Label",
+      "type": "string"
+    },
+    "summary": {
+      "$ref": "#/$defs/ReconciliationSummarySchema"
+    },
+    "monthly_totals": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Monthly Totals",
+      "type": "object"
+    },
+    "category_totals": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Category Totals",
+      "type": "object"
+    },
+    "anomaly_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Anomaly Counts",
+      "type": "object"
+    },
+    "stage_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Stage Counts",
+      "type": "object"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/FindingSchema"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "match_links": {
+      "items": {
+        "$ref": "#/$defs/MatchLinkSchema"
+      },
+      "title": "Match Links",
+      "type": "array"
+    },
+    "quality_upi": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/QualityScorecardSchema"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "quality_bank": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/QualityScorecardSchema"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "batch_id",
+    "summary",
+    "monthly_totals",
+    "category_totals",
+    "anomaly_counts",
+    "findings"
+  ],
+  "title": "ReconciliationReportSchema",
+  "type": "object"
+}

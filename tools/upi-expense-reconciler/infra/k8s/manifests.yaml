@@ -1,0 +1,163 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: fintech-reconciler
+  labels:
+    app.kubernetes.io/part-of: upi-expense-reconciler
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: upi-reconciler-config
+  namespace: fintech-reconciler
+data:
+  SERVICE_NAME: "upi-expense-reconciler"
+  APP_ENV: "production"
+  LOG_FORMAT: "json"
+  LOG_LEVEL: "INFO"
+  PORT: "8001"
+  ARTIFACTS_DIR: "/app/artifacts"
+  ROUNDING_TOLERANCE_INR: "0.05"
+  DUPLICATE_WINDOW_MINUTES: "30"
+  SETTLEMENT_SLA_HOURS: "48.0"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: upi-reconciler-api
+  namespace: fintech-reconciler
+  labels:
+    app: upi-reconciler-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: upi-reconciler-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: upi-reconciler-api
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "8001"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
+      containers:
+        - name: api
+          image: ghcr.io/tanzeelsk07/upi-expense-reconciler:3.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8001
+          envFrom:
+            - configMapRef:
+                name: upi-reconciler-config
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 1000m
+              memory: 1Gi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          volumeMounts:
+            - name: artifacts-vol
+              mountPath: /app/artifacts
+            - name: tmp-vol
+              mountPath: /tmp
+      volumes:
+        - name: artifacts-vol
+          emptyDir: {}
+        - name: tmp-vol
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: upi-reconciler-api
+  namespace: fintech-reconciler
+spec:
+  selector:
+    app: upi-reconciler-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: upi-reconciler-hpa
+  namespace: fintech-reconciler
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: upi-reconciler-api
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: upi-reconciler-pdb
+  namespace: fintech-reconciler
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: upi-reconciler-api
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: upi-reconciler-netpol
+  namespace: fintech-reconciler
+spec:
+  podSelector:
+    matchLabels:
+      app: upi-reconciler-api
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8001
+  egress:
+    - ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 443

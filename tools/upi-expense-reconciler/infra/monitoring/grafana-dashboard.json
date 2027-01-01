@@ -1,0 +1,52 @@
+{
+  "title": "UPI Expense & Settlement Reconciler — Operations",
+  "uid": "upi-reconciler-ops-v3",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "tags": ["fintech", "upi", "reconciliation", "fastapi"],
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "HTTP Request Rate (req/s)",
+      "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "sum(rate(upi_http_requests_total[5m]))"}]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Batches Processed",
+      "gridPos": {"x": 6, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "upi_reconciliation_batches_total"}]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Rows Processed",
+      "gridPos": {"x": 12, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "upi_rows_processed_total"}]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Quarantined Rows",
+      "gridPos": {"x": 18, "y": 0, "w": 6, "h": 4},
+      "targets": [{"expr": "upi_rows_quarantined_total"}]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Anomalies Detected by Reason Code",
+      "gridPos": {"x": 0, "y": 4, "w": 12, "h": 8},
+      "targets": [{"expr": "sum by (code) (rate(upi_anomalies_detected_total[5m]))", "legendFormat": "{{code}}"}]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Average Request Latency by Route (s)",
+      "gridPos": {"x": 12, "y": 4, "w": 12, "h": 8},
+      "targets": [{"expr": "sum by (route) (rate(upi_http_request_duration_seconds_sum[5m])) / clamp_min(sum by (route) (rate(upi_http_request_duration_seconds_count[5m])), 0.001)", "legendFormat": "{{route}}"}]
+    }
+  ]
+}
