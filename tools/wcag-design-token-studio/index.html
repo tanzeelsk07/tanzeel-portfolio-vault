@@ -1,144 +1,401 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WCAG 2.2 Design Token &amp; CVD Studio | Shaikh Tanzeel Hussain</title>
-<meta name="description" content="Editable design-token palette studio with N×N WCAG 2.2 contrast matrix, live CVD colorblindness simulation, and CSS/Tailwind v4/W3C JSON exports.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#06090e;--slate:#0c131d;--panel:#111a27;--code:#070b11;--ink:#f6f1e7;--muted:#a8b2c2;--brass:#e8b86d;--cyan:#5ce1e6;--ok:#5dd39e;--warn:#f2c14e;--err:#ff6b6b;--line:rgba(168,178,194,.16);--bline:rgba(232,184,109,.35);--fd:'Cinzel',Georgia,serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.5}
-a{color:var(--brass);text-decoration:none}
-.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:rgba(6,9,14,.92);border-bottom:1px solid var(--bline)}
-.brand{font-family:var(--fd);font-size:1.05rem}.badge{font-family:var(--fm);font-size:.68rem;padding:3px 8px;border:1px solid var(--bline);color:var(--brass);border-radius:2px}
-.btn{padding:7px 13px;font-family:var(--fm);font-size:.75rem;border:1px solid var(--line);background:var(--slate);color:var(--ink);border-radius:2px;cursor:pointer}
-.btn:hover,.btn.act{border-color:var(--brass);color:var(--brass)}.btn-p{background:linear-gradient(180deg,#f0c476,#c99746);color:#06090e;border-color:var(--brass);font-weight:600}
-main{width:min(1280px,calc(100% - 32px));margin:24px auto 48px}
-h1{font-family:var(--fd);margin:0 0 6px;font-size:clamp(1.5rem,2.6vw,2.1rem)}.sub{color:var(--muted);margin:0 0 18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:16px}
-.card h2{font-family:var(--fd);font-size:.96rem;color:var(--brass);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.tok-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px}
-.tok{background:var(--slate);border:1px solid var(--line);padding:10px;border-radius:2px;display:flex;flex-direction:column;gap:6px;font-family:var(--fm);font-size:.74rem}
-.tok input[type=color]{width:100%;height:32px;border:0;background:none;cursor:pointer}
-.tok input[type=text]{background:var(--code);color:var(--ink);border:1px solid var(--line);padding:4px 6px;font-family:var(--fm);font-size:.74rem}
-.mx{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-family:var(--fm);font-size:.7rem}
-th,td{border:1px solid var(--line);padding:6px;text-align:center}
-textarea{width:100%;min-height:160px;background:var(--code);color:#e4ebf4;border:1px solid var(--line);padding:10px;font-family:var(--fm);font-size:.74rem}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="WCAG 2.1, APCA Lc, OKLCH auto-remediation, Brettel/Vienot CVD simulator, UX accessibility validator, and W3C DTCG multi-target exporter.">
+  <title>WCAG Design Token Studio — Color Science &amp; Accessibility Workbench</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("token-studio-scheme");
+        if (saved === "light" || saved === "dark") {
+          document.querySelector('meta[name="color-scheme"]').setAttribute("content", saved);
+        }
+      } catch (_err) {
+        // Ignore storage errors in restricted browsing contexts.
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/styles/tokens.css">
+  <link rel="stylesheet" href="web/styles/layout.css">
+  <link rel="stylesheet" href="web/styles/components.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <filter id="cvd-d"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0 0.7 0.3 0 0 0 0 0.3 0.7 0 0 0 0 0 1 0"/></filter>
-  <filter id="cvd-p"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0.242 0.758 0 0 0 0 0 1 0"/></filter>
-  <filter id="cvd-t"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0 0 0.433 0.567 0 0 0 0.475 0.525 0 0 0 0 0 1 0"/></filter>
-  <filter id="cvd-a"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0"/></filter>
-</defs></svg>
-<header class="top">
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="brand">WCAG 2.2 DESIGN TOKEN STUDIO</span><span class="badge">PYTHON CLI + LIVE WEB APP</span></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <a class="btn" href="https://github.com/tanzeelsk07/tanzeel-portfolio-vault">← Portfolio Vault</a>
-    <a class="btn" href="https://github.com/tanzeelsk07/wcag-design-token-studio">GitHub Source (wcag_audit.py)</a>
-  </div>
-</header>
-<main>
-  <h1>Design Token Contrast Matrix &amp; CVD Accessibility Studio</h1>
-  <p class="sub">Edit color tokens live, audit every foreground/background pair with exact WCAG 2.2 luminance math, test colorblindness filters, and export ready-to-paste CSS, Tailwind v4, or W3C Design Tokens JSON.</p>
+  <a class="skip-link" href="#main-content">Skip to studio workspace</a>
 
-  <section class="card">
-    <h2>1. Palette Tokens
-      <span class="row" style="margin:0">
-        <button class="btn" id="pre-obs" type="button">Obsidian &amp; Brass</button>
-        <button class="btn" id="pre-ed" type="button">Light Editorial</button>
-        <button class="btn" id="pre-hc" type="button">High-Contrast Term</button>
-      </span>
-    </h2>
-    <div class="tok-grid" id="tok-grid"></div>
-  </section>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">TS</div>
+      <div>
+        <h1 class="brand-title">WCAG Design Token Studio</h1>
+        <p class="brand-subtitle">Color Science · APCA Lc · OKLCH Remediation · CVD · W3C DTCG</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <label class="inline-field" for="preset-select">
+        <span>Preset</span>
+        <select id="preset-select" aria-label="Load token preset"></select>
+      </label>
+      <label class="inline-field api-field" for="api-base">
+        <span>API</span>
+        <input id="api-base" type="url" placeholder="Offline (local engine)" aria-label="Optional FastAPI base URL">
+      </label>
+      <button id="api-connect-btn" class="btn btn-ghost" type="button">Check API</button>
+      <span id="engine-status" class="status-pill" data-mode="local">Local Engine</span>
+      <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Toggle color theme" title="Toggle light or dark theme">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
 
-  <section class="card">
-    <h2>2. Live Pairwise WCAG 2.2 Contrast Matrix (AAA ≥ 7.0 · AA ≥ 4.5 · AA-L ≥ 3.0)</h2>
-    <div class="mx" id="matrix"></div>
-  </section>
+  <nav class="tab-bar" role="tablist" aria-label="Studio modules">
+    <button class="tab-btn" role="tab" id="tab-matrix" aria-selected="true" aria-controls="panel-matrix" data-tab="matrix">Contrast Matrix</button>
+    <button class="tab-btn" role="tab" id="tab-remediate" aria-selected="false" aria-controls="panel-remediate" data-tab="remediate">OKLCH Remediator</button>
+    <button class="tab-btn" role="tab" id="tab-cvd" aria-selected="false" aria-controls="panel-cvd" data-tab="cvd">CVD Vision Lab</button>
+    <button class="tab-btn" role="tab" id="tab-gallery" aria-selected="false" aria-controls="panel-gallery" data-tab="gallery">Component Gallery</button>
+    <button class="tab-btn" role="tab" id="tab-export" aria-selected="false" aria-controls="panel-export" data-tab="export">DTCG Exporter</button>
+  </nav>
 
-  <section class="card">
-    <h2>3. Live Component &amp; Colorblindness (CVD) Preview
-      <span class="row" style="margin:0" id="cvd-bar">
-        <button class="btn act" data-f="none" type="button">Normal</button>
-        <button class="btn" data-f="url(#cvd-d)" type="button">Deuteranopia</button>
-        <button class="btn" data-f="url(#cvd-p)" type="button">Protanopia</button>
-        <button class="btn" data-f="url(#cvd-t)" type="button">Tritanopia</button>
-        <button class="btn" data-f="url(#cvd-a)" type="button">Achromatopsia</button>
-      </span>
-    </h2>
-    <div id="preview" style="padding:20px;border:1px solid var(--line);border-radius:3px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"></div>
-  </section>
+  <main id="main-content" class="workspace">
+    <section class="summary-strip" aria-label="Active palette metrics">
+      <div class="kpi-card">
+        <span class="kpi-label">Tokens</span>
+        <strong id="kpi-tokens" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Pairs Audited</span>
+        <strong id="kpi-pairs" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">WCAG AA (≥4.5:1)</span>
+        <strong id="kpi-aa" class="kpi-value">0%</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">WCAG AAA (≥7:1)</span>
+        <strong id="kpi-aaa" class="kpi-value">0%</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">APCA Readable (≥Lc60)</span>
+        <strong id="kpi-apca" class="kpi-value">0%</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">CVD Separation</span>
+        <strong id="kpi-cvd" class="kpi-value">0%</strong>
+      </div>
+    </section>
 
-  <section class="card">
-    <h2>4. Export Tokens
-      <span class="row" style="margin:0">
-        <button class="btn act" data-ex="css" type="button">CSS :root</button>
-        <button class="btn" data-ex="tw" type="button">Tailwind v4 @theme</button>
-        <button class="btn" data-ex="w3c" type="button">W3C Tokens JSON</button>
-        <button class="btn btn-p" id="copy-ex" type="button">Copy Export</button>
-      </span>
-    </h2>
-    <textarea id="export-out" readonly></textarea>
-  </section>
-</main>
-<script>
-const PRESETS = {
-  obs: {abyss:'#06090e',slate:'#0c131d',ivory:'#f6f1e7',brass:'#e8b86d',ember:'#ff6b35',cyan:'#5ce1e6'},
-  ed: {paper:'#faf8f4',card:'#ffffff',ink:'#14181f',accent:'#8b5e1a',danger:'#b42318',info:'#0f5b78'},
-  hc: {bg:'#000000',surface:'#111111',text:'#ffffff',gold:'#ffd60a',ok:'#30d158',cyan:'#64d2ff'}
-};
-let tokens = {...PRESETS.obs}, expFmt = 'css';
-function lum(hex){
-  const m = hex.replace('#','').match(/^([0-9a-f]{6})$/i); if(!m) return 0;
-  const rgb = [0,2,4].map(i => { const v = parseInt(m[1].slice(i,i+2),16)/255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); });
-  return 0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2];
-}
-const ratio = (a,b) => { const x=lum(a), y=lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
-const grade = r => r>=7?'AAA':r>=4.5?'AA':r>=3?'AA-L':'FAIL';
-function render(){
-  const g = document.getElementById('tok-grid');
-  g.innerHTML = Object.entries(tokens).map(([k,v]) => `<div class="tok"><label>${k}</label><input type="color" data-ck="${k}" value="${v}"><input type="text" data-tk="${k}" value="${v}"></div>`).join('');
-  g.querySelectorAll('[data-ck]').forEach(el => el.oninput = () => { tokens[el.dataset.ck]=el.value; renderAll(); });
-  g.querySelectorAll('[data-tk]').forEach(el => el.oninput = () => { if(/^#[0-9a-f]{6}$/i.test(el.value)){ tokens[el.dataset.tk]=el.value; renderAll(); } });
-  renderAll();
-}
-function renderAll(){
-  const ks = Object.keys(tokens);
-  let html = '<table><thead><tr><th>FG \\ BG</th>' + ks.map(k => `<th>${k}</th>`).join('') + '</tr></thead><tbody>';
-  ks.forEach(fg => {
-    html += `<tr><th>${fg}</th>` + ks.map(bg => {
-      if(fg===bg) return '<td style="opacity:.3">—</td>';
-      const r = ratio(tokens[fg], tokens[bg]), gr = grade(r);
-      return `<td style="background:${tokens[bg]};color:${tokens[fg]}"><strong>${r.toFixed(1)}</strong><br>${gr}</td>`;
-    }).join('') + '</tr>';
-  });
-  document.getElementById('matrix').innerHTML = html + '</tbody></table>';
-  const [b0,b1,t0,a0,a1,a2] = Object.values(tokens);
-  const pv = document.getElementById('preview');
-  pv.style.background = b0; pv.style.color = t0;
-  pv.innerHTML = `<div style="background:${b1};padding:14px 18px;border:1px solid ${a0};border-radius:3px"><strong style="color:${a0}">◆ Featured Card</strong><p style="margin:6px 0;color:${t0}">Live token typography preview on surface.</p><span style="background:${a0};color:${b0};padding:5px 10px;font-weight:600;border-radius:2px">Primary Action</span></div><div style="border-left:3px solid ${a1};padding:8px 12px;background:${b1};color:${t0}">▲ Status Warning / Accent</div><div style="border-left:3px solid ${a2};padding:8px 12px;background:${b1};color:${t0}">● Informational Cue</div>`;
-  const entries = Object.entries(tokens);
-  document.getElementById('export-out').value = expFmt==='css'
-    ? `:root {\n${entries.map(([k,v])=>`  --color-${k}: ${v};`).join('\n')}\n}`
-    : expFmt==='tw'
-    ? `@theme {\n${entries.map(([k,v])=>`  --color-${k}: ${v};`).join('\n')}\n}`
-    : JSON.stringify(Object.fromEntries(entries.map(([k,v])=>[k,{$value:v,$type:'color'}])), null, 2);
-}
-document.getElementById('pre-obs').onclick=()=>{tokens={...PRESETS.obs};render();};
-document.getElementById('pre-ed').onclick=()=>{tokens={...PRESETS.ed};render();};
-document.getElementById('pre-hc').onclick=()=>{tokens={...PRESETS.hc};render();};
-document.querySelectorAll('#cvd-bar .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cvd-bar .btn').forEach(x=>x.classList.toggle('act',x===b));document.getElementById('preview').style.filter=b.dataset.f;});
-document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{expFmt=b.dataset.ex;document.querySelectorAll('[data-ex]').forEach(x=>x.classList.toggle('act',x===b));renderAll();});
-document.getElementById('copy-ex').onclick=()=>navigator.clipboard?.writeText(document.getElementById('export-out').value);
-render();
-</script>
+    <section id="panel-matrix" class="tab-panel" role="tabpanel" aria-labelledby="tab-matrix">
+      <div class="split-grid">
+        <aside class="pane">
+          <div class="pane-head">
+            <h2>Active Token Palette</h2>
+            <button id="add-token-btn" class="btn btn-sm" type="button">+ Add Token</button>
+          </div>
+          <div id="token-editor-list" class="token-list"></div>
+          <p class="hint">Shortcuts: <code>1–5</code> switch modules · <code>T</code> toggle theme · edits recalculate WCAG, APCA, CVD, and exports live.</p>
+        </aside>
+        <div class="pane">
+          <div class="pane-head">
+            <h2>WCAG 2.1 &amp; APCA Contrast Matrix</h2>
+            <div class="filter-row">
+              <label class="inline-field" for="matrix-filter">
+                <span>Filter</span>
+                <select id="matrix-filter">
+                  <option value="all">All Pairs</option>
+                  <option value="fail">Below AA (&lt;4.5:1)</option>
+                  <option value="aa">AA Pass (≥4.5:1)</option>
+                  <option value="aaa">AAA Pass (≥7.0:1)</option>
+                </select>
+              </label>
+              <button id="autofix-all-btn" class="btn btn-primary btn-sm" type="button">Fix Failing (Dark/Light)</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Sample</th>
+                  <th>Pair (FG / BG)</th>
+                  <th>WCAG</th>
+                  <th>APCA Lc</th>
+                  <th>Grade</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-remediate" class="tab-panel" role="tabpanel" aria-labelledby="tab-remediate" hidden>
+      <div class="split-grid">
+        <aside class="pane">
+          <div class="pane-head">
+            <h2>OKLCH Perceptual Auto-Remediation</h2>
+          </div>
+          <div class="form-grid">
+            <label class="field">
+              <span>Foreground Color</span>
+              <div class="color-combo">
+                <input id="rem-fg-picker" type="color" value="#7a6445" aria-label="Foreground color picker">
+                <input id="rem-fg-hex" type="text" value="#7a6445" spellcheck="false" maxlength="7">
+              </div>
+            </label>
+            <label class="field">
+              <span>Background Color</span>
+              <div class="color-combo">
+                <input id="rem-bg-picker" type="color" value="#0c131d" aria-label="Background color picker">
+                <input id="rem-bg-hex" type="text" value="#0c131d" spellcheck="false" maxlength="7">
+              </div>
+            </label>
+            <label class="field">
+              <span>Target WCAG Ratio: <strong id="rem-wcag-val">4.5:1</strong></span>
+              <input id="rem-wcag" type="range" min="3.0" max="12.0" step="0.5" value="4.5">
+            </label>
+            <label class="field">
+              <span>Target |APCA Lc|: <strong id="rem-apca-val">60</strong></span>
+              <input id="rem-apca" type="range" min="0" max="100" step="5" value="60">
+            </label>
+            <label class="checkbox-field">
+              <input id="rem-lock-chroma" type="checkbox">
+              <span>Strict chroma lock (forbid chroma relaxation on gamut limits)</span>
+            </label>
+            <button id="rem-run-btn" class="btn btn-primary" type="button">Run OKLCH Binary Search</button>
+          </div>
+        </aside>
+        <div class="pane">
+          <div class="pane-head">
+            <h2>Before / After Verification</h2>
+            <span id="rem-strategy-badge" class="badge">Ready</span>
+          </div>
+          <div class="compare-grid">
+            <div id="rem-before-card" class="specimen-card">
+              <span class="specimen-tag">BEFORE</span>
+              <h3>Readable heading specimen</h3>
+              <p>Primary body copy tested against the target background surface for legibility and halo resistance.</p>
+              <code id="rem-before-meta"></code>
+            </div>
+            <div id="rem-after-card" class="specimen-card">
+              <span class="specimen-tag">AFTER (OKLCH)</span>
+              <h3>Readable heading specimen</h3>
+              <p>Primary body copy tested against the target background surface for legibility and halo resistance.</p>
+              <code id="rem-after-meta"></code>
+            </div>
+          </div>
+          <div class="metrics-grid" id="rem-metrics"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-cvd" class="tab-panel" role="tabpanel" aria-labelledby="tab-cvd" hidden>
+      <div class="pane">
+        <div class="pane-head">
+          <h2>Brettel / Viénot Color-Vision Deficiency Lab</h2>
+          <div class="segmented" role="group" aria-label="CVD vision mode">
+            <button class="seg-btn active" type="button" data-cvd="normal">Normal</button>
+            <button class="seg-btn" type="button" data-cvd="protanopia">Protanopia</button>
+            <button class="seg-btn" type="button" data-cvd="deuteranopia">Deuteranopia</button>
+            <button class="seg-btn" type="button" data-cvd="tritanopia">Tritanopia</button>
+            <button class="seg-btn" type="button" data-cvd="achromatopsia">Achromatopsia</button>
+          </div>
+        </div>
+        <div id="cvd-swatches" class="swatch-grid"></div>
+        <div class="subhead-row">
+          <h3>Pairwise OKLab ΔE Collisions (&lt; 0.08)</h3>
+          <span id="cvd-summary" class="mono muted"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>Token A</th>
+                <th>Token B</th>
+                <th>Simulated Pair</th>
+                <th>OKLab ΔE</th>
+              </tr>
+            </thead>
+            <tbody id="cvd-collisions-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-gallery" class="tab-panel" role="tabpanel" aria-labelledby="tab-gallery" hidden>
+      <div class="pane">
+        <div class="pane-head">
+          <h2>Accessible Component Gallery &amp; UX Validator</h2>
+          <div class="filter-row">
+            <label class="inline-field" for="gallery-cvd-select">
+              <span>Vision Preview</span>
+              <select id="gallery-cvd-select">
+                <option value="normal">Normal</option>
+                <option value="protanopia">Protanopia</option>
+                <option value="deuteranopia">Deuteranopia</option>
+                <option value="tritanopia">Tritanopia</option>
+                <option value="achromatopsia">Achromatopsia</option>
+              </select>
+            </label>
+            <button id="run-ux-audit-btn" class="btn btn-primary btn-sm" type="button">Validate Gallery Specs</button>
+          </div>
+        </div>
+
+        <div id="gallery-stage" class="gallery-grid">
+          <article class="comp-card">
+            <div class="comp-meta"><span>01 · Combat HUD</span><code>48px target · ≥3:1 ring</code></div>
+            <div class="boss-hud">
+              <div class="boss-header">
+                <strong class="boss-name">Obsidian Sentinel · Phase II</strong>
+                <span class="mono">64% HP</span>
+              </div>
+              <div class="meter-track" role="progressbar" aria-label="Boss health" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+                <div class="meter-fill boss-hp"></div>
+              </div>
+              <div class="hud-slots">
+                <button class="hud-slot" type="button" aria-label="Ability 1 ready">Q</button>
+                <button class="hud-slot" type="button" aria-label="Ability 2 ready">E</button>
+                <button class="hud-slot hud-cooldown" type="button" aria-label="Ability 3 cooling down">R</button>
+                <button class="hud-slot hud-alert" type="button" aria-label="Ultimate charged">F</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="comp-card">
+            <div class="comp-meta"><span>02 · Diegetic Error Modal</span><code>aria-labelledby · Escape exit</code></div>
+            <div class="error-modal-sim" role="region" aria-labelledby="err-sim-title">
+              <h3 id="err-sim-title">Settlement sync timed out</h3>
+              <p>Batch <code>INV-2027-04</code> is queued safely. No duplicate charge occurred. Retry now or inspect the receipt log.</p>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-sm" type="button">Retry Sync</button>
+                <button class="btn btn-ghost btn-sm" type="button">View Diagnostics</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="comp-card">
+            <div class="comp-meta"><span>03 · Radial Ability Wheel</span><code>Keyboard arrows · ARIA labels</code></div>
+            <div class="radial-wrap">
+              <svg class="radial-svg" viewBox="0 0 180 180" role="group" aria-label="Radial ability selector">
+                <circle cx="90" cy="90" r="76" class="radial-ring" />
+                <g class="radial-node" tabindex="0" role="button" aria-label="North slot: Shield Ward">
+                  <circle cx="90" cy="34" r="22" class="radial-dot dot-cyan" />
+                  <text x="90" y="38" text-anchor="middle" class="radial-txt">W</text>
+                </g>
+                <g class="radial-node" tabindex="0" role="button" aria-label="East slot: Ember Slash">
+                  <circle cx="146" cy="90" r="22" class="radial-dot dot-ember" />
+                  <text x="146" y="94" text-anchor="middle" class="radial-txt">E</text>
+                </g>
+                <g class="radial-node" tabindex="0" role="button" aria-label="South slot: Repair Kit">
+                  <circle cx="90" cy="146" r="22" class="radial-dot dot-brass" />
+                  <text x="90" y="150" text-anchor="middle" class="radial-txt">S</text>
+                </g>
+                <g class="radial-node" tabindex="0" role="button" aria-label="West slot: Blink Step">
+                  <circle cx="34" cy="90" r="22" class="radial-dot dot-safe" />
+                  <text x="34" y="94" text-anchor="middle" class="radial-txt">A</text>
+                </g>
+                <circle cx="90" cy="90" r="20" class="radial-center" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="comp-card">
+            <div class="comp-meta"><span>04 · Gamepad Focus Menu</span><code>2px outline · tabindex=0</code></div>
+            <div class="focus-menu" role="menu" aria-label="Audio and accessibility settings">
+              <button class="menu-item" role="menuitem" type="button">Subtitles &amp; Background Opacity</button>
+              <button class="menu-item" role="menuitem" type="button">Colorblind Palette Profile</button>
+              <button class="menu-item" role="menuitem" type="button">Reduced Motion (&lt; 3 Hz)</button>
+              <button class="menu-item" role="menuitem" type="button">Controller Deadzone &amp; Aim Assist</button>
+            </div>
+          </article>
+
+          <article class="comp-card comp-wide">
+            <div class="comp-meta"><span>05 · Refund Status Timeline</span><code>WCAG AA states · Clear timestamps</code></div>
+            <ol class="timeline">
+              <li class="tl-step tl-done">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div><strong>Request received</strong><span class="mono">10:02 IST · Order #84920</span></div>
+              </li>
+              <li class="tl-step tl-done">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div><strong>Bank reversal approved</strong><span class="mono">10:14 IST · RRN 7001928410</span></div>
+              </li>
+              <li class="tl-step tl-active">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div><strong>UPI credit settling</strong><span class="mono">ETA within 2 business days</span></div>
+              </li>
+              <li class="tl-step tl-pending">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <div><strong>Confirmation receipt sent</strong><span class="mono">Pending settlement</span></div>
+              </li>
+            </ol>
+          </article>
+        </div>
+
+        <div id="ux-audit-output" class="audit-output" hidden></div>
+      </div>
+    </section>
+
+    <section id="panel-export" class="tab-panel" role="tabpanel" aria-labelledby="tab-export" hidden>
+      <div class="split-grid">
+        <div class="pane">
+          <div class="pane-head">
+            <h2>W3C DTCG Input (JSON)</h2>
+            <button id="parse-dtcg-btn" class="btn btn-sm" type="button">Parse &amp; Export</button>
+          </div>
+          <textarea id="dtcg-input" class="code-area" spellcheck="false" aria-label="W3C DTCG token JSON input"></textarea>
+          <p id="dtcg-error" class="error-banner" role="alert" hidden></p>
+        </div>
+        <div class="pane">
+          <div class="pane-head">
+            <h2>Target Output</h2>
+            <div class="filter-row">
+              <label class="inline-field" for="export-format">
+                <span>Format</span>
+                <select id="export-format">
+                  <option value="css">CSS Custom Properties (light-dark)</option>
+                  <option value="tailwind">Tailwind v4 @theme</option>
+                  <option value="tailwind_json">Tailwind JSON</option>
+                  <option value="scss">SCSS Variables</option>
+                  <option value="w3c">W3C DTCG</option>
+                  <option value="figma">Figma Variables JSON</option>
+                  <option value="unreal_json">Unreal Slate/UMG JSON</option>
+                  <option value="unreal_ini">Unreal Slate/UMG INI</option>
+                  <option value="android_xml">Android colors.xml</option>
+                </select>
+              </label>
+              <button id="copy-export-btn" class="btn btn-sm" type="button">Copy</button>
+              <button id="download-export-btn" class="btn btn-primary btn-sm" type="button">Download</button>
+            </div>
+          </div>
+          <pre class="code-out"><code id="export-output"></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>WCAG Design Token Studio v3.0.0 · sRGB / OKLab / OKLCH · WCAG 2.1 · APCA-W3 0.0.98G · Viénot 1999 CVD</span>
+    <span class="mono">Offline-ready + FastAPI :8004</span>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="cvd-protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+      <filter id="cvd-deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.700 0.300 0 0 0  0 0.300 0.700 0 0  0 0 0 1 0"/></filter>
+      <filter id="cvd-tritanopia"><feColorMatrix type="matrix" values="0.950 0.050 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+      <filter id="cvd-achromatopsia"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/></filter>
+    </defs>
+  </svg>
+
+  <script src="web/js/demo-data.js"></script>
+  <script src="web/js/local-studio.js"></script>
+  <script src="web/js/app.js"></script>
 </body>
 </html>

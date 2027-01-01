@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "ContrastPairResult": {
+      "additionalProperties": false,
+      "properties": {
+        "fg": {
+          "title": "Fg",
+          "type": "string"
+        },
+        "fg_hex": {
+          "title": "Fg Hex",
+          "type": "string"
+        },
+        "bg": {
+          "title": "Bg",
+          "type": "string"
+        },
+        "bg_hex": {
+          "title": "Bg Hex",
+          "type": "string"
+        },
+        "wcag_ratio": {
+          "title": "Wcag Ratio",
+          "type": "number"
+        },
+        "wcag_grade": {
+          "title": "Wcag Grade",
+          "type": "string"
+        },
+        "passes_aa": {
+          "title": "Passes Aa",
+          "type": "boolean"
+        },
+        "passes_aaa": {
+          "title": "Passes Aaa",
+          "type": "boolean"
+        },
+        "passes_ui_non_text": {
+          "title": "Passes Ui Non Text",
+          "type": "boolean"
+        },
+        "apca_lc": {
+          "title": "Apca Lc",
+          "type": "number"
+        },
+        "apca_grade": {
+          "title": "Apca Grade",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fg",
+        "fg_hex",
+        "bg",
+        "bg_hex",
+        "wcag_ratio",
+        "wcag_grade",
+        "passes_aa",
+        "passes_aaa",
+        "passes_ui_non_text",
+        "apca_lc",
+        "apca_grade"
+      ],
+      "title": "ContrastPairResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "total_pairs": {
+      "title": "Total Pairs",
+      "type": "integer"
+    },
+    "passing_pairs": {
+      "title": "Passing Pairs",
+      "type": "integer"
+    },
+    "aaa_pairs": {
+      "title": "Aaa Pairs",
+      "type": "integer"
+    },
+    "apca_readable_pairs": {
+      "title": "Apca Readable Pairs",
+      "type": "integer"
+    },
+    "min_ratio": {
+      "title": "Min Ratio",
+      "type": "number"
+    },
+    "pairs": {
+      "items": {
+        "$ref": "#/$defs/ContrastPairResult"
+      },
+      "title": "Pairs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "total_pairs",
+    "passing_pairs",
+    "aaa_pairs",
+    "apca_readable_pairs",
+    "min_ratio",
+    "pairs"
+  ],
+  "title": "PaletteAuditResponse",
+  "type": "object"
+}

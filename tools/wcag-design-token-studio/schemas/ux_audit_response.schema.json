@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "UxFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check",
+        "severity",
+        "target",
+        "message"
+      ],
+      "title": "UxFinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "failures": {
+      "title": "Failures",
+      "type": "integer"
+    },
+    "warnings": {
+      "title": "Warnings",
+      "type": "integer"
+    },
+    "focus_ring_ratio": {
+      "title": "Focus Ring Ratio",
+      "type": "number"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/UxFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "passed",
+    "failures",
+    "warnings",
+    "focus_ring_ratio",
+    "findings"
+  ],
+  "title": "UxAuditResponse",
+  "type": "object"
+}

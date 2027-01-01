@@ -1,0 +1,6 @@
+apiVersion: v2
+name: token-studio
+description: Helm chart for wcag-design-token-studio FastAPI service
+type: application
+version: 3.0.0
+appVersion: "3.0.0"

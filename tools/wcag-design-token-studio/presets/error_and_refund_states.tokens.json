@@ -1,0 +1,18 @@
+{
+  "$description": "Accessible state tokens for diegetic error modals and payment/refund timelines.",
+  "modal": {
+    "surface": { "$value": "#101722", "$type": "color" },
+    "headline": { "$value": "#f8fafc", "$type": "color" },
+    "body": { "$value": "#cbd5e1", "$type": "color" },
+    "error-accent": { "$value": "#f87171", "$type": "color" },
+    "cta-bg": { "$value": "#0f5fa6", "$type": "color" },
+    "cta-fg": { "$value": "#ffffff", "$type": "color" }
+  },
+  "timeline": {
+    "initiated": { "$value": "#58a6ff", "$type": "color" },
+    "reviewing": { "$value": "#f0b44c", "$type": "color" },
+    "settled": { "$value": "#3fb980", "$type": "color" },
+    "failed": { "$value": "#f27474", "$type": "color" },
+    "track": { "$value": "#273549", "$type": "color" }
+  }
+}

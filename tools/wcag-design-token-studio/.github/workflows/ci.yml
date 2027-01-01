@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: pip install -e ".[dev,scale]"
+      - name: Lint with ruff
+        run: ruff check src tests scripts locustfile.py wcag_audit.py
+      - name: Type-check with mypy --strict
+        run: mypy --strict src/token_studio
+      - name: Test with branch coverage (>=90%)
+        run: pytest --cov=src/token_studio --cov-branch --cov-fail-under=90 tests
+      - name: Check JavaScript syntax
+        run: |
+          for f in web/js/*.js; do node --check "$f"; done
+      - name: Verify benchmarks
+        run: python scripts/run_benchmark.py

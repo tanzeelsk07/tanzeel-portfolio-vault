@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "tokens": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "minProperties": 2,
+      "title": "Tokens",
+      "type": "object"
+    },
+    "min_ratio": {
+      "default": 4.5,
+      "maximum": 21.0,
+      "minimum": 1.0,
+      "title": "Min Ratio",
+      "type": "number"
+    }
+  },
+  "required": [
+    "tokens"
+  ],
+  "title": "PaletteAuditRequest",
+  "type": "object"
+}

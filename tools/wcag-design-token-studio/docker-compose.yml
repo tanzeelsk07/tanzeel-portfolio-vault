@@ -1,0 +1,22 @@
+services:
+  token-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: wcag-design-token-studio:3.0.0
+    container_name: wcag-design-token-studio
+    ports:
+      - "8004:8004"
+    environment:
+      APP_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8004"
+      LOG_LEVEL: INFO
+      LOG_FORMAT: json
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped

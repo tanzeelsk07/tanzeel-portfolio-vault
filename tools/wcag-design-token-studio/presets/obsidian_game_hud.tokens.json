@@ -1,0 +1,29 @@
+{
+  "$description": "High-contrast dark-mode Game HUD, Boss Frame, Relic Rarity, and Command Deck W3C DTCG tokens.",
+  "surface": {
+    "abyss": { "$value": "#06090e", "$type": "color" },
+    "slate": { "$value": "#0c131d", "$type": "color" },
+    "elevated": { "$value": "#131e2d", "$type": "color" }
+  },
+  "text": {
+    "primary": { "$value": "#f6f1e7", "$type": "color" },
+    "muted": { "$value": "#a8b2c2", "$type": "color" }
+  },
+  "accent": {
+    "brass": { "$value": "#e8b86d", "$type": "color" },
+    "ember": { "$value": "#ff7a45", "$type": "color" },
+    "cyan": { "$value": "#5ce1e6", "$type": "color" }
+  },
+  "rarity": {
+    "common": { "$value": "#b4bfcf", "$type": "color" },
+    "rare": { "$value": "#5ca9ff", "$type": "color" },
+    "epic": { "$value": "#e8b86d", "$type": "color" },
+    "legendary": { "$value": "#ff9e44", "$type": "color" }
+  },
+  "hud": {
+    "health-bar": { "$value": "#ef5350", "$type": "color" },
+    "stamina-bar": { "$value": "#39c68a", "$type": "color" },
+    "focus-ring": { "$value": "{accent.cyan}", "$type": "color" },
+    "boss-shield": { "$value": "#ffd166", "$type": "color" }
+  }
+}

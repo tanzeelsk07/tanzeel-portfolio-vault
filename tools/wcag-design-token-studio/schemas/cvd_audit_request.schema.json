@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "tokens": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "minProperties": 2,
+      "title": "Tokens",
+      "type": "object"
+    },
+    "min_delta_e": {
+      "default": 0.08,
+      "maximum": 1.0,
+      "minimum": 0.01,
+      "title": "Min Delta E",
+      "type": "number"
+    }
+  },
+  "required": [
+    "tokens"
+  ],
+  "title": "CvdAuditRequest",
+  "type": "object"
+}

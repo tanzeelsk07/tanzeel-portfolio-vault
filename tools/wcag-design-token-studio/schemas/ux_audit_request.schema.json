@@ -1,0 +1,180 @@
+{
+  "$defs": {
+    "FocusItemSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "tab_index": {
+          "default": 0,
+          "title": "Tab Index",
+          "type": "integer"
+        },
+        "has_aria_label": {
+          "default": true,
+          "title": "Has Aria Label",
+          "type": "boolean"
+        },
+        "traps_focus": {
+          "default": false,
+          "title": "Traps Focus",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "item_id"
+      ],
+      "title": "FocusItemSpec",
+      "type": "object"
+    },
+    "MotionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "effect_id": {
+          "title": "Effect Id",
+          "type": "string"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "flashes_per_sec": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Flashes Per Sec",
+          "type": "number"
+        },
+        "respects_reduced_motion": {
+          "default": true,
+          "title": "Respects Reduced Motion",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "effect_id",
+        "duration_ms"
+      ],
+      "title": "MotionSpec",
+      "type": "object"
+    },
+    "TouchTargetSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "control_id": {
+          "title": "Control Id",
+          "type": "string"
+        },
+        "width_px": {
+          "minimum": 0.0,
+          "title": "Width Px",
+          "type": "number"
+        },
+        "height_px": {
+          "minimum": 0.0,
+          "title": "Height Px",
+          "type": "number"
+        },
+        "platform": {
+          "default": "web",
+          "title": "Platform",
+          "type": "string"
+        }
+      },
+      "required": [
+        "control_id",
+        "width_px",
+        "height_px"
+      ],
+      "title": "TouchTargetSpec",
+      "type": "object"
+    },
+    "TypographySpec": {
+      "additionalProperties": false,
+      "properties": {
+        "base_px": {
+          "default": 16.0,
+          "maximum": 40.0,
+          "minimum": 8.0,
+          "title": "Base Px",
+          "type": "number"
+        },
+        "scale_ratio": {
+          "default": 1.25,
+          "maximum": 2.5,
+          "minimum": 1.0,
+          "title": "Scale Ratio",
+          "type": "number"
+        },
+        "body_line_height": {
+          "default": 1.5,
+          "maximum": 3.0,
+          "minimum": 0.8,
+          "title": "Body Line Height",
+          "type": "number"
+        },
+        "clamp_expression": {
+          "default": "",
+          "title": "Clamp Expression",
+          "type": "string"
+        }
+      },
+      "title": "TypographySpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "focus_ring_fg": {
+      "default": "#5aa7ff",
+      "title": "Focus Ring Fg",
+      "type": "string"
+    },
+    "focus_ring_bg": {
+      "default": "#0a0f16",
+      "title": "Focus Ring Bg",
+      "type": "string"
+    },
+    "focus_outline_px": {
+      "default": 2.0,
+      "title": "Focus Outline Px",
+      "type": "number"
+    },
+    "focus_items": {
+      "items": {
+        "$ref": "#/$defs/FocusItemSpec"
+      },
+      "title": "Focus Items",
+      "type": "array"
+    },
+    "touch_targets": {
+      "items": {
+        "$ref": "#/$defs/TouchTargetSpec"
+      },
+      "title": "Touch Targets",
+      "type": "array"
+    },
+    "typography": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TypographySpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "motions": {
+      "items": {
+        "$ref": "#/$defs/MotionSpec"
+      },
+      "title": "Motions",
+      "type": "array"
+    }
+  },
+  "title": "UxAuditRequest",
+  "type": "object"
+}

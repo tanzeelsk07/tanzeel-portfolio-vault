@@ -1,0 +1,31 @@
+{
+  "title": "WCAG Design Token Studio — Service Telemetry",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "HTTP Requests / sec",
+      "targets": [{ "expr": "sum(rate(token_studio_http_requests_total[1m])) by (route)" }]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Average Request Latency (ms)",
+      "targets": [{ "expr": "1000 * sum(rate(token_studio_http_request_duration_seconds_sum[1m])) / clamp_min(sum(rate(token_studio_http_request_duration_seconds_count[1m])), 1)" }]
+    },
+    {
+      "id": 3,
+      "type": "piechart",
+      "title": "OKLCH Remediation Outcomes",
+      "targets": [{ "expr": "sum(token_studio_remediations_total) by (outcome)" }]
+    },
+    {
+      "id": 4,
+      "type": "barchart",
+      "title": "Token Exports by Format",
+      "targets": [{ "expr": "sum(token_studio_exports_total) by (format)" }]
+    }
+  ]
+}

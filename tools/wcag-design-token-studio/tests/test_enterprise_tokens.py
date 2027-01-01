@@ -1,4 +1,5 @@
 import unittest
+
 from token_studio.engine import contrast_ratio, export_tokens, simulate_cvd, suggest_passing_fg
 
 

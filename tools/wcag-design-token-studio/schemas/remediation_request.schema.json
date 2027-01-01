@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "fg_hex": {
+      "title": "Fg Hex",
+      "type": "string"
+    },
+    "bg_hex": {
+      "title": "Bg Hex",
+      "type": "string"
+    },
+    "target_wcag": {
+      "default": 4.5,
+      "maximum": 21.0,
+      "minimum": 1.0,
+      "title": "Target Wcag",
+      "type": "number"
+    },
+    "target_apca": {
+      "anyOf": [
+        {
+          "maximum": 106.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Apca"
+    },
+    "lock_chroma": {
+      "default": false,
+      "title": "Lock Chroma",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "fg_hex",
+    "bg_hex"
+  ],
+  "title": "RemediationRequest",
+  "type": "object"
+}

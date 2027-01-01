@@ -1,0 +1,13 @@
+{
+  "$description": "Color-vision-deficiency-safe status palette tuned for Protanopia, Deuteranopia, and Tritanopia separation.",
+  "status": {
+    "ok": { "$value": "#0077bb", "$type": "color" },
+    "warn": { "$value": "#ee7733", "$type": "color" },
+    "critical": { "$value": "#cc3311", "$type": "color" },
+    "neutral": { "$value": "#d8dee9", "$type": "color" },
+    "highlight": { "$value": "#33bbee", "$type": "color" }
+  },
+  "surface": {
+    "dark": { "$value": "#0b1017", "$type": "color" }
+  }
+}

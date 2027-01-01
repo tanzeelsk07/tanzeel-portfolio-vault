@@ -1,0 +1,86 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "fg_before": {
+      "title": "Fg Before",
+      "type": "string"
+    },
+    "fg_after": {
+      "title": "Fg After",
+      "type": "string"
+    },
+    "bg_hex": {
+      "title": "Bg Hex",
+      "type": "string"
+    },
+    "target_wcag": {
+      "title": "Target Wcag",
+      "type": "number"
+    },
+    "target_apca": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Apca"
+    },
+    "wcag_before": {
+      "title": "Wcag Before",
+      "type": "number"
+    },
+    "wcag_after": {
+      "title": "Wcag After",
+      "type": "number"
+    },
+    "apca_before": {
+      "title": "Apca Before",
+      "type": "number"
+    },
+    "apca_after": {
+      "title": "Apca After",
+      "type": "number"
+    },
+    "delta_l": {
+      "title": "Delta L",
+      "type": "number"
+    },
+    "delta_c": {
+      "title": "Delta C",
+      "type": "number"
+    },
+    "delta_h": {
+      "title": "Delta H",
+      "type": "number"
+    },
+    "achieved": {
+      "title": "Achieved",
+      "type": "boolean"
+    },
+    "strategy": {
+      "title": "Strategy",
+      "type": "string"
+    }
+  },
+  "required": [
+    "fg_before",
+    "fg_after",
+    "bg_hex",
+    "target_wcag",
+    "wcag_before",
+    "wcag_after",
+    "apca_before",
+    "apca_after",
+    "delta_l",
+    "delta_c",
+    "delta_h",
+    "achieved",
+    "strategy"
+  ],
+  "title": "RemediationResult",
+  "type": "object"
+}

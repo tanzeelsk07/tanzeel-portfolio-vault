@@ -1,0 +1,24 @@
+{
+  "$description": "Precision Editorial dual-polarity web design system tokens in W3C DTCG format.",
+  "surface": {
+    "page-light": { "$value": "#f5f7fa", "$type": "color" },
+    "panel-light": { "$value": "#ffffff", "$type": "color" },
+    "page-dark": { "$value": "#0a0f16", "$type": "color" },
+    "panel-dark": { "$value": "#111924", "$type": "color" }
+  },
+  "ink": {
+    "primary-light": { "$value": "#0f172a", "$type": "color" },
+    "secondary-light": { "$value": "#475569", "$type": "color" },
+    "primary-dark": { "$value": "#edf2f7", "$type": "color" },
+    "secondary-dark": { "$value": "#a7b6cb", "$type": "color" }
+  },
+  "brand": {
+    "cobalt-light": { "$value": "#0f5fa6", "$type": "color" },
+    "cobalt-dark": { "$value": "#60a5fa", "$type": "color" }
+  },
+  "semantic": {
+    "focus": { "$value": "{brand.cobalt-light}", "$type": "color" },
+    "border-light": { "$value": "#cbd5e1", "$type": "color" },
+    "border-dark": { "$value": "#2e3d52", "$type": "color" }
+  }
+}

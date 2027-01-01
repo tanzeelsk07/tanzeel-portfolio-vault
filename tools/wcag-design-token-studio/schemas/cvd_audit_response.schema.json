@@ -1,0 +1,94 @@
+{
+  "$defs": {
+    "CvdCollisionPair": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/CvdMode"
+        },
+        "token_a": {
+          "title": "Token A",
+          "type": "string"
+        },
+        "token_b": {
+          "title": "Token B",
+          "type": "string"
+        },
+        "sim_a": {
+          "title": "Sim A",
+          "type": "string"
+        },
+        "sim_b": {
+          "title": "Sim B",
+          "type": "string"
+        },
+        "delta_e": {
+          "title": "Delta E",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mode",
+        "token_a",
+        "token_b",
+        "sim_a",
+        "sim_b",
+        "delta_e"
+      ],
+      "title": "CvdCollisionPair",
+      "type": "object"
+    },
+    "CvdMode": {
+      "enum": [
+        "normal",
+        "protanopia",
+        "deuteranopia",
+        "tritanopia",
+        "achromatopsia"
+      ],
+      "title": "CvdMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "simulated": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "title": "Simulated",
+      "type": "object"
+    },
+    "total_mode_pairs": {
+      "title": "Total Mode Pairs",
+      "type": "integer"
+    },
+    "distinguishable_pairs": {
+      "title": "Distinguishable Pairs",
+      "type": "integer"
+    },
+    "separation_rate": {
+      "title": "Separation Rate",
+      "type": "number"
+    },
+    "collisions": {
+      "items": {
+        "$ref": "#/$defs/CvdCollisionPair"
+      },
+      "title": "Collisions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "simulated",
+    "total_mode_pairs",
+    "distinguishable_pairs",
+    "separation_rate",
+    "collisions"
+  ],
+  "title": "CvdAuditResponse",
+  "type": "object"
+}

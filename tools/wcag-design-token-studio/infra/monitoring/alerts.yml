@@ -1,0 +1,17 @@
+groups:
+  - name: token-studio-slo
+    rules:
+      - alert: TokenStudioHighErrorRate
+        expr: rate(token_studio_http_errors_total[5m]) / clamp_min(rate(token_studio_http_requests_total[5m]), 1) > 0.02
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Token Studio HTTP 5xx ratio exceeds 2%"
+      - alert: TokenStudioHighLatency
+        expr: (rate(token_studio_http_request_duration_seconds_sum[5m]) / clamp_min(rate(token_studio_http_request_duration_seconds_count[5m]), 1)) > 0.15
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Token Studio average latency exceeds 150ms"

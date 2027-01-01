@@ -1,0 +1,40 @@
+{
+  "$defs": {
+    "ExportFormat": {
+      "enum": [
+        "css",
+        "scss",
+        "tailwind",
+        "tailwind_json",
+        "w3c",
+        "figma",
+        "unreal_json",
+        "unreal_ini",
+        "android_xml"
+      ],
+      "title": "ExportFormat",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "$ref": "#/$defs/ExportFormat"
+    },
+    "token_count": {
+      "title": "Token Count",
+      "type": "integer"
+    },
+    "output": {
+      "title": "Output",
+      "type": "string"
+    }
+  },
+  "required": [
+    "format",
+    "token_count",
+    "output"
+  ],
+  "title": "ExportResponse",
+  "type": "object"
+}

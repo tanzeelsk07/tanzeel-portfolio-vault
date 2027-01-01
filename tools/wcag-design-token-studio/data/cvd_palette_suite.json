@@ -1,0 +1,4622 @@
+[
+  {
+    "palette_id": "cvd-00001",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ca491c",
+      "success": "#3bdbe7",
+      "warning": "#f7cd4e",
+      "info": "#135396"
+    }
+  },
+  {
+    "palette_id": "cvd-00002",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c23c38",
+      "success": "#009125",
+      "warning": "#d4a503",
+      "info": "#1c93d1"
+    }
+  },
+  {
+    "palette_id": "cvd-00003",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d2463d",
+      "success": "#40910a",
+      "warning": "#cf8d00",
+      "info": "#009ab6"
+    }
+  },
+  {
+    "palette_id": "cvd-00004",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da4123",
+      "success": "#00cdc6",
+      "warning": "#e6cb5a",
+      "info": "#0e498a"
+    }
+  },
+  {
+    "palette_id": "cvd-00005",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d65750",
+      "success": "#329e29",
+      "warning": "#c69400",
+      "info": "#09a7d0"
+    }
+  },
+  {
+    "palette_id": "cvd-00006",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d44f4b",
+      "success": "#38a242",
+      "warning": "#eaa000",
+      "info": "#0098d3"
+    }
+  },
+  {
+    "palette_id": "cvd-00007",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c74626",
+      "success": "#00c9d5",
+      "warning": "#fad84c",
+      "info": "#00509e"
+    }
+  },
+  {
+    "palette_id": "cvd-00008",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dc3032",
+      "success": "#27880b",
+      "warning": "#e4a900",
+      "info": "#00a1df"
+    }
+  },
+  {
+    "palette_id": "cvd-00009",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d6352a",
+      "success": "#1a8e1e",
+      "warning": "#c49b00",
+      "info": "#1faed1"
+    }
+  },
+  {
+    "palette_id": "cvd-00010",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cb382e",
+      "success": "#3dded9",
+      "warning": "#e7cb5f",
+      "info": "#105792"
+    }
+  },
+  {
+    "palette_id": "cvd-00011",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d7574a",
+      "success": "#329536",
+      "warning": "#efa600",
+      "info": "#0094c5"
+    }
+  },
+  {
+    "palette_id": "cvd-00012",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c7362e",
+      "success": "#299c44",
+      "warning": "#d9ad0d",
+      "info": "#009ae0"
+    }
+  },
+  {
+    "palette_id": "cvd-00013",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db4c31",
+      "success": "#27d5d6",
+      "warning": "#f4d452",
+      "info": "#034294"
+    }
+  },
+  {
+    "palette_id": "cvd-00014",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ea3f23",
+      "success": "#168b3a",
+      "warning": "#d6a300",
+      "info": "#0097d6"
+    }
+  },
+  {
+    "palette_id": "cvd-00015",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ee4032",
+      "success": "#00a431",
+      "warning": "#ca9600",
+      "info": "#00afc8"
+    }
+  },
+  {
+    "palette_id": "cvd-00016",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c84624",
+      "success": "#00e1f0",
+      "warning": "#ebcf5c",
+      "info": "#00508a"
+    }
+  },
+  {
+    "palette_id": "cvd-00017",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c5373e",
+      "success": "#489700",
+      "warning": "#d09b00",
+      "info": "#29a0db"
+    }
+  },
+  {
+    "palette_id": "cvd-00018",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cb4136",
+      "success": "#398a13",
+      "warning": "#c29200",
+      "info": "#1aaada"
+    }
+  },
+  {
+    "palette_id": "cvd-00019",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cc4515",
+      "success": "#33ccc8",
+      "warning": "#f9d35a",
+      "info": "#0c408f"
+    }
+  },
+  {
+    "palette_id": "cvd-00020",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e23f29",
+      "success": "#199300",
+      "warning": "#d19200",
+      "info": "#0f92ca"
+    }
+  },
+  {
+    "palette_id": "cvd-00021",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e74a47",
+      "success": "#23a227",
+      "warning": "#e29b00",
+      "info": "#0099b2"
+    }
+  },
+  {
+    "palette_id": "cvd-00022",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d84522",
+      "success": "#00cfcf",
+      "warning": "#e9c947",
+      "info": "#05458b"
+    }
+  },
+  {
+    "palette_id": "cvd-00023",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ea3926",
+      "success": "#378e00",
+      "warning": "#e29c10",
+      "info": "#009fd8"
+    }
+  },
+  {
+    "palette_id": "cvd-00024",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d34f45",
+      "success": "#00963a",
+      "warning": "#da9900",
+      "info": "#00a1d2"
+    }
+  },
+  {
+    "palette_id": "cvd-00025",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d05734",
+      "success": "#00daea",
+      "warning": "#ffd675",
+      "info": "#2a5190"
+    }
+  },
+  {
+    "palette_id": "cvd-00026",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf4c41",
+      "success": "#4a9400",
+      "warning": "#e19d1a",
+      "info": "#00aade"
+    }
+  },
+  {
+    "palette_id": "cvd-00027",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d53520",
+      "success": "#289612",
+      "warning": "#ba9400",
+      "info": "#179fc8"
+    }
+  },
+  {
+    "palette_id": "cvd-00028",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d73e0d",
+      "success": "#00cbd8",
+      "warning": "#ffd469",
+      "info": "#0054a0"
+    }
+  },
+  {
+    "palette_id": "cvd-00029",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e44340",
+      "success": "#368700",
+      "warning": "#ce9000",
+      "info": "#00abde"
+    }
+  },
+  {
+    "palette_id": "cvd-00030",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cb4243",
+      "success": "#008e1d",
+      "warning": "#d19f00",
+      "info": "#00a7c9"
+    }
+  },
+  {
+    "palette_id": "cvd-00031",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d53c07",
+      "success": "#08d5d5",
+      "warning": "#f1c552",
+      "info": "#03457c"
+    }
+  },
+  {
+    "palette_id": "cvd-00032",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e6341a",
+      "success": "#009c23",
+      "warning": "#bf9800",
+      "info": "#32abdb"
+    }
+  },
+  {
+    "palette_id": "cvd-00033",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c94737",
+      "success": "#308800",
+      "warning": "#d8a300",
+      "info": "#00aaea"
+    }
+  },
+  {
+    "palette_id": "cvd-00034",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d14e36",
+      "success": "#00ddd8",
+      "warning": "#eecb61",
+      "info": "#004986"
+    }
+  },
+  {
+    "palette_id": "cvd-00035",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf3320",
+      "success": "#39922e",
+      "warning": "#cf9f00",
+      "info": "#009eca"
+    }
+  },
+  {
+    "palette_id": "cvd-00036",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf2031",
+      "success": "#469e39",
+      "warning": "#dd9700",
+      "info": "#0095ce"
+    }
+  },
+  {
+    "palette_id": "cvd-00037",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c6473c",
+      "success": "#00cfd4",
+      "warning": "#fedb6c",
+      "info": "#004976"
+    }
+  },
+  {
+    "palette_id": "cvd-00038",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db423c",
+      "success": "#368624",
+      "warning": "#c49a00",
+      "info": "#0095be"
+    }
+  },
+  {
+    "palette_id": "cvd-00039",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d81d1f",
+      "success": "#4a8f04",
+      "warning": "#dd9e2d",
+      "info": "#00a3ba"
+    }
+  },
+  {
+    "palette_id": "cvd-00040",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d24b2a",
+      "success": "#00d1d2",
+      "warning": "#eccb4b",
+      "info": "#04428b"
+    }
+  },
+  {
+    "palette_id": "cvd-00041",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d65549",
+      "success": "#009338",
+      "warning": "#d99f00",
+      "info": "#0095c8"
+    }
+  },
+  {
+    "palette_id": "cvd-00042",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ea3d32",
+      "success": "#00a232",
+      "warning": "#c69100",
+      "info": "#0098b3"
+    }
+  },
+  {
+    "palette_id": "cvd-00043",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d24c1c",
+      "success": "#00dcea",
+      "warning": "#f9d45b",
+      "info": "#004681"
+    }
+  },
+  {
+    "palette_id": "cvd-00044",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d71a1f",
+      "success": "#3a9641",
+      "warning": "#cf8d00",
+      "info": "#009bb3"
+    }
+  },
+  {
+    "palette_id": "cvd-00045",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d44444",
+      "success": "#2ba125",
+      "warning": "#cc9b00",
+      "info": "#00a6d7"
+    }
+  },
+  {
+    "palette_id": "cvd-00046",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d54838",
+      "success": "#00cbd2",
+      "warning": "#f3d161",
+      "info": "#03458b"
+    }
+  },
+  {
+    "palette_id": "cvd-00047",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c33f31",
+      "success": "#369c1e",
+      "warning": "#f2a507",
+      "info": "#00abc4"
+    }
+  },
+  {
+    "palette_id": "cvd-00048",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c13c3a",
+      "success": "#249017",
+      "warning": "#d8a200",
+      "info": "#00a1cd"
+    }
+  },
+  {
+    "palette_id": "cvd-00049",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d4513d",
+      "success": "#00d3dc",
+      "warning": "#eec93b",
+      "info": "#084893"
+    }
+  },
+  {
+    "palette_id": "cvd-00050",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d31f1e",
+      "success": "#2d9a26",
+      "warning": "#d8a400",
+      "info": "#00a1bc"
+    }
+  },
+  {
+    "palette_id": "cvd-00051",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d4513d",
+      "success": "#419700",
+      "warning": "#d6ad30",
+      "info": "#0099c3"
+    }
+  },
+  {
+    "palette_id": "cvd-00052",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d85446",
+      "success": "#44dad9",
+      "warning": "#eec85a",
+      "info": "#00518d"
+    }
+  },
+  {
+    "palette_id": "cvd-00053",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ea3c2e",
+      "success": "#329329",
+      "warning": "#d39700",
+      "info": "#0098ad"
+    }
+  },
+  {
+    "palette_id": "cvd-00054",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cc2a28",
+      "success": "#009427",
+      "warning": "#dfac25",
+      "info": "#009cc9"
+    }
+  },
+  {
+    "palette_id": "cvd-00055",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db3f1e",
+      "success": "#00d4d4",
+      "warning": "#ebca59",
+      "info": "#004180"
+    }
+  },
+  {
+    "palette_id": "cvd-00056",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d14236",
+      "success": "#3c8f1d",
+      "warning": "#d7ad00",
+      "info": "#0096b6"
+    }
+  },
+  {
+    "palette_id": "cvd-00057",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d03e36",
+      "success": "#009234",
+      "warning": "#cca000",
+      "info": "#00a3d5"
+    }
+  },
+  {
+    "palette_id": "cvd-00058",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da5332",
+      "success": "#00d4dc",
+      "warning": "#f7d54c",
+      "info": "#004c81"
+    }
+  },
+  {
+    "palette_id": "cvd-00059",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf2f1b",
+      "success": "#409e00",
+      "warning": "#d0a900",
+      "info": "#0098cf"
+    }
+  },
+  {
+    "palette_id": "cvd-00060",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d85557",
+      "success": "#0b9638",
+      "warning": "#dba200",
+      "info": "#0097c2"
+    }
+  },
+  {
+    "palette_id": "cvd-00061",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da5122",
+      "success": "#29dce6",
+      "warning": "#ffd568",
+      "info": "#053c90"
+    }
+  },
+  {
+    "palette_id": "cvd-00062",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e23942",
+      "success": "#18a32b",
+      "warning": "#c49700",
+      "info": "#009acf"
+    }
+  },
+  {
+    "palette_id": "cvd-00063",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c74648",
+      "success": "#1fa145",
+      "warning": "#e1a400",
+      "info": "#00aed4"
+    }
+  },
+  {
+    "palette_id": "cvd-00064",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dd4a2b",
+      "success": "#00d7da",
+      "warning": "#f0c74c",
+      "info": "#10519c"
+    }
+  },
+  {
+    "palette_id": "cvd-00065",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d54647",
+      "success": "#2f8818",
+      "warning": "#e7a900",
+      "info": "#0098be"
+    }
+  },
+  {
+    "palette_id": "cvd-00066",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e9413f",
+      "success": "#248e3b",
+      "warning": "#d5ac00",
+      "info": "#00adc3"
+    }
+  },
+  {
+    "palette_id": "cvd-00067",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf3a1f",
+      "success": "#2ae0dc",
+      "warning": "#ffd264",
+      "info": "#005083"
+    }
+  },
+  {
+    "palette_id": "cvd-00068",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d33a29",
+      "success": "#49932c",
+      "warning": "#d49000",
+      "info": "#00aad6"
+    }
+  },
+  {
+    "palette_id": "cvd-00069",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da2637",
+      "success": "#408925",
+      "warning": "#d0a90e",
+      "info": "#009dbf"
+    }
+  },
+  {
+    "palette_id": "cvd-00070",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#de4a28",
+      "success": "#28c9d4",
+      "warning": "#f8d25a",
+      "info": "#004d80"
+    }
+  },
+  {
+    "palette_id": "cvd-00071",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e74831",
+      "success": "#2e8b00",
+      "warning": "#ce9e18",
+      "info": "#00a3cc"
+    }
+  },
+  {
+    "palette_id": "cvd-00072",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#de2d39",
+      "success": "#169800",
+      "warning": "#d1a300",
+      "info": "#2f9ddb"
+    }
+  },
+  {
+    "palette_id": "cvd-00073",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf3d31",
+      "success": "#0ed2da",
+      "warning": "#ffd86f",
+      "info": "#185292"
+    }
+  },
+  {
+    "palette_id": "cvd-00074",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d44a4e",
+      "success": "#018d2b",
+      "warning": "#d29300",
+      "info": "#00afcd"
+    }
+  },
+  {
+    "palette_id": "cvd-00075",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e24b51",
+      "success": "#45a000",
+      "warning": "#dca800",
+      "info": "#00a1dd"
+    }
+  },
+  {
+    "palette_id": "cvd-00076",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d53f29",
+      "success": "#00d4db",
+      "warning": "#f6d449",
+      "info": "#00558a"
+    }
+  },
+  {
+    "palette_id": "cvd-00077",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ea4436",
+      "success": "#21a204",
+      "warning": "#d09d00",
+      "info": "#00aadc"
+    }
+  },
+  {
+    "palette_id": "cvd-00078",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d91d30",
+      "success": "#46982a",
+      "warning": "#c89000",
+      "info": "#0092d1"
+    }
+  },
+  {
+    "palette_id": "cvd-00079",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d3573d",
+      "success": "#00cbce",
+      "warning": "#f6ca38",
+      "info": "#00528e"
+    }
+  },
+  {
+    "palette_id": "cvd-00080",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e6372b",
+      "success": "#4e9b2b",
+      "warning": "#da9700",
+      "info": "#00a6e8"
+    }
+  },
+  {
+    "palette_id": "cvd-00081",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dc2119",
+      "success": "#00a22f",
+      "warning": "#de9b14",
+      "info": "#009ccf"
+    }
+  },
+  {
+    "palette_id": "cvd-00082",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c84532",
+      "success": "#00dfe8",
+      "warning": "#ffd65a",
+      "info": "#10499c"
+    }
+  },
+  {
+    "palette_id": "cvd-00083",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d82939",
+      "success": "#0d8f1b",
+      "warning": "#dc9600",
+      "info": "#009dc3"
+    }
+  },
+  {
+    "palette_id": "cvd-00084",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c8453f",
+      "success": "#2c8b30",
+      "warning": "#ce9b00",
+      "info": "#00a4d6"
+    }
+  },
+  {
+    "palette_id": "cvd-00085",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d2513e",
+      "success": "#00dbd6",
+      "warning": "#f2d264",
+      "info": "#004b81"
+    }
+  },
+  {
+    "palette_id": "cvd-00086",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cb4734",
+      "success": "#358f00",
+      "warning": "#da9e00",
+      "info": "#009cd4"
+    }
+  },
+  {
+    "palette_id": "cvd-00087",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c64945",
+      "success": "#108c1b",
+      "warning": "#cc9a00",
+      "info": "#00a8e3"
+    }
+  },
+  {
+    "palette_id": "cvd-00088",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d03b00",
+      "success": "#00d1d6",
+      "warning": "#f3c744",
+      "info": "#00467d"
+    }
+  },
+  {
+    "palette_id": "cvd-00089",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e33731",
+      "success": "#429000",
+      "warning": "#c69b00",
+      "info": "#00a3ee"
+    }
+  },
+  {
+    "palette_id": "cvd-00090",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e33b21",
+      "success": "#268d00",
+      "warning": "#e5ae00",
+      "info": "#00adc6"
+    }
+  },
+  {
+    "palette_id": "cvd-00091",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d23c1b",
+      "success": "#34cedc",
+      "warning": "#fedc5e",
+      "info": "#00518a"
+    }
+  },
+  {
+    "palette_id": "cvd-00092",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df4c4d",
+      "success": "#00a13d",
+      "warning": "#d5a800",
+      "info": "#0095c7"
+    }
+  },
+  {
+    "palette_id": "cvd-00093",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d33b44",
+      "success": "#4d9831",
+      "warning": "#d09700",
+      "info": "#0099b0"
+    }
+  },
+  {
+    "palette_id": "cvd-00094",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d9411d",
+      "success": "#11d4d9",
+      "warning": "#f1c946",
+      "info": "#00478b"
+    }
+  },
+  {
+    "palette_id": "cvd-00095",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d3564e",
+      "success": "#009131",
+      "warning": "#d29100",
+      "info": "#009bd9"
+    }
+  },
+  {
+    "palette_id": "cvd-00096",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d21f15",
+      "success": "#48921f",
+      "warning": "#d59200",
+      "info": "#00a5e1"
+    }
+  },
+  {
+    "palette_id": "cvd-00097",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d53520",
+      "success": "#00ddee",
+      "warning": "#f0c944",
+      "info": "#005490"
+    }
+  },
+  {
+    "palette_id": "cvd-00098",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e33331",
+      "success": "#599e27",
+      "warning": "#c49300",
+      "info": "#00a7f3"
+    }
+  },
+  {
+    "palette_id": "cvd-00099",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ed363f",
+      "success": "#209536",
+      "warning": "#dda800",
+      "info": "#00a1c6"
+    }
+  },
+  {
+    "palette_id": "cvd-00100",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dd4d39",
+      "success": "#00cdd0",
+      "warning": "#f6c336",
+      "info": "#0e4a96"
+    }
+  },
+  {
+    "palette_id": "cvd-00101",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#de4d3b",
+      "success": "#3a8c00",
+      "warning": "#d6a200",
+      "info": "#00a8ca"
+    }
+  },
+  {
+    "palette_id": "cvd-00102",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df3118",
+      "success": "#008e2d",
+      "warning": "#be9200",
+      "info": "#00adc4"
+    }
+  },
+  {
+    "palette_id": "cvd-00103",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e1442e",
+      "success": "#36d7e7",
+      "warning": "#facc43",
+      "info": "#004680"
+    }
+  },
+  {
+    "palette_id": "cvd-00104",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd4f3e",
+      "success": "#409500",
+      "warning": "#d1a800",
+      "info": "#00aaca"
+    }
+  },
+  {
+    "palette_id": "cvd-00105",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df4d4d",
+      "success": "#39a202",
+      "warning": "#cc8c00",
+      "info": "#0099ad"
+    }
+  },
+  {
+    "palette_id": "cvd-00106",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d5473b",
+      "success": "#28d8e4",
+      "warning": "#fbd463",
+      "info": "#024a8e"
+    }
+  },
+  {
+    "palette_id": "cvd-00107",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d84139",
+      "success": "#489600",
+      "warning": "#cb9900",
+      "info": "#00abe8"
+    }
+  },
+  {
+    "palette_id": "cvd-00108",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d94a48",
+      "success": "#458d00",
+      "warning": "#c09600",
+      "info": "#00a9f2"
+    }
+  },
+  {
+    "palette_id": "cvd-00109",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c74122",
+      "success": "#26d8d6",
+      "warning": "#ffd763",
+      "info": "#004582"
+    }
+  },
+  {
+    "palette_id": "cvd-00110",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ec3d31",
+      "success": "#369600",
+      "warning": "#d8a500",
+      "info": "#00a1d2"
+    }
+  },
+  {
+    "palette_id": "cvd-00111",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce332d",
+      "success": "#259f44",
+      "warning": "#e5a600",
+      "info": "#009aae"
+    }
+  },
+  {
+    "palette_id": "cvd-00112",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db4728",
+      "success": "#00cdcc",
+      "warning": "#eaca58",
+      "info": "#005188"
+    }
+  },
+  {
+    "palette_id": "cvd-00113",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d54f3c",
+      "success": "#139c28",
+      "warning": "#cc9100",
+      "info": "#009aae"
+    }
+  },
+  {
+    "palette_id": "cvd-00114",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c53b35",
+      "success": "#008c29",
+      "warning": "#e4a816",
+      "info": "#00a5d4"
+    }
+  },
+  {
+    "palette_id": "cvd-00115",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ca4b22",
+      "success": "#20d8d7",
+      "warning": "#efcf49",
+      "info": "#014b84"
+    }
+  },
+  {
+    "palette_id": "cvd-00116",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c94c41",
+      "success": "#318923",
+      "warning": "#cb9f00",
+      "info": "#009ec6"
+    }
+  },
+  {
+    "palette_id": "cvd-00117",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d92937",
+      "success": "#3b8600",
+      "warning": "#dd9600",
+      "info": "#009fc3"
+    }
+  },
+  {
+    "palette_id": "cvd-00118",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d24738",
+      "success": "#4cddeb",
+      "warning": "#fbcd62",
+      "info": "#073e88"
+    }
+  },
+  {
+    "palette_id": "cvd-00119",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da2934",
+      "success": "#3ba12f",
+      "warning": "#dba727",
+      "info": "#00a8cd"
+    }
+  },
+  {
+    "palette_id": "cvd-00120",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c34045",
+      "success": "#009024",
+      "warning": "#c69500",
+      "info": "#169ad0"
+    }
+  },
+  {
+    "palette_id": "cvd-00121",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf4830",
+      "success": "#00d4e1",
+      "warning": "#f4ce56",
+      "info": "#00548b"
+    }
+  },
+  {
+    "palette_id": "cvd-00122",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d93238",
+      "success": "#008a31",
+      "warning": "#d79b11",
+      "info": "#00b0cf"
+    }
+  },
+  {
+    "palette_id": "cvd-00123",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db2d14",
+      "success": "#2f9720",
+      "warning": "#dba700",
+      "info": "#009fd0"
+    }
+  },
+  {
+    "palette_id": "cvd-00124",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d74521",
+      "success": "#11ced4",
+      "warning": "#f0cc46",
+      "info": "#124b94"
+    }
+  },
+  {
+    "palette_id": "cvd-00125",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ed413b",
+      "success": "#3d8b19",
+      "warning": "#cda403",
+      "info": "#1ba8e8"
+    }
+  },
+  {
+    "palette_id": "cvd-00126",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cb4b43",
+      "success": "#27950c",
+      "warning": "#e09f1e",
+      "info": "#00a5eb"
+    }
+  },
+  {
+    "palette_id": "cvd-00127",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dd421e",
+      "success": "#35d3df",
+      "warning": "#f4d255",
+      "info": "#00467c"
+    }
+  },
+  {
+    "palette_id": "cvd-00128",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#de4642",
+      "success": "#3a8700",
+      "warning": "#ce8c00",
+      "info": "#00aad2"
+    }
+  },
+  {
+    "palette_id": "cvd-00129",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d63b3b",
+      "success": "#388800",
+      "warning": "#c29b00",
+      "info": "#009baf"
+    }
+  },
+  {
+    "palette_id": "cvd-00130",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da4027",
+      "success": "#28dae8",
+      "warning": "#f6d855",
+      "info": "#004184"
+    }
+  },
+  {
+    "palette_id": "cvd-00131",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d02d3a",
+      "success": "#009b38",
+      "warning": "#e5a304",
+      "info": "#009dc0"
+    }
+  },
+  {
+    "palette_id": "cvd-00132",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c8403f",
+      "success": "#388722",
+      "warning": "#d6a700",
+      "info": "#00a7d7"
+    }
+  },
+  {
+    "palette_id": "cvd-00133",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c94434",
+      "success": "#00d4e4",
+      "warning": "#fedc61",
+      "info": "#00448b"
+    }
+  },
+  {
+    "palette_id": "cvd-00134",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#eb323f",
+      "success": "#1d8d2d",
+      "warning": "#d9a900",
+      "info": "#009ac0"
+    }
+  },
+  {
+    "palette_id": "cvd-00135",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd351d",
+      "success": "#2e9223",
+      "warning": "#eea82c",
+      "info": "#00a7c7"
+    }
+  },
+  {
+    "palette_id": "cvd-00136",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db5125",
+      "success": "#3ddae2",
+      "warning": "#ffd678",
+      "info": "#004677"
+    }
+  },
+  {
+    "palette_id": "cvd-00137",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#de2d28",
+      "success": "#1f920d",
+      "warning": "#bf9200",
+      "info": "#009db4"
+    }
+  },
+  {
+    "palette_id": "cvd-00138",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e74b3e",
+      "success": "#009f38",
+      "warning": "#c99502",
+      "info": "#00a4e5"
+    }
+  },
+  {
+    "palette_id": "cvd-00139",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d54a32",
+      "success": "#00cacd",
+      "warning": "#f3ce5f",
+      "info": "#005394"
+    }
+  },
+  {
+    "palette_id": "cvd-00140",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d34c4a",
+      "success": "#459407",
+      "warning": "#e8a227",
+      "info": "#0b98c9"
+    }
+  },
+  {
+    "palette_id": "cvd-00141",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d8574e",
+      "success": "#259832",
+      "warning": "#c49c00",
+      "info": "#00aae1"
+    }
+  },
+  {
+    "palette_id": "cvd-00142",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d44839",
+      "success": "#00ccc6",
+      "warning": "#f4d869",
+      "info": "#174083"
+    }
+  },
+  {
+    "palette_id": "cvd-00143",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ea362b",
+      "success": "#028d33",
+      "warning": "#d18f00",
+      "info": "#00a5d0"
+    }
+  },
+  {
+    "palette_id": "cvd-00144",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c6484a",
+      "success": "#009d38",
+      "warning": "#dab134",
+      "info": "#009bba"
+    }
+  },
+  {
+    "palette_id": "cvd-00145",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ca4114",
+      "success": "#24e2e0",
+      "warning": "#f8cf58",
+      "info": "#004981"
+    }
+  },
+  {
+    "palette_id": "cvd-00146",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d75355",
+      "success": "#428b1c",
+      "warning": "#c48e00",
+      "info": "#10a6e5"
+    }
+  },
+  {
+    "palette_id": "cvd-00147",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e1381e",
+      "success": "#439b42",
+      "warning": "#d4a325",
+      "info": "#0094c2"
+    }
+  },
+  {
+    "palette_id": "cvd-00148",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d43b18",
+      "success": "#3adde0",
+      "warning": "#edcd58",
+      "info": "#1c4788"
+    }
+  },
+  {
+    "palette_id": "cvd-00149",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd2838",
+      "success": "#429900",
+      "warning": "#e5a537",
+      "info": "#0098c3"
+    }
+  },
+  {
+    "palette_id": "cvd-00150",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db4e41",
+      "success": "#3f9400",
+      "warning": "#cea300",
+      "info": "#00afcb"
+    }
+  },
+  {
+    "palette_id": "cvd-00151",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf391b",
+      "success": "#00d7e6",
+      "warning": "#f8d367",
+      "info": "#154d91"
+    }
+  },
+  {
+    "palette_id": "cvd-00152",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da291e",
+      "success": "#00972c",
+      "warning": "#dda500",
+      "info": "#2597d6"
+    }
+  },
+  {
+    "palette_id": "cvd-00153",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d24b3e",
+      "success": "#3b993d",
+      "warning": "#d0a300",
+      "info": "#009dd6"
+    }
+  },
+  {
+    "palette_id": "cvd-00154",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d73d34",
+      "success": "#28d1d8",
+      "warning": "#ffd766",
+      "info": "#00418c"
+    }
+  },
+  {
+    "palette_id": "cvd-00155",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d44737",
+      "success": "#309d4a",
+      "warning": "#e3a900",
+      "info": "#00a4e7"
+    }
+  },
+  {
+    "palette_id": "cvd-00156",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce2835",
+      "success": "#489600",
+      "warning": "#e4a500",
+      "info": "#00a2cc"
+    }
+  },
+  {
+    "palette_id": "cvd-00157",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dd4c3b",
+      "success": "#1ecfd6",
+      "warning": "#f2ca5b",
+      "info": "#043f91"
+    }
+  },
+  {
+    "palette_id": "cvd-00158",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c53c2c",
+      "success": "#0f8b30",
+      "warning": "#c09900",
+      "info": "#0097b8"
+    }
+  },
+  {
+    "palette_id": "cvd-00159",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d05152",
+      "success": "#4c9b31",
+      "warning": "#e6a700",
+      "info": "#009fc6"
+    }
+  },
+  {
+    "palette_id": "cvd-00160",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cc4124",
+      "success": "#00dae8",
+      "warning": "#ffd36c",
+      "info": "#004981"
+    }
+  },
+  {
+    "palette_id": "cvd-00161",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c9423c",
+      "success": "#579d2a",
+      "warning": "#d18e00",
+      "info": "#0096af"
+    }
+  },
+  {
+    "palette_id": "cvd-00162",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf4439",
+      "success": "#00a33c",
+      "warning": "#ce8d00",
+      "info": "#00a1e4"
+    }
+  },
+  {
+    "palette_id": "cvd-00163",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d14429",
+      "success": "#00dad3",
+      "warning": "#ffd34f",
+      "info": "#005397"
+    }
+  },
+  {
+    "palette_id": "cvd-00164",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db251e",
+      "success": "#458d00",
+      "warning": "#c99500",
+      "info": "#0098aa"
+    }
+  },
+  {
+    "palette_id": "cvd-00165",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d3261f",
+      "success": "#398b00",
+      "warning": "#d5a300",
+      "info": "#0da2eb"
+    }
+  },
+  {
+    "palette_id": "cvd-00166",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce4523",
+      "success": "#00cdc8",
+      "warning": "#f7d265",
+      "info": "#0b4781"
+    }
+  },
+  {
+    "palette_id": "cvd-00167",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cb382c",
+      "success": "#50a01a",
+      "warning": "#e0a100",
+      "info": "#00a5db"
+    }
+  },
+  {
+    "palette_id": "cvd-00168",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c53d41",
+      "success": "#499121",
+      "warning": "#e29a00",
+      "info": "#00acce"
+    }
+  },
+  {
+    "palette_id": "cvd-00169",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cc461d",
+      "success": "#2bd4da",
+      "warning": "#f1d562",
+      "info": "#005199"
+    }
+  },
+  {
+    "palette_id": "cvd-00170",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c73e43",
+      "success": "#339c34",
+      "warning": "#c99f00",
+      "info": "#00a6e1"
+    }
+  },
+  {
+    "palette_id": "cvd-00171",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c94039",
+      "success": "#4d9f02",
+      "warning": "#e8ac26",
+      "info": "#0099dc"
+    }
+  },
+  {
+    "palette_id": "cvd-00172",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c54517",
+      "success": "#48dcea",
+      "warning": "#ffd570",
+      "info": "#00488e"
+    }
+  },
+  {
+    "palette_id": "cvd-00173",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c24435",
+      "success": "#489700",
+      "warning": "#d49d14",
+      "info": "#009adc"
+    }
+  },
+  {
+    "palette_id": "cvd-00174",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d4352c",
+      "success": "#009c3c",
+      "warning": "#c39200",
+      "info": "#009ee1"
+    }
+  },
+  {
+    "palette_id": "cvd-00175",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce482a",
+      "success": "#28d0cd",
+      "warning": "#efc957",
+      "info": "#0e4892"
+    }
+  },
+  {
+    "palette_id": "cvd-00176",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cc3925",
+      "success": "#189a29",
+      "warning": "#e4a500",
+      "info": "#00a4bb"
+    }
+  },
+  {
+    "palette_id": "cvd-00177",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c74a43",
+      "success": "#409d1a",
+      "warning": "#e29900",
+      "info": "#00a1be"
+    }
+  },
+  {
+    "palette_id": "cvd-00178",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf5128",
+      "success": "#2ad3d2",
+      "warning": "#ffd778",
+      "info": "#00467f"
+    }
+  },
+  {
+    "palette_id": "cvd-00179",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c84530",
+      "success": "#368c04",
+      "warning": "#bf9100",
+      "info": "#00ade1"
+    }
+  },
+  {
+    "palette_id": "cvd-00180",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce2a0f",
+      "success": "#3a8728",
+      "warning": "#d4a100",
+      "info": "#00afd9"
+    }
+  },
+  {
+    "palette_id": "cvd-00181",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d03d12",
+      "success": "#51e0da",
+      "warning": "#fed063",
+      "info": "#284e8c"
+    }
+  },
+  {
+    "palette_id": "cvd-00182",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d34648",
+      "success": "#469412",
+      "warning": "#d6951e",
+      "info": "#00a9d0"
+    }
+  },
+  {
+    "palette_id": "cvd-00183",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c94b38",
+      "success": "#1f9528",
+      "warning": "#cc8f00",
+      "info": "#00a8ea"
+    }
+  },
+  {
+    "palette_id": "cvd-00184",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dc452a",
+      "success": "#00ddee",
+      "warning": "#fada58",
+      "info": "#1c5094"
+    }
+  },
+  {
+    "palette_id": "cvd-00185",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db5647",
+      "success": "#338c12",
+      "warning": "#d79b25",
+      "info": "#0096b1"
+    }
+  },
+  {
+    "palette_id": "cvd-00186",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e1393d",
+      "success": "#3f9110",
+      "warning": "#d18f00",
+      "info": "#3fa6e4"
+    }
+  },
+  {
+    "palette_id": "cvd-00187",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c44623",
+      "success": "#00cad1",
+      "warning": "#ebcc5d",
+      "info": "#00538a"
+    }
+  },
+  {
+    "palette_id": "cvd-00188",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce4d4e",
+      "success": "#1b9503",
+      "warning": "#d49200",
+      "info": "#00a3da"
+    }
+  },
+  {
+    "palette_id": "cvd-00189",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dd2b29",
+      "success": "#4c9b01",
+      "warning": "#c79100",
+      "info": "#009cb6"
+    }
+  },
+  {
+    "palette_id": "cvd-00190",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df4b1e",
+      "success": "#31cfd6",
+      "warning": "#f0d366",
+      "info": "#005396"
+    }
+  },
+  {
+    "palette_id": "cvd-00191",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c63825",
+      "success": "#008e30",
+      "warning": "#e0a600",
+      "info": "#00a9c6"
+    }
+  },
+  {
+    "palette_id": "cvd-00192",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d94d46",
+      "success": "#26a100",
+      "warning": "#e3a229",
+      "info": "#1e9dcf"
+    }
+  },
+  {
+    "palette_id": "cvd-00193",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db5042",
+      "success": "#00d0d2",
+      "warning": "#f9d54f",
+      "info": "#09568f"
+    }
+  },
+  {
+    "palette_id": "cvd-00194",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d12b33",
+      "success": "#3da022",
+      "warning": "#deaa00",
+      "info": "#0097c5"
+    }
+  },
+  {
+    "palette_id": "cvd-00195",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e8413e",
+      "success": "#35a300",
+      "warning": "#c39100",
+      "info": "#12a0d1"
+    }
+  },
+  {
+    "palette_id": "cvd-00196",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d55538",
+      "success": "#42d3e1",
+      "warning": "#ffd751",
+      "info": "#004088"
+    }
+  },
+  {
+    "palette_id": "cvd-00197",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dd4746",
+      "success": "#3d9900",
+      "warning": "#d8b135",
+      "info": "#00a0c6"
+    }
+  },
+  {
+    "palette_id": "cvd-00198",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ee3544",
+      "success": "#489f37",
+      "warning": "#bf9900",
+      "info": "#0098d5"
+    }
+  },
+  {
+    "palette_id": "cvd-00199",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d95338",
+      "success": "#0dd3d3",
+      "warning": "#eeca50",
+      "info": "#004c8d"
+    }
+  },
+  {
+    "palette_id": "cvd-00200",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c4413a",
+      "success": "#488e00",
+      "warning": "#d9ae28",
+      "info": "#009fc2"
+    }
+  },
+  {
+    "palette_id": "cvd-00201",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#de3439",
+      "success": "#008f35",
+      "warning": "#ce9000",
+      "info": "#059dc9"
+    }
+  },
+  {
+    "palette_id": "cvd-00202",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c6471b",
+      "success": "#00dbe0",
+      "warning": "#edd05d",
+      "info": "#004f81"
+    }
+  },
+  {
+    "palette_id": "cvd-00203",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d94837",
+      "success": "#009c3a",
+      "warning": "#bc9200",
+      "info": "#009aba"
+    }
+  },
+  {
+    "palette_id": "cvd-00204",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e93e45",
+      "success": "#408700",
+      "warning": "#cd9000",
+      "info": "#00b0cc"
+    }
+  },
+  {
+    "palette_id": "cvd-00205",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da4e2c",
+      "success": "#00dde3",
+      "warning": "#f3c641",
+      "info": "#004a7b"
+    }
+  },
+  {
+    "palette_id": "cvd-00206",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e93828",
+      "success": "#33990c",
+      "warning": "#e4a900",
+      "info": "#27a1e2"
+    }
+  },
+  {
+    "palette_id": "cvd-00207",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e03429",
+      "success": "#009920",
+      "warning": "#ce8d00",
+      "info": "#009be1"
+    }
+  },
+  {
+    "palette_id": "cvd-00208",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d1522d",
+      "success": "#00e3e1",
+      "warning": "#ffd771",
+      "info": "#1a529a"
+    }
+  },
+  {
+    "palette_id": "cvd-00209",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#de4d3d",
+      "success": "#00971e",
+      "warning": "#e1a300",
+      "info": "#00a5bd"
+    }
+  },
+  {
+    "palette_id": "cvd-00210",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e14a45",
+      "success": "#3ca200",
+      "warning": "#c69000",
+      "info": "#00abc2"
+    }
+  },
+  {
+    "palette_id": "cvd-00211",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db4d23",
+      "success": "#00e2e6",
+      "warning": "#f9cd49",
+      "info": "#05458d"
+    }
+  },
+  {
+    "palette_id": "cvd-00212",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e33233",
+      "success": "#4a9900",
+      "warning": "#cda200",
+      "info": "#009bbc"
+    }
+  },
+  {
+    "palette_id": "cvd-00213",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df4548",
+      "success": "#3a9e4c",
+      "warning": "#dab100",
+      "info": "#0096cf"
+    }
+  },
+  {
+    "palette_id": "cvd-00214",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d53f0f",
+      "success": "#1ed8e6",
+      "warning": "#fcd864",
+      "info": "#094d94"
+    }
+  },
+  {
+    "palette_id": "cvd-00215",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cb3a2e",
+      "success": "#31a03f",
+      "warning": "#d49200",
+      "info": "#009fcc"
+    }
+  },
+  {
+    "palette_id": "cvd-00216",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df242e",
+      "success": "#00901d",
+      "warning": "#d0a917",
+      "info": "#009bc6"
+    }
+  },
+  {
+    "palette_id": "cvd-00217",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d55841",
+      "success": "#00e0dd",
+      "warning": "#f6cd65",
+      "info": "#004b81"
+    }
+  },
+  {
+    "palette_id": "cvd-00218",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d34044",
+      "success": "#00a536",
+      "warning": "#dfac00",
+      "info": "#009fc6"
+    }
+  },
+  {
+    "palette_id": "cvd-00219",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db4f43",
+      "success": "#288f00",
+      "warning": "#e49c00",
+      "info": "#0093c9"
+    }
+  },
+  {
+    "palette_id": "cvd-00220",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d04136",
+      "success": "#40d8d1",
+      "warning": "#fad84b",
+      "info": "#004a7c"
+    }
+  },
+  {
+    "palette_id": "cvd-00221",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d13d33",
+      "success": "#31910a",
+      "warning": "#d2a700",
+      "info": "#26a1dd"
+    }
+  },
+  {
+    "palette_id": "cvd-00222",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ea3c37",
+      "success": "#449b00",
+      "warning": "#c88d0b",
+      "info": "#08a5cd"
+    }
+  },
+  {
+    "palette_id": "cvd-00223",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d4522a",
+      "success": "#3cdbdb",
+      "warning": "#f5cd61",
+      "info": "#004678"
+    }
+  },
+  {
+    "palette_id": "cvd-00224",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d84d50",
+      "success": "#289a44",
+      "warning": "#d8ad28",
+      "info": "#00adcc"
+    }
+  },
+  {
+    "palette_id": "cvd-00225",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c73b40",
+      "success": "#00a33f",
+      "warning": "#ca9300",
+      "info": "#00b0c7"
+    }
+  },
+  {
+    "palette_id": "cvd-00226",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db482b",
+      "success": "#2ee2de",
+      "warning": "#f0c937",
+      "info": "#005498"
+    }
+  },
+  {
+    "palette_id": "cvd-00227",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c63c2c",
+      "success": "#2f8f2f",
+      "warning": "#daa900",
+      "info": "#00a4d5"
+    }
+  },
+  {
+    "palette_id": "cvd-00228",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce373e",
+      "success": "#349f38",
+      "warning": "#da9d00",
+      "info": "#0095c4"
+    }
+  },
+  {
+    "palette_id": "cvd-00229",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce3d18",
+      "success": "#44dbe4",
+      "warning": "#ffcc4f",
+      "info": "#154b98"
+    }
+  },
+  {
+    "palette_id": "cvd-00230",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf3632",
+      "success": "#009125",
+      "warning": "#c99700",
+      "info": "#0eadd5"
+    }
+  },
+  {
+    "palette_id": "cvd-00231",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dc452e",
+      "success": "#4f8f23",
+      "warning": "#e39d00",
+      "info": "#0095c4"
+    }
+  },
+  {
+    "palette_id": "cvd-00232",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c64f2e",
+      "success": "#00d9db",
+      "warning": "#f2d049",
+      "info": "#004880"
+    }
+  },
+  {
+    "palette_id": "cvd-00233",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c43a2e",
+      "success": "#3d9b37",
+      "warning": "#d6a700",
+      "info": "#00a2e4"
+    }
+  },
+  {
+    "palette_id": "cvd-00234",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d21f19",
+      "success": "#148d2e",
+      "warning": "#deaa00",
+      "info": "#00a4b9"
+    }
+  },
+  {
+    "palette_id": "cvd-00235",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d34d32",
+      "success": "#45dad8",
+      "warning": "#ffdb58",
+      "info": "#225192"
+    }
+  },
+  {
+    "palette_id": "cvd-00236",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cb4031",
+      "success": "#1c9427",
+      "warning": "#ddb202",
+      "info": "#0095c6"
+    }
+  },
+  {
+    "palette_id": "cvd-00237",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d83d3a",
+      "success": "#509916",
+      "warning": "#d3a700",
+      "info": "#0094d5"
+    }
+  },
+  {
+    "palette_id": "cvd-00238",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d33529",
+      "success": "#00cfd0",
+      "warning": "#ffd882",
+      "info": "#004477"
+    }
+  },
+  {
+    "palette_id": "cvd-00239",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d64f4f",
+      "success": "#579d29",
+      "warning": "#c89d00",
+      "info": "#00a2c7"
+    }
+  },
+  {
+    "palette_id": "cvd-00240",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d04f43",
+      "success": "#2f8e13",
+      "warning": "#daad2f",
+      "info": "#00a7dd"
+    }
+  },
+  {
+    "palette_id": "cvd-00241",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d53a26",
+      "success": "#3fd8d0",
+      "warning": "#fccd57",
+      "info": "#004fa0"
+    }
+  },
+  {
+    "palette_id": "cvd-00242",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e3452e",
+      "success": "#159227",
+      "warning": "#e4ad1b",
+      "info": "#1f95c6"
+    }
+  },
+  {
+    "palette_id": "cvd-00243",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df2c24",
+      "success": "#41a230",
+      "warning": "#e29e00",
+      "info": "#00a1e4"
+    }
+  },
+  {
+    "palette_id": "cvd-00244",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d15437",
+      "success": "#2ed3dd",
+      "warning": "#ffd679",
+      "info": "#144b84"
+    }
+  },
+  {
+    "palette_id": "cvd-00245",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d24c3a",
+      "success": "#1e9b37",
+      "warning": "#dc9a00",
+      "info": "#16aad7"
+    }
+  },
+  {
+    "palette_id": "cvd-00246",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce4630",
+      "success": "#339700",
+      "warning": "#c69000",
+      "info": "#00a0cd"
+    }
+  },
+  {
+    "palette_id": "cvd-00247",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d33516",
+      "success": "#00e1e2",
+      "warning": "#ecc94c",
+      "info": "#1b4b87"
+    }
+  },
+  {
+    "palette_id": "cvd-00248",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df2d26",
+      "success": "#449100",
+      "warning": "#d19100",
+      "info": "#0097b4"
+    }
+  },
+  {
+    "palette_id": "cvd-00249",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d24939",
+      "success": "#4c9500",
+      "warning": "#dab018",
+      "info": "#00a3bc"
+    }
+  },
+  {
+    "palette_id": "cvd-00250",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d74621",
+      "success": "#46dcd7",
+      "warning": "#ecc755",
+      "info": "#005088"
+    }
+  },
+  {
+    "palette_id": "cvd-00251",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#de372b",
+      "success": "#4b9b3f",
+      "warning": "#cf9f00",
+      "info": "#00a6bc"
+    }
+  },
+  {
+    "palette_id": "cvd-00252",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e54b40",
+      "success": "#00992c",
+      "warning": "#ce9d00",
+      "info": "#0098c4"
+    }
+  },
+  {
+    "palette_id": "cvd-00253",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d25639",
+      "success": "#00e0dc",
+      "warning": "#f8d163",
+      "info": "#00538a"
+    }
+  },
+  {
+    "palette_id": "cvd-00254",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ec362c",
+      "success": "#408800",
+      "warning": "#d59500",
+      "info": "#0094cb"
+    }
+  },
+  {
+    "palette_id": "cvd-00255",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d84745",
+      "success": "#3e962f",
+      "warning": "#d19a00",
+      "info": "#00a5ba"
+    }
+  },
+  {
+    "palette_id": "cvd-00256",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df4e28",
+      "success": "#00d0e0",
+      "warning": "#f6d55f",
+      "info": "#004b7e"
+    }
+  },
+  {
+    "palette_id": "cvd-00257",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce5247",
+      "success": "#009a28",
+      "warning": "#eda523",
+      "info": "#0093c7"
+    }
+  },
+  {
+    "palette_id": "cvd-00258",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d32c22",
+      "success": "#009b30",
+      "warning": "#d99500",
+      "info": "#009eb9"
+    }
+  },
+  {
+    "palette_id": "cvd-00259",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d14b3d",
+      "success": "#00ced5",
+      "warning": "#fdda71",
+      "info": "#005793"
+    }
+  },
+  {
+    "palette_id": "cvd-00260",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e93d42",
+      "success": "#109c36",
+      "warning": "#cd9700",
+      "info": "#00accc"
+    }
+  },
+  {
+    "palette_id": "cvd-00261",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cb3c3f",
+      "success": "#458c00",
+      "warning": "#eda500",
+      "info": "#00a1d1"
+    }
+  },
+  {
+    "palette_id": "cvd-00262",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce4f42",
+      "success": "#2bd0cd",
+      "warning": "#eecc53",
+      "info": "#144a8b"
+    }
+  },
+  {
+    "palette_id": "cvd-00263",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da4542",
+      "success": "#34a041",
+      "warning": "#d99800",
+      "info": "#009dc9"
+    }
+  },
+  {
+    "palette_id": "cvd-00264",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cc3e29",
+      "success": "#2c9b1b",
+      "warning": "#d49600",
+      "info": "#08a7ed"
+    }
+  },
+  {
+    "palette_id": "cvd-00265",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d33d00",
+      "success": "#00dbd4",
+      "warning": "#f6cb63",
+      "info": "#00539d"
+    }
+  },
+  {
+    "palette_id": "cvd-00266",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd4e3d",
+      "success": "#509e1e",
+      "warning": "#d9a800",
+      "info": "#0093c8"
+    }
+  },
+  {
+    "palette_id": "cvd-00267",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cc5043",
+      "success": "#4f941a",
+      "warning": "#e19d00",
+      "info": "#00a2e5"
+    }
+  },
+  {
+    "palette_id": "cvd-00268",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c83c31",
+      "success": "#00e4dd",
+      "warning": "#fccf5e",
+      "info": "#215396"
+    }
+  },
+  {
+    "palette_id": "cvd-00269",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e12a34",
+      "success": "#429700",
+      "warning": "#e0a600",
+      "info": "#00a1e6"
+    }
+  },
+  {
+    "palette_id": "cvd-00270",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd4236",
+      "success": "#438e2c",
+      "warning": "#d19500",
+      "info": "#009fbb"
+    }
+  },
+  {
+    "palette_id": "cvd-00271",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d8451d",
+      "success": "#46ddda",
+      "warning": "#f0cd56",
+      "info": "#1f4887"
+    }
+  },
+  {
+    "palette_id": "cvd-00272",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cc4d42",
+      "success": "#4f942d",
+      "warning": "#c9a31f",
+      "info": "#00abe0"
+    }
+  },
+  {
+    "palette_id": "cvd-00273",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d7412e",
+      "success": "#409a42",
+      "warning": "#d1981e",
+      "info": "#00a8c2"
+    }
+  },
+  {
+    "palette_id": "cvd-00274",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d7563c",
+      "success": "#00dce8",
+      "warning": "#ffd980",
+      "info": "#194d8a"
+    }
+  },
+  {
+    "palette_id": "cvd-00275",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c93525",
+      "success": "#389100",
+      "warning": "#ca9000",
+      "info": "#009db9"
+    }
+  },
+  {
+    "palette_id": "cvd-00276",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e04b4e",
+      "success": "#2ba03e",
+      "warning": "#d5ab25",
+      "info": "#389edb"
+    }
+  },
+  {
+    "palette_id": "cvd-00277",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cb3c29",
+      "success": "#00cac8",
+      "warning": "#fccf52",
+      "info": "#00538c"
+    }
+  },
+  {
+    "palette_id": "cvd-00278",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#de3a2e",
+      "success": "#2c9127",
+      "warning": "#cba400",
+      "info": "#0097cf"
+    }
+  },
+  {
+    "palette_id": "cvd-00279",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d24641",
+      "success": "#319000",
+      "warning": "#d59600",
+      "info": "#03a7e0"
+    }
+  },
+  {
+    "palette_id": "cvd-00280",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df4f23",
+      "success": "#40d2e1",
+      "warning": "#f4cd4c",
+      "info": "#0b4e9d"
+    }
+  },
+  {
+    "palette_id": "cvd-00281",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce333e",
+      "success": "#029c19",
+      "warning": "#d8af00",
+      "info": "#2197cf"
+    }
+  },
+  {
+    "palette_id": "cvd-00282",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e93b1f",
+      "success": "#048f27",
+      "warning": "#cf8e00",
+      "info": "#0097cd"
+    }
+  },
+  {
+    "palette_id": "cvd-00283",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c8512c",
+      "success": "#00d5e1",
+      "warning": "#f7cf61",
+      "info": "#004a7b"
+    }
+  },
+  {
+    "palette_id": "cvd-00284",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d04245",
+      "success": "#009b18",
+      "warning": "#dba700",
+      "info": "#00a3cf"
+    }
+  },
+  {
+    "palette_id": "cvd-00285",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd2736",
+      "success": "#00a325",
+      "warning": "#e49d00",
+      "info": "#00a4c0"
+    }
+  },
+  {
+    "palette_id": "cvd-00286",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce4c29",
+      "success": "#16c9d1",
+      "warning": "#f0d149",
+      "info": "#104f8b"
+    }
+  },
+  {
+    "palette_id": "cvd-00287",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dd5746",
+      "success": "#008c31",
+      "warning": "#e6a900",
+      "info": "#0093d0"
+    }
+  },
+  {
+    "palette_id": "cvd-00288",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df282b",
+      "success": "#089727",
+      "warning": "#dd9e00",
+      "info": "#00a0b9"
+    }
+  },
+  {
+    "palette_id": "cvd-00289",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d03800",
+      "success": "#36cdd0",
+      "warning": "#fbca50",
+      "info": "#004b88"
+    }
+  },
+  {
+    "palette_id": "cvd-00290",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d45544",
+      "success": "#008d36",
+      "warning": "#ebab00",
+      "info": "#00a8d6"
+    }
+  },
+  {
+    "palette_id": "cvd-00291",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d4210c",
+      "success": "#008f2b",
+      "warning": "#dfa400",
+      "info": "#00a1b9"
+    }
+  },
+  {
+    "palette_id": "cvd-00292",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c2463a",
+      "success": "#00cec9",
+      "warning": "#f7c63e",
+      "info": "#00578f"
+    }
+  },
+  {
+    "palette_id": "cvd-00293",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c34535",
+      "success": "#3b8f00",
+      "warning": "#e39f0e",
+      "info": "#00a6bb"
+    }
+  },
+  {
+    "palette_id": "cvd-00294",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d03d36",
+      "success": "#48a03a",
+      "warning": "#e59e00",
+      "info": "#00a8d7"
+    }
+  },
+  {
+    "palette_id": "cvd-00295",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df470b",
+      "success": "#00d7df",
+      "warning": "#f3cc5a",
+      "info": "#194c8a"
+    }
+  },
+  {
+    "palette_id": "cvd-00296",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d62732",
+      "success": "#2a9518",
+      "warning": "#c09800",
+      "info": "#0894c7"
+    }
+  },
+  {
+    "palette_id": "cvd-00297",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df3431",
+      "success": "#008f20",
+      "warning": "#e8a100",
+      "info": "#00a6bc"
+    }
+  },
+  {
+    "palette_id": "cvd-00298",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d64b36",
+      "success": "#2cd9df",
+      "warning": "#ffce47",
+      "info": "#004b82"
+    }
+  },
+  {
+    "palette_id": "cvd-00299",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e9313c",
+      "success": "#4a9c2c",
+      "warning": "#ca9a00",
+      "info": "#00acdb"
+    }
+  },
+  {
+    "palette_id": "cvd-00300",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e3483f",
+      "success": "#3d8d2d",
+      "warning": "#dba900",
+      "info": "#05a3e4"
+    }
+  },
+  {
+    "palette_id": "cvd-00301",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf4029",
+      "success": "#00d7d7",
+      "warning": "#f2d067",
+      "info": "#0d4a8e"
+    }
+  },
+  {
+    "palette_id": "cvd-00302",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e14337",
+      "success": "#4e9e24",
+      "warning": "#d6ad00",
+      "info": "#00a7cb"
+    }
+  },
+  {
+    "palette_id": "cvd-00303",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da2a24",
+      "success": "#009539",
+      "warning": "#e5a500",
+      "info": "#0098cb"
+    }
+  },
+  {
+    "palette_id": "cvd-00304",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd3f30",
+      "success": "#00d2d7",
+      "warning": "#f9da6b",
+      "info": "#004c83"
+    }
+  },
+  {
+    "palette_id": "cvd-00305",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d72d30",
+      "success": "#1d8a34",
+      "warning": "#d39a00",
+      "info": "#27abe0"
+    }
+  },
+  {
+    "palette_id": "cvd-00306",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ca464b",
+      "success": "#009435",
+      "warning": "#cb8e00",
+      "info": "#1fa0dc"
+    }
+  },
+  {
+    "palette_id": "cvd-00307",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd3c0e",
+      "success": "#04cbc8",
+      "warning": "#f2c64e",
+      "info": "#00549b"
+    }
+  },
+  {
+    "palette_id": "cvd-00308",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e14f52",
+      "success": "#009b3c",
+      "warning": "#ca9100",
+      "info": "#0099b3"
+    }
+  },
+  {
+    "palette_id": "cvd-00309",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d64246",
+      "success": "#2b9000",
+      "warning": "#e5a300",
+      "info": "#00aed0"
+    }
+  },
+  {
+    "palette_id": "cvd-00310",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c94724",
+      "success": "#29cad2",
+      "warning": "#fbd46a",
+      "info": "#004d98"
+    }
+  },
+  {
+    "palette_id": "cvd-00311",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d33a3a",
+      "success": "#138c26",
+      "warning": "#d7ad25",
+      "info": "#009ccd"
+    }
+  },
+  {
+    "palette_id": "cvd-00312",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c4463b",
+      "success": "#00911c",
+      "warning": "#ba9400",
+      "info": "#00a5c3"
+    }
+  },
+  {
+    "palette_id": "cvd-00313",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c44937",
+      "success": "#42d6db",
+      "warning": "#f8d662",
+      "info": "#184e91"
+    }
+  },
+  {
+    "palette_id": "cvd-00314",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d32b22",
+      "success": "#128d1d",
+      "warning": "#da9700",
+      "info": "#2e91cb"
+    }
+  },
+  {
+    "palette_id": "cvd-00315",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd4431",
+      "success": "#3b9305",
+      "warning": "#cb8c00",
+      "info": "#00abcf"
+    }
+  },
+  {
+    "palette_id": "cvd-00316",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c74921",
+      "success": "#3ddcdd",
+      "warning": "#f2d048",
+      "info": "#005489"
+    }
+  },
+  {
+    "palette_id": "cvd-00317",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd463e",
+      "success": "#2ea02e",
+      "warning": "#e4a020",
+      "info": "#00a6bd"
+    }
+  },
+  {
+    "palette_id": "cvd-00318",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c9312b",
+      "success": "#50902a",
+      "warning": "#e2ab00",
+      "info": "#00a2cd"
+    }
+  },
+  {
+    "palette_id": "cvd-00319",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c54826",
+      "success": "#49deea",
+      "warning": "#fddc59",
+      "info": "#004784"
+    }
+  },
+  {
+    "palette_id": "cvd-00320",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd3e42",
+      "success": "#00983a",
+      "warning": "#bd9800",
+      "info": "#00b1d0"
+    }
+  },
+  {
+    "palette_id": "cvd-00321",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c83235",
+      "success": "#589c32",
+      "warning": "#cea100",
+      "info": "#0094d7"
+    }
+  },
+  {
+    "palette_id": "cvd-00322",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e14b29",
+      "success": "#00e1ed",
+      "warning": "#f6d655",
+      "info": "#005793"
+    }
+  },
+  {
+    "palette_id": "cvd-00323",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c54743",
+      "success": "#21a326",
+      "warning": "#e39c00",
+      "info": "#00adcb"
+    }
+  },
+  {
+    "palette_id": "cvd-00324",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d4291d",
+      "success": "#408800",
+      "warning": "#deab00",
+      "info": "#00a1d9"
+    }
+  },
+  {
+    "palette_id": "cvd-00325",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d54d31",
+      "success": "#47dcd7",
+      "warning": "#efd569",
+      "info": "#0f4c88"
+    }
+  },
+  {
+    "palette_id": "cvd-00326",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cc333d",
+      "success": "#4d9f00",
+      "warning": "#da9f26",
+      "info": "#00a8d0"
+    }
+  },
+  {
+    "palette_id": "cvd-00327",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e93b2a",
+      "success": "#008f20",
+      "warning": "#ce9300",
+      "info": "#1eace2"
+    }
+  },
+  {
+    "palette_id": "cvd-00328",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d2542e",
+      "success": "#02dedd",
+      "warning": "#ffd656",
+      "info": "#045791"
+    }
+  },
+  {
+    "palette_id": "cvd-00329",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce2d33",
+      "success": "#379d2a",
+      "warning": "#bb9600",
+      "info": "#00aedc"
+    }
+  },
+  {
+    "palette_id": "cvd-00330",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d01b2c",
+      "success": "#238900",
+      "warning": "#c09b00",
+      "info": "#00aedb"
+    }
+  },
+  {
+    "palette_id": "cvd-00331",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d75037",
+      "success": "#3bd3db",
+      "warning": "#f8d660",
+      "info": "#155195"
+    }
+  },
+  {
+    "palette_id": "cvd-00332",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e44b3f",
+      "success": "#1e9530",
+      "warning": "#c59300",
+      "info": "#009ab8"
+    }
+  },
+  {
+    "palette_id": "cvd-00333",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd3c43",
+      "success": "#40951c",
+      "warning": "#deb000",
+      "info": "#0696d9"
+    }
+  },
+  {
+    "palette_id": "cvd-00334",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d24a3c",
+      "success": "#3cdfe1",
+      "warning": "#f5c73d",
+      "info": "#0f52a2"
+    }
+  },
+  {
+    "palette_id": "cvd-00335",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce2e3c",
+      "success": "#009b1a",
+      "warning": "#c49600",
+      "info": "#00a0ce"
+    }
+  },
+  {
+    "palette_id": "cvd-00336",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c5403e",
+      "success": "#00a137",
+      "warning": "#de9d00",
+      "info": "#00a0ce"
+    }
+  },
+  {
+    "palette_id": "cvd-00337",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d43e06",
+      "success": "#00ced8",
+      "warning": "#ffd66e",
+      "info": "#054e8f"
+    }
+  },
+  {
+    "palette_id": "cvd-00338",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d85341",
+      "success": "#269b25",
+      "warning": "#e7a500",
+      "info": "#009ec0"
+    }
+  },
+  {
+    "palette_id": "cvd-00339",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e84239",
+      "success": "#499020",
+      "warning": "#cfa600",
+      "info": "#00a3eb"
+    }
+  },
+  {
+    "palette_id": "cvd-00340",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf442d",
+      "success": "#21cedc",
+      "warning": "#f3c53d",
+      "info": "#005393"
+    }
+  },
+  {
+    "palette_id": "cvd-00341",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d74944",
+      "success": "#23921e",
+      "warning": "#e2a500",
+      "info": "#00a5d5"
+    }
+  },
+  {
+    "palette_id": "cvd-00342",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db2f11",
+      "success": "#489500",
+      "warning": "#cc9100",
+      "info": "#279cd2"
+    }
+  },
+  {
+    "palette_id": "cvd-00343",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da4b2c",
+      "success": "#19d2de",
+      "warning": "#f6d768",
+      "info": "#054a82"
+    }
+  },
+  {
+    "palette_id": "cvd-00344",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ca4648",
+      "success": "#078d00",
+      "warning": "#bf9300",
+      "info": "#00aed1"
+    }
+  },
+  {
+    "palette_id": "cvd-00345",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c64934",
+      "success": "#0d9922",
+      "warning": "#c29700",
+      "info": "#009bd4"
+    }
+  },
+  {
+    "palette_id": "cvd-00346",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d44b3d",
+      "success": "#00d5e3",
+      "warning": "#eec65d",
+      "info": "#06588d"
+    }
+  },
+  {
+    "palette_id": "cvd-00347",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e0474e",
+      "success": "#319944",
+      "warning": "#c98d00",
+      "info": "#00a8e5"
+    }
+  },
+  {
+    "palette_id": "cvd-00348",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d63a3f",
+      "success": "#409433",
+      "warning": "#dfa600",
+      "info": "#00a5dd"
+    }
+  },
+  {
+    "palette_id": "cvd-00349",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dd4627",
+      "success": "#20ddd8",
+      "warning": "#fcd248",
+      "info": "#174da1"
+    }
+  },
+  {
+    "palette_id": "cvd-00350",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d95a45",
+      "success": "#2a9a35",
+      "warning": "#cf9a00",
+      "info": "#009ccc"
+    }
+  },
+  {
+    "palette_id": "cvd-00351",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf402c",
+      "success": "#009439",
+      "warning": "#c19a00",
+      "info": "#00a2d0"
+    }
+  },
+  {
+    "palette_id": "cvd-00352",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d1502b",
+      "success": "#00cedd",
+      "warning": "#f1cb3c",
+      "info": "#004a79"
+    }
+  },
+  {
+    "palette_id": "cvd-00353",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ca313c",
+      "success": "#2a9a28",
+      "warning": "#eba400",
+      "info": "#359ed6"
+    }
+  },
+  {
+    "palette_id": "cvd-00354",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd3b36",
+      "success": "#008b24",
+      "warning": "#e9a700",
+      "info": "#0097c3"
+    }
+  },
+  {
+    "palette_id": "cvd-00355",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da4535",
+      "success": "#00dfd7",
+      "warning": "#f9cd54",
+      "info": "#004f8f"
+    }
+  },
+  {
+    "palette_id": "cvd-00356",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d92f2d",
+      "success": "#009024",
+      "warning": "#ce9100",
+      "info": "#009fc3"
+    }
+  },
+  {
+    "palette_id": "cvd-00357",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d1301e",
+      "success": "#3c8e00",
+      "warning": "#eba200",
+      "info": "#0098bf"
+    }
+  },
+  {
+    "palette_id": "cvd-00358",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d74c3d",
+      "success": "#3fdad6",
+      "warning": "#fdd460",
+      "info": "#174384"
+    }
+  },
+  {
+    "palette_id": "cvd-00359",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e73f3f",
+      "success": "#41952d",
+      "warning": "#d9ab2d",
+      "info": "#00a0e0"
+    }
+  },
+  {
+    "palette_id": "cvd-00360",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ed3d38",
+      "success": "#58982f",
+      "warning": "#e2ad2f",
+      "info": "#00a2c5"
+    }
+  },
+  {
+    "palette_id": "cvd-00361",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cc3b00",
+      "success": "#00d1cd",
+      "warning": "#f7d169",
+      "info": "#134d97"
+    }
+  },
+  {
+    "palette_id": "cvd-00362",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d42026",
+      "success": "#45a100",
+      "warning": "#ea9f00",
+      "info": "#00a2d5"
+    }
+  },
+  {
+    "palette_id": "cvd-00363",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d33d29",
+      "success": "#339500",
+      "warning": "#c39500",
+      "info": "#009cbc"
+    }
+  },
+  {
+    "palette_id": "cvd-00364",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d4532c",
+      "success": "#41ddde",
+      "warning": "#efd167",
+      "info": "#0b5190"
+    }
+  },
+  {
+    "palette_id": "cvd-00365",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d52a2c",
+      "success": "#389d00",
+      "warning": "#c49b00",
+      "info": "#00afd2"
+    }
+  },
+  {
+    "palette_id": "cvd-00366",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e83333",
+      "success": "#439707",
+      "warning": "#ce9000",
+      "info": "#00a1c2"
+    }
+  },
+  {
+    "palette_id": "cvd-00367",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e04d2b",
+      "success": "#00d5e3",
+      "warning": "#f8c93e",
+      "info": "#005386"
+    }
+  },
+  {
+    "palette_id": "cvd-00368",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d63b33",
+      "success": "#3f8a00",
+      "warning": "#c58f00",
+      "info": "#00a8d6"
+    }
+  },
+  {
+    "palette_id": "cvd-00369",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d6473b",
+      "success": "#419023",
+      "warning": "#df9900",
+      "info": "#00b1c9"
+    }
+  },
+  {
+    "palette_id": "cvd-00370",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d44c25",
+      "success": "#32d1da",
+      "warning": "#efcd63",
+      "info": "#004f8d"
+    }
+  },
+  {
+    "palette_id": "cvd-00371",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db3032",
+      "success": "#009229",
+      "warning": "#c9a300",
+      "info": "#18a9e2"
+    }
+  },
+  {
+    "palette_id": "cvd-00372",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d82c32",
+      "success": "#009439",
+      "warning": "#cd9300",
+      "info": "#009fbb"
+    }
+  },
+  {
+    "palette_id": "cvd-00373",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d74c1c",
+      "success": "#37d7d6",
+      "warning": "#ffd879",
+      "info": "#00588e"
+    }
+  },
+  {
+    "palette_id": "cvd-00374",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ca3f42",
+      "success": "#459d40",
+      "warning": "#d9a722",
+      "info": "#00a3cc"
+    }
+  },
+  {
+    "palette_id": "cvd-00375",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e34b43",
+      "success": "#318a04",
+      "warning": "#d29000",
+      "info": "#0098cf"
+    }
+  },
+  {
+    "palette_id": "cvd-00376",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ca4a2d",
+      "success": "#2ccfc8",
+      "warning": "#ffd353",
+      "info": "#01529c"
+    }
+  },
+  {
+    "palette_id": "cvd-00377",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e24e42",
+      "success": "#4d9f2d",
+      "warning": "#cda402",
+      "info": "#00aabf"
+    }
+  },
+  {
+    "palette_id": "cvd-00378",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d22638",
+      "success": "#00932e",
+      "warning": "#d49400",
+      "info": "#00a4ba"
+    }
+  },
+  {
+    "palette_id": "cvd-00379",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cd392e",
+      "success": "#26d8d7",
+      "warning": "#f4cc44",
+      "info": "#154893"
+    }
+  },
+  {
+    "palette_id": "cvd-00380",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dd5149",
+      "success": "#439100",
+      "warning": "#cf9300",
+      "info": "#00a3d1"
+    }
+  },
+  {
+    "palette_id": "cvd-00381",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e53541",
+      "success": "#2d9800",
+      "warning": "#c69100",
+      "info": "#00a5e9"
+    }
+  },
+  {
+    "palette_id": "cvd-00382",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db4026",
+      "success": "#00dbeb",
+      "warning": "#fcd561",
+      "info": "#004b8c"
+    }
+  },
+  {
+    "palette_id": "cvd-00383",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e93637",
+      "success": "#2e9641",
+      "warning": "#c59200",
+      "info": "#00a3be"
+    }
+  },
+  {
+    "palette_id": "cvd-00384",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db3a28",
+      "success": "#1e942d",
+      "warning": "#e9a000",
+      "info": "#009ed6"
+    }
+  },
+  {
+    "palette_id": "cvd-00385",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da471a",
+      "success": "#41dbd5",
+      "warning": "#f4d457",
+      "info": "#1b4384"
+    }
+  },
+  {
+    "palette_id": "cvd-00386",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da4245",
+      "success": "#25882b",
+      "warning": "#eca836",
+      "info": "#0097c5"
+    }
+  },
+  {
+    "palette_id": "cvd-00387",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c64641",
+      "success": "#31963d",
+      "warning": "#ca9e00",
+      "info": "#009de3"
+    }
+  },
+  {
+    "palette_id": "cvd-00388",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#de4326",
+      "success": "#00d3dc",
+      "warning": "#f3cb4b",
+      "info": "#004d8a"
+    }
+  },
+  {
+    "palette_id": "cvd-00389",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e73a46",
+      "success": "#4c9a00",
+      "warning": "#eba300",
+      "info": "#0098c3"
+    }
+  },
+  {
+    "palette_id": "cvd-00390",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e4302e",
+      "success": "#009031",
+      "warning": "#d6a100",
+      "info": "#009bc7"
+    }
+  },
+  {
+    "palette_id": "cvd-00391",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cf451b",
+      "success": "#1ddae8",
+      "warning": "#fad760",
+      "info": "#00498e"
+    }
+  },
+  {
+    "palette_id": "cvd-00392",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ee3a2c",
+      "success": "#468d00",
+      "warning": "#cda000",
+      "info": "#009fde"
+    }
+  },
+  {
+    "palette_id": "cvd-00393",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#dc2733",
+      "success": "#188a36",
+      "warning": "#daaf01",
+      "info": "#00a8c0"
+    }
+  },
+  {
+    "palette_id": "cvd-00394",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d24c39",
+      "success": "#00cfde",
+      "warning": "#fcd359",
+      "info": "#004976"
+    }
+  },
+  {
+    "palette_id": "cvd-00395",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d33836",
+      "success": "#2b9a00",
+      "warning": "#c58d00",
+      "info": "#0099c6"
+    }
+  },
+  {
+    "palette_id": "cvd-00396",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e13e44",
+      "success": "#36a304",
+      "warning": "#e4ad00",
+      "info": "#009cb9"
+    }
+  },
+  {
+    "palette_id": "cvd-00397",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d75241",
+      "success": "#0cd3e2",
+      "warning": "#fdcc53",
+      "info": "#164a8f"
+    }
+  },
+  {
+    "palette_id": "cvd-00398",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ec3d41",
+      "success": "#158b24",
+      "warning": "#d0a700",
+      "info": "#009dbc"
+    }
+  },
+  {
+    "palette_id": "cvd-00399",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c84d3d",
+      "success": "#358b27",
+      "warning": "#e7a300",
+      "info": "#009db1"
+    }
+  },
+  {
+    "palette_id": "cvd-00400",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cc4d41",
+      "success": "#3bd3d7",
+      "warning": "#eec934",
+      "info": "#00468a"
+    }
+  },
+  {
+    "palette_id": "cvd-00401",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e22931",
+      "success": "#008f30",
+      "warning": "#e3a500",
+      "info": "#009abb"
+    }
+  },
+  {
+    "palette_id": "cvd-00402",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d02b26",
+      "success": "#2ea21f",
+      "warning": "#c88b00",
+      "info": "#00a5f0"
+    }
+  },
+  {
+    "palette_id": "cvd-00403",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#db3f10",
+      "success": "#00d5e1",
+      "warning": "#fbcf64",
+      "info": "#005293"
+    }
+  },
+  {
+    "palette_id": "cvd-00404",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d74132",
+      "success": "#1b8937",
+      "warning": "#e6a500",
+      "info": "#00a4ca"
+    }
+  },
+  {
+    "palette_id": "cvd-00405",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c63e3a",
+      "success": "#008a32",
+      "warning": "#e0a100",
+      "info": "#00a1bc"
+    }
+  },
+  {
+    "palette_id": "cvd-00406",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d45443",
+      "success": "#00d3dc",
+      "warning": "#ffd868",
+      "info": "#00497a"
+    }
+  },
+  {
+    "palette_id": "cvd-00407",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d4514a",
+      "success": "#4b9709",
+      "warning": "#d5a100",
+      "info": "#00a0b7"
+    }
+  },
+  {
+    "palette_id": "cvd-00408",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ce2a33",
+      "success": "#3aa13d",
+      "warning": "#e19900",
+      "info": "#009ee8"
+    }
+  },
+  {
+    "palette_id": "cvd-00409",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#df4639",
+      "success": "#2fd7d6",
+      "warning": "#ffca46",
+      "info": "#004281"
+    }
+  },
+  {
+    "palette_id": "cvd-00410",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#de4c48",
+      "success": "#439400",
+      "warning": "#d19400",
+      "info": "#00a4da"
+    }
+  },
+  {
+    "palette_id": "cvd-00411",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#da3921",
+      "success": "#168d39",
+      "warning": "#dc9c26",
+      "info": "#00a7cd"
+    }
+  },
+  {
+    "palette_id": "cvd-00412",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d54f34",
+      "success": "#40d7d2",
+      "warning": "#efca51",
+      "info": "#00477a"
+    }
+  },
+  {
+    "palette_id": "cvd-00413",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c34144",
+      "success": "#00a33e",
+      "warning": "#ce9a00",
+      "info": "#0098b9"
+    }
+  },
+  {
+    "palette_id": "cvd-00414",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#e54542",
+      "success": "#359d00",
+      "warning": "#c48e00",
+      "info": "#009fbf"
+    }
+  },
+  {
+    "palette_id": "cvd-00415",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#c34439",
+      "success": "#24d8d7",
+      "warning": "#f3cc43",
+      "info": "#014a90"
+    }
+  },
+  {
+    "palette_id": "cvd-00416",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#cb4647",
+      "success": "#00a61c",
+      "warning": "#d3a700",
+      "info": "#00a5ca"
+    }
+  },
+  {
+    "palette_id": "cvd-00417",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d74c42",
+      "success": "#2a943c",
+      "warning": "#bc9200",
+      "info": "#0092d1"
+    }
+  },
+  {
+    "palette_id": "cvd-00418",
+    "kind": "cvd_safe",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d33b2f",
+      "success": "#37d4e1",
+      "warning": "#fbd749",
+      "info": "#004d8b"
+    }
+  },
+  {
+    "palette_id": "cvd-00419",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#ec3942",
+      "success": "#449900",
+      "warning": "#e8a200",
+      "info": "#00a8c7"
+    }
+  },
+  {
+    "palette_id": "cvd-00420",
+    "kind": "collision_trap",
+    "min_delta_e": 0.08,
+    "tokens": {
+      "danger": "#d93824",
+      "success": "#3b8800",
+      "warning": "#d69f1a",
+      "info": "#00aec9"
+    }
+  }
+]

@@ -1,5 +1,6 @@
 import unittest
-from wcag_audit import contrast_ratio, grade_contrast, audit_palette
+
+from wcag_audit import audit_palette, contrast_ratio, grade_contrast
 
 
 class TestWcagAudit(unittest.TestCase):

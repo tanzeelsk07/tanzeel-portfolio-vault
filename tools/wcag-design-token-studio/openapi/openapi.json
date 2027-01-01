@@ -1,0 +1,1098 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WCAG Design Token Studio API",
+    "description": "Color-science engine providing WCAG 2.1 contrast auditing, APCA Lc perceptual contrast, OKLCH auto-remediation, Brettel/Vienot CVD simulation, UX component accessibility validation, and W3C DTCG multi-target exporters.",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Metrics",
+        "operationId": "metrics_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audit": {
+      "post": {
+        "tags": [
+          "color-science"
+        ],
+        "summary": "Audit Palette Endpoint",
+        "operationId": "audit_palette_endpoint_v1_audit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaletteAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaletteAuditResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/remediate": {
+      "post": {
+        "tags": [
+          "color-science"
+        ],
+        "summary": "Remediate Endpoint",
+        "operationId": "remediate_endpoint_v1_remediate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemediationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemediationResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cvd/audit": {
+      "post": {
+        "tags": [
+          "color-science"
+        ],
+        "summary": "Cvd Audit Endpoint",
+        "operationId": "cvd_audit_endpoint_v1_cvd_audit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CvdAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvdAuditResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/export": {
+      "post": {
+        "tags": [
+          "tokens-and-exports"
+        ],
+        "summary": "Export Endpoint",
+        "operationId": "export_endpoint_v1_export_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/presets": {
+      "get": {
+        "tags": [
+          "tokens-and-exports"
+        ],
+        "summary": "List Presets",
+        "operationId": "list_presets_v1_presets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Presets V1 Presets Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/presets/{preset_id}": {
+      "get": {
+        "tags": [
+          "tokens-and-exports"
+        ],
+        "summary": "Get Preset",
+        "operationId": "get_preset_v1_presets__preset_id__get",
+        "parameters": [
+          {
+            "name": "preset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Preset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Preset V1 Presets  Preset Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ux/audit": {
+      "post": {
+        "tags": [
+          "ux-validators"
+        ],
+        "summary": "Ux Audit Endpoint",
+        "operationId": "ux_audit_endpoint_v1_ux_audit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UxAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UxAuditResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ContrastPairResult": {
+        "properties": {
+          "fg": {
+            "type": "string",
+            "title": "Fg"
+          },
+          "fg_hex": {
+            "type": "string",
+            "title": "Fg Hex"
+          },
+          "bg": {
+            "type": "string",
+            "title": "Bg"
+          },
+          "bg_hex": {
+            "type": "string",
+            "title": "Bg Hex"
+          },
+          "wcag_ratio": {
+            "type": "number",
+            "title": "Wcag Ratio"
+          },
+          "wcag_grade": {
+            "type": "string",
+            "title": "Wcag Grade"
+          },
+          "passes_aa": {
+            "type": "boolean",
+            "title": "Passes Aa"
+          },
+          "passes_aaa": {
+            "type": "boolean",
+            "title": "Passes Aaa"
+          },
+          "passes_ui_non_text": {
+            "type": "boolean",
+            "title": "Passes Ui Non Text"
+          },
+          "apca_lc": {
+            "type": "number",
+            "title": "Apca Lc"
+          },
+          "apca_grade": {
+            "type": "string",
+            "title": "Apca Grade"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "fg",
+          "fg_hex",
+          "bg",
+          "bg_hex",
+          "wcag_ratio",
+          "wcag_grade",
+          "passes_aa",
+          "passes_aaa",
+          "passes_ui_non_text",
+          "apca_lc",
+          "apca_grade"
+        ],
+        "title": "ContrastPairResult"
+      },
+      "CvdAuditRequest": {
+        "properties": {
+          "tokens": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "minProperties": 2,
+            "title": "Tokens"
+          },
+          "min_delta_e": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.01,
+            "title": "Min Delta E",
+            "default": 0.08
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tokens"
+        ],
+        "title": "CvdAuditRequest"
+      },
+      "CvdAuditResponse": {
+        "properties": {
+          "simulated": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Simulated"
+          },
+          "total_mode_pairs": {
+            "type": "integer",
+            "title": "Total Mode Pairs"
+          },
+          "distinguishable_pairs": {
+            "type": "integer",
+            "title": "Distinguishable Pairs"
+          },
+          "separation_rate": {
+            "type": "number",
+            "title": "Separation Rate"
+          },
+          "collisions": {
+            "items": {
+              "$ref": "#/components/schemas/CvdCollisionPair"
+            },
+            "type": "array",
+            "title": "Collisions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "simulated",
+          "total_mode_pairs",
+          "distinguishable_pairs",
+          "separation_rate",
+          "collisions"
+        ],
+        "title": "CvdAuditResponse"
+      },
+      "CvdCollisionPair": {
+        "properties": {
+          "mode": {
+            "$ref": "#/components/schemas/CvdMode"
+          },
+          "token_a": {
+            "type": "string",
+            "title": "Token A"
+          },
+          "token_b": {
+            "type": "string",
+            "title": "Token B"
+          },
+          "sim_a": {
+            "type": "string",
+            "title": "Sim A"
+          },
+          "sim_b": {
+            "type": "string",
+            "title": "Sim B"
+          },
+          "delta_e": {
+            "type": "number",
+            "title": "Delta E"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "token_a",
+          "token_b",
+          "sim_a",
+          "sim_b",
+          "delta_e"
+        ],
+        "title": "CvdCollisionPair"
+      },
+      "CvdMode": {
+        "type": "string",
+        "enum": [
+          "normal",
+          "protanopia",
+          "deuteranopia",
+          "tritanopia",
+          "achromatopsia"
+        ],
+        "title": "CvdMode"
+      },
+      "ExportFormat": {
+        "type": "string",
+        "enum": [
+          "css",
+          "scss",
+          "tailwind",
+          "tailwind_json",
+          "w3c",
+          "figma",
+          "unreal_json",
+          "unreal_ini",
+          "android_xml"
+        ],
+        "title": "ExportFormat"
+      },
+      "ExportRequest": {
+        "properties": {
+          "tokens": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Tokens"
+          },
+          "format": {
+            "$ref": "#/components/schemas/ExportFormat",
+            "default": "css"
+          },
+          "dark_tokens": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dark Tokens"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tokens"
+        ],
+        "title": "ExportRequest"
+      },
+      "ExportResponse": {
+        "properties": {
+          "format": {
+            "$ref": "#/components/schemas/ExportFormat"
+          },
+          "token_count": {
+            "type": "integer",
+            "title": "Token Count"
+          },
+          "output": {
+            "type": "string",
+            "title": "Output"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "format",
+          "token_count",
+          "output"
+        ],
+        "title": "ExportResponse"
+      },
+      "FocusItemSpec": {
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          },
+          "tab_index": {
+            "type": "integer",
+            "title": "Tab Index",
+            "default": 0
+          },
+          "has_aria_label": {
+            "type": "boolean",
+            "title": "Has Aria Label",
+            "default": true
+          },
+          "traps_focus": {
+            "type": "boolean",
+            "title": "Traps Focus",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "item_id"
+        ],
+        "title": "FocusItemSpec"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "checks": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Checks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version",
+          "checks"
+        ],
+        "title": "HealthResponse"
+      },
+      "MotionSpec": {
+        "properties": {
+          "effect_id": {
+            "type": "string",
+            "title": "Effect Id"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Duration Ms"
+          },
+          "flashes_per_sec": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Flashes Per Sec",
+            "default": 0.0
+          },
+          "respects_reduced_motion": {
+            "type": "boolean",
+            "title": "Respects Reduced Motion",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "effect_id",
+          "duration_ms"
+        ],
+        "title": "MotionSpec"
+      },
+      "PaletteAuditRequest": {
+        "properties": {
+          "tokens": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "minProperties": 2,
+            "title": "Tokens"
+          },
+          "min_ratio": {
+            "type": "number",
+            "maximum": 21.0,
+            "minimum": 1.0,
+            "title": "Min Ratio",
+            "default": 4.5
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tokens"
+        ],
+        "title": "PaletteAuditRequest"
+      },
+      "PaletteAuditResponse": {
+        "properties": {
+          "total_pairs": {
+            "type": "integer",
+            "title": "Total Pairs"
+          },
+          "passing_pairs": {
+            "type": "integer",
+            "title": "Passing Pairs"
+          },
+          "aaa_pairs": {
+            "type": "integer",
+            "title": "Aaa Pairs"
+          },
+          "apca_readable_pairs": {
+            "type": "integer",
+            "title": "Apca Readable Pairs"
+          },
+          "min_ratio": {
+            "type": "number",
+            "title": "Min Ratio"
+          },
+          "pairs": {
+            "items": {
+              "$ref": "#/components/schemas/ContrastPairResult"
+            },
+            "type": "array",
+            "title": "Pairs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "total_pairs",
+          "passing_pairs",
+          "aaa_pairs",
+          "apca_readable_pairs",
+          "min_ratio",
+          "pairs"
+        ],
+        "title": "PaletteAuditResponse"
+      },
+      "RemediationRequest": {
+        "properties": {
+          "fg_hex": {
+            "type": "string",
+            "title": "Fg Hex"
+          },
+          "bg_hex": {
+            "type": "string",
+            "title": "Bg Hex"
+          },
+          "target_wcag": {
+            "type": "number",
+            "maximum": 21.0,
+            "minimum": 1.0,
+            "title": "Target Wcag",
+            "default": 4.5
+          },
+          "target_apca": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 106.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Apca"
+          },
+          "lock_chroma": {
+            "type": "boolean",
+            "title": "Lock Chroma",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "fg_hex",
+          "bg_hex"
+        ],
+        "title": "RemediationRequest"
+      },
+      "RemediationResult": {
+        "properties": {
+          "fg_before": {
+            "type": "string",
+            "title": "Fg Before"
+          },
+          "fg_after": {
+            "type": "string",
+            "title": "Fg After"
+          },
+          "bg_hex": {
+            "type": "string",
+            "title": "Bg Hex"
+          },
+          "target_wcag": {
+            "type": "number",
+            "title": "Target Wcag"
+          },
+          "target_apca": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Apca"
+          },
+          "wcag_before": {
+            "type": "number",
+            "title": "Wcag Before"
+          },
+          "wcag_after": {
+            "type": "number",
+            "title": "Wcag After"
+          },
+          "apca_before": {
+            "type": "number",
+            "title": "Apca Before"
+          },
+          "apca_after": {
+            "type": "number",
+            "title": "Apca After"
+          },
+          "delta_l": {
+            "type": "number",
+            "title": "Delta L"
+          },
+          "delta_c": {
+            "type": "number",
+            "title": "Delta C"
+          },
+          "delta_h": {
+            "type": "number",
+            "title": "Delta H"
+          },
+          "achieved": {
+            "type": "boolean",
+            "title": "Achieved"
+          },
+          "strategy": {
+            "type": "string",
+            "title": "Strategy"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "fg_before",
+          "fg_after",
+          "bg_hex",
+          "target_wcag",
+          "wcag_before",
+          "wcag_after",
+          "apca_before",
+          "apca_after",
+          "delta_l",
+          "delta_c",
+          "delta_h",
+          "achieved",
+          "strategy"
+        ],
+        "title": "RemediationResult"
+      },
+      "TouchTargetSpec": {
+        "properties": {
+          "control_id": {
+            "type": "string",
+            "title": "Control Id"
+          },
+          "width_px": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Width Px"
+          },
+          "height_px": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Height Px"
+          },
+          "platform": {
+            "type": "string",
+            "title": "Platform",
+            "default": "web"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "control_id",
+          "width_px",
+          "height_px"
+        ],
+        "title": "TouchTargetSpec"
+      },
+      "TypographySpec": {
+        "properties": {
+          "base_px": {
+            "type": "number",
+            "maximum": 40.0,
+            "minimum": 8.0,
+            "title": "Base Px",
+            "default": 16.0
+          },
+          "scale_ratio": {
+            "type": "number",
+            "maximum": 2.5,
+            "minimum": 1.0,
+            "title": "Scale Ratio",
+            "default": 1.25
+          },
+          "body_line_height": {
+            "type": "number",
+            "maximum": 3.0,
+            "minimum": 0.8,
+            "title": "Body Line Height",
+            "default": 1.5
+          },
+          "clamp_expression": {
+            "type": "string",
+            "title": "Clamp Expression",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "TypographySpec"
+      },
+      "UxAuditRequest": {
+        "properties": {
+          "focus_ring_fg": {
+            "type": "string",
+            "title": "Focus Ring Fg",
+            "default": "#5aa7ff"
+          },
+          "focus_ring_bg": {
+            "type": "string",
+            "title": "Focus Ring Bg",
+            "default": "#0a0f16"
+          },
+          "focus_outline_px": {
+            "type": "number",
+            "title": "Focus Outline Px",
+            "default": 2.0
+          },
+          "focus_items": {
+            "items": {
+              "$ref": "#/components/schemas/FocusItemSpec"
+            },
+            "type": "array",
+            "title": "Focus Items"
+          },
+          "touch_targets": {
+            "items": {
+              "$ref": "#/components/schemas/TouchTargetSpec"
+            },
+            "type": "array",
+            "title": "Touch Targets"
+          },
+          "typography": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TypographySpec"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "motions": {
+            "items": {
+              "$ref": "#/components/schemas/MotionSpec"
+            },
+            "type": "array",
+            "title": "Motions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "UxAuditRequest"
+      },
+      "UxAuditResponse": {
+        "properties": {
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "failures": {
+            "type": "integer",
+            "title": "Failures"
+          },
+          "warnings": {
+            "type": "integer",
+            "title": "Warnings"
+          },
+          "focus_ring_ratio": {
+            "type": "number",
+            "title": "Focus Ring Ratio"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/UxFinding"
+            },
+            "type": "array",
+            "title": "Findings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "passed",
+          "failures",
+          "warnings",
+          "focus_ring_ratio",
+          "findings"
+        ],
+        "title": "UxAuditResponse"
+      },
+      "UxFinding": {
+        "properties": {
+          "check": {
+            "type": "string",
+            "title": "Check"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "check",
+          "severity",
+          "target",
+          "message"
+        ],
+        "title": "UxFinding"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
