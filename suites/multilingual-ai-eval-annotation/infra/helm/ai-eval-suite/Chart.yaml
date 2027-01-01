@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ai-eval-suite
+description: Helm chart for multilingual-ai-eval-annotation FastAPI service
+type: application
+version: 3.0.0
+appVersion: "3.0.0"

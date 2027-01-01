@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "billable_in_tokens": {
+      "title": "Billable In Tokens",
+      "type": "integer"
+    },
+    "billable_out_tokens": {
+      "title": "Billable Out Tokens",
+      "type": "integer"
+    },
+    "estimated_cost_usd": {
+      "title": "Estimated Cost Usd",
+      "type": "number"
+    },
+    "cost_per_task_usd": {
+      "title": "Cost Per Task Usd",
+      "type": "number"
+    }
+  },
+  "required": [
+    "billable_in_tokens",
+    "billable_out_tokens",
+    "estimated_cost_usd",
+    "cost_per_task_usd"
+  ],
+  "title": "TokenBudgetResponse",
+  "type": "object"
+}

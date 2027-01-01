@@ -1,0 +1,28 @@
+services:
+  ai-eval-suite:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: multilingual-ai-eval-annotation:3.0.0
+    container_name: multilingual-ai-eval-annotation
+    ports:
+      - "8005:8005"
+    environment:
+      APP_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8005"
+      LOG_LEVEL: INFO
+      LOG_FORMAT: json
+      DB_PATH: /app/artifacts/annotation_store.db
+    volumes:
+      - eval_data:/app/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8005/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  eval_data:

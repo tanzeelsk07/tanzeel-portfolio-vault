@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="RLHF pairwise review, Elo and Bradley-Terry leaderboard, Cohen/Fleiss/Krippendorff IAA, Coding-AI rubric grader, and EN/HI/MR multilingual NLP parity workbench.">
+  <title>Multilingual AI Eval &amp; Annotation Suite — RLHF, IAA &amp; NLP Workbench</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("ai-eval-scheme");
+        if (saved === "light" || saved === "dark") {
+          document.querySelector('meta[name="color-scheme"]').setAttribute("content", saved);
+        }
+      } catch (_err) {
+        // Ignore storage errors in restricted browsing contexts.
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/styles/tokens.css">
+  <link rel="stylesheet" href="web/styles/layout.css">
+  <link rel="stylesheet" href="web/styles/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to evaluation workbench</a>
+
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">AE</div>
+      <div>
+        <h1 class="brand-title">Multilingual AI Eval &amp; Annotation Suite</h1>
+        <p class="brand-subtitle">RLHF Pairwise · Bradley-Terry / Elo · IAA · Coding-AI Grader · EN / HI / MR NLP</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <label class="inline-field api-field" for="api-base">
+        <span>API</span>
+        <input id="api-base" type="url" placeholder="Offline (local engine)" aria-label="Optional FastAPI base URL">
+      </label>
+      <button id="api-connect-btn" class="btn btn-ghost" type="button">Check API</button>
+      <span id="engine-status" class="status-pill" data-mode="local">Local Engine</span>
+      <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Toggle color theme" title="Toggle light or dark theme">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tab-bar" role="tablist" aria-label="Evaluation modules">
+    <button class="tab-btn" role="tab" id="tab-rlhf" aria-selected="true" aria-controls="panel-rlhf" data-tab="rlhf">Pairwise RLHF Review</button>
+    <button class="tab-btn" role="tab" id="tab-iaa" aria-selected="false" aria-controls="panel-iaa" data-tab="iaa">IAA &amp; Drift Inspector</button>
+    <button class="tab-btn" role="tab" id="tab-coding" aria-selected="false" aria-controls="panel-coding" data-tab="coding">Coding-AI Rubric Grader</button>
+    <button class="tab-btn" role="tab" id="tab-ml" aria-selected="false" aria-controls="panel-ml" data-tab="ml">EN / HI / MR Parity &amp; CMI</button>
+  </nav>
+
+  <main id="main-content" class="workspace">
+    <section id="panel-rlhf" class="tab-panel" role="tabpanel" aria-labelledby="tab-rlhf">
+      <div class="split-grid">
+        <div class="pane">
+          <div class="pane-head">
+            <h2>Pairwise Evaluation Arena</h2>
+            <select id="rlhf-task-select" aria-label="Select evaluation task"></select>
+          </div>
+          <p id="rlhf-prompt" class="prompt-box"></p>
+          <div class="compare-grid">
+            <article class="response-card">
+              <div class="card-head">
+                <strong id="label-model-a">Model A</strong>
+                <span class="badge">Candidate A</span>
+              </div>
+              <pre id="resp-model-a" class="resp-body"></pre>
+            </article>
+            <article class="response-card">
+              <div class="card-head">
+                <strong id="label-model-b">Model B</strong>
+                <span class="badge">Candidate B</span>
+              </div>
+              <pre id="resp-model-b" class="resp-body"></pre>
+            </article>
+          </div>
+
+          <div class="rubric-box">
+            <h3>Weighted Rubric Axes</h3>
+            <div id="rubric-sliders" class="slider-grid"></div>
+            <div class="vote-bar">
+              <button class="btn btn-primary" type="button" data-vote="a">Prefer A</button>
+              <button class="btn" type="button" data-vote="tie">Tie</button>
+              <button class="btn btn-primary" type="button" data-vote="b">Prefer B</button>
+              <span id="rubric-weighted-readout" class="mono muted"></span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="pane">
+          <div class="pane-head">
+            <h2>Elo &amp; Bradley-Terry Leaderboard</h2>
+            <span id="lb-vote-count" class="badge">0 votes</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>BT</th>
+                  <th>95% CI</th>
+                  <th>Elo</th>
+                  <th>Win%</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body"></tbody>
+            </table>
+          </div>
+          <p class="hint">Submitting a preference vote updates Elo zero-sum scores and Bradley-Terry MLE strengths in real time (persists to SQLite WAL when FastAPI :8005 is live).</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="panel-iaa" class="tab-panel" role="tabpanel" aria-labelledby="tab-iaa" hidden>
+      <div class="split-grid">
+        <aside class="pane">
+          <div class="pane-head">
+            <h2>Ratings Matrix (Items × Raters)</h2>
+            <div class="filter-row">
+              <select id="iaa-cohort-select" aria-label="Select annotator cohort">
+                <option value="high">High Agreement</option>
+                <option value="moderate">Moderate Agreement</option>
+                <option value="noisy">Noisy / Random</option>
+              </select>
+              <select id="iaa-mode-select" aria-label="Select Krippendorff metric">
+                <option value="ordinal">Ordinal</option>
+                <option value="nominal">Nominal</option>
+              </select>
+            </div>
+          </div>
+          <textarea id="iaa-matrix-input" class="code-area" spellcheck="false" aria-label="Ratings matrix JSON"></textarea>
+          <button id="iaa-compute-btn" class="btn btn-primary" type="button">Compute IAA</button>
+          <p id="iaa-error" class="error-banner" role="alert" hidden></p>
+        </aside>
+
+        <div class="pane">
+          <div class="pane-head">
+            <h2>Agreement Telemetry &amp; Drift Alerts</h2>
+            <span id="iaa-interp-badge" class="badge">—</span>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-box"><span>Cohen's κ (Mean)</span><strong id="iaa-cohen">—</strong></div>
+            <div class="metric-box"><span>Fleiss' κ</span><strong id="iaa-fleiss">—</strong></div>
+            <div class="metric-box"><span>Krippendorff's α</span><strong id="iaa-alpha">—</strong></div>
+            <div class="metric-box"><span>Items × Raters</span><strong id="iaa-dims">—</strong></div>
+          </div>
+
+          <h3 class="section-sub">Annotator Calibration &amp; Speeding Alerts</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Annotator</th>
+                  <th>Golden Accuracy</th>
+                  <th>Median Dwell</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="drift-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-coding" class="tab-panel" role="tabpanel" aria-labelledby="tab-coding" hidden>
+      <div class="split-grid">
+        <div class="pane">
+          <div class="pane-head">
+            <h2>Coding-AI Submission Grader</h2>
+            <div class="filter-row">
+              <select id="code-sample-select" aria-label="Load sample code"></select>
+              <select id="code-lang-select" aria-label="Code language">
+                <option value="python">Python</option>
+                <option value="cpp">C++ / UE5</option>
+                <option value="sql">SQL</option>
+                <option value="javascript">JavaScript</option>
+              </select>
+            </div>
+          </div>
+          <textarea id="code-input" class="code-area" spellcheck="false" aria-label="Source code to grade"></textarea>
+          <button id="code-grade-btn" class="btn btn-primary" type="button">Run Rubric &amp; API Grounding</button>
+        </div>
+
+        <aside class="pane">
+          <div class="pane-head">
+            <h2>Diagnostics &amp; Remediation Hints</h2>
+            <span id="code-verdict-badge" class="badge">—</span>
+          </div>
+          <div class="metrics-grid metrics-2">
+            <div class="metric-box"><span>Rubric Score</span><strong id="code-score">—</strong></div>
+            <div class="metric-box"><span>Hallucinated APIs</span><strong id="code-halluc">—</strong></div>
+          </div>
+          <ul id="code-findings-list" class="findings-list"></ul>
+          <p class="hint">Offline mode performs deterministic static rubric &amp; API-grounding checks. Connect FastAPI :8005 for isolated Python AST + subprocess sandbox unit tests.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="panel-ml" class="tab-panel" role="tabpanel" aria-labelledby="tab-ml" hidden>
+      <div class="split-grid">
+        <div class="pane">
+          <div class="pane-head">
+            <h2>EN / HI / MR / Code-Mixed Input</h2>
+            <select id="ml-preset-select" aria-label="Select multilingual pair"></select>
+          </div>
+          <label class="field">
+            <span>Source Text</span>
+            <textarea id="ml-source" class="text-box" rows="4"></textarea>
+          </label>
+          <label class="field">
+            <span>Target Translation / Response</span>
+            <textarea id="ml-target" class="text-box" rows="4"></textarea>
+          </label>
+          <button id="ml-audit-btn" class="btn btn-primary" type="button">Analyze Script, CMI &amp; Parity</button>
+        </div>
+
+        <aside class="pane">
+          <div class="pane-head">
+            <h2>Script Composition &amp; Semantic Parity</h2>
+            <span id="ml-parity-badge" class="badge">—</span>
+          </div>
+          <div class="metrics-grid metrics-2">
+            <div class="metric-box"><span>Source Lang / CMI</span><strong id="ml-src-stat">—</strong></div>
+            <div class="metric-box"><span>Target Lang / CMI</span><strong id="ml-tgt-stat">—</strong></div>
+            <div class="metric-box"><span>Numeric Match</span><strong id="ml-num-stat">—</strong></div>
+            <div class="metric-box"><span>Tok / 100 chars (Src/Tgt)</span><strong id="ml-tok-stat">—</strong></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-label"><span>Source Latin vs Devanagari</span><span id="ml-src-ratio" class="mono"></span></div>
+            <div class="meter-track"><div id="ml-src-bar" class="meter-fill"></div></div>
+            <div class="bar-label"><span>Target Latin vs Devanagari</span><span id="ml-tgt-ratio" class="mono"></span></div>
+            <div class="meter-track"><div id="ml-tgt-bar" class="meter-fill"></div></div>
+          </div>
+          <ul id="ml-notes-list" class="findings-list"></ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Multilingual AI Eval &amp; Annotation Suite v3.0.0 · Bradley-Terry / Elo · Cohen / Fleiss / Krippendorff · EN / HI / MR</span>
+    <span class="mono">Offline-ready + FastAPI :8005</span>
+  </footer>
+
+  <script src="web/js/demo-data.js"></script>
+  <script src="web/js/local-eval.js"></script>
+  <script src="web/js/app.js"></script>
+</body>
+</html>

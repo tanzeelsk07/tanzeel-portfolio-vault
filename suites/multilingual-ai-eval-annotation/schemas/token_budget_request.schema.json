@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "cases": {
+      "minimum": 1,
+      "title": "Cases",
+      "type": "integer"
+    },
+    "in_tokens": {
+      "minimum": 0,
+      "title": "In Tokens",
+      "type": "integer"
+    },
+    "out_tokens": {
+      "minimum": 0,
+      "title": "Out Tokens",
+      "type": "integer"
+    },
+    "price_in_per_million": {
+      "minimum": 0.0,
+      "title": "Price In Per Million",
+      "type": "number"
+    },
+    "price_out_per_million": {
+      "minimum": 0.0,
+      "title": "Price Out Per Million",
+      "type": "number"
+    },
+    "cache_hit_rate": {
+      "default": 0.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Cache Hit Rate",
+      "type": "number"
+    }
+  },
+  "required": [
+    "cases",
+    "in_tokens",
+    "out_tokens",
+    "price_in_per_million",
+    "price_out_per_million"
+  ],
+  "title": "TokenBudgetRequest",
+  "type": "object"
+}

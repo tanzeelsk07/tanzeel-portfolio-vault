@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "LeaderboardEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "elo": {
+          "title": "Elo",
+          "type": "number"
+        },
+        "bt_score": {
+          "title": "Bt Score",
+          "type": "number"
+        },
+        "bt_ci_low": {
+          "title": "Bt Ci Low",
+          "type": "number"
+        },
+        "bt_ci_high": {
+          "title": "Bt Ci High",
+          "type": "number"
+        },
+        "matches": {
+          "title": "Matches",
+          "type": "integer"
+        },
+        "wins": {
+          "title": "Wins",
+          "type": "number"
+        },
+        "win_rate": {
+          "title": "Win Rate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "model",
+        "elo",
+        "bt_score",
+        "bt_ci_low",
+        "bt_ci_high",
+        "matches",
+        "wins",
+        "win_rate"
+      ],
+      "title": "LeaderboardEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "total_votes": {
+      "title": "Total Votes",
+      "type": "integer"
+    },
+    "models": {
+      "items": {
+        "$ref": "#/$defs/LeaderboardEntry"
+      },
+      "title": "Models",
+      "type": "array"
+    }
+  },
+  "required": [
+    "total_votes",
+    "models"
+  ],
+  "title": "LeaderboardResponse",
+  "type": "object"
+}

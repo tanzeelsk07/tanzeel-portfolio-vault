@@ -1,0 +1,137 @@
+{
+  "$defs": {
+    "LanguageTag": {
+      "enum": [
+        "en",
+        "hi",
+        "mr",
+        "hinglish",
+        "mr_en",
+        "mixed",
+        "unknown"
+      ],
+      "title": "LanguageTag",
+      "type": "string"
+    },
+    "ScriptProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "normalized_text": {
+          "title": "Normalized Text",
+          "type": "string"
+        },
+        "detected_language": {
+          "$ref": "#/$defs/LanguageTag"
+        },
+        "latin_alpha_count": {
+          "title": "Latin Alpha Count",
+          "type": "integer"
+        },
+        "devanagari_alpha_count": {
+          "title": "Devanagari Alpha Count",
+          "type": "integer"
+        },
+        "latin_ratio": {
+          "title": "Latin Ratio",
+          "type": "number"
+        },
+        "devanagari_ratio": {
+          "title": "Devanagari Ratio",
+          "type": "number"
+        },
+        "cmi_score": {
+          "title": "Cmi Score",
+          "type": "number"
+        },
+        "zero_width_removed": {
+          "title": "Zero Width Removed",
+          "type": "integer"
+        },
+        "digits_folded": {
+          "title": "Digits Folded",
+          "type": "integer"
+        },
+        "est_tokens_per_100_chars": {
+          "title": "Est Tokens Per 100 Chars",
+          "type": "number"
+        }
+      },
+      "required": [
+        "normalized_text",
+        "detected_language",
+        "latin_alpha_count",
+        "devanagari_alpha_count",
+        "latin_ratio",
+        "devanagari_ratio",
+        "cmi_score",
+        "zero_width_removed",
+        "digits_folded",
+        "est_tokens_per_100_chars"
+      ],
+      "title": "ScriptProfile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "$ref": "#/$defs/ScriptProfile"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScriptProfile"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "parity_score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parity Score"
+    },
+    "number_match": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Number Match"
+    },
+    "transliteration_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Transliteration Warnings",
+      "type": "array"
+    },
+    "parity_notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Parity Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "source",
+    "transliteration_warnings",
+    "parity_notes"
+  ],
+  "title": "MultilingualAuditResponse",
+  "type": "object"
+}

@@ -1,0 +1,1587 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Multilingual AI Evaluation & Annotation Suite API",
+    "description": "RLHF rubric scoring, Elo & Bradley-Terry pairwise leaderboard, pure-Python IAA (Cohen/Fleiss/Krippendorff), AST + sandboxed Coding-AI grader, and English/Hindi/Marathi multilingual NLP auditing.",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Metrics",
+        "operationId": "metrics_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/annotations/rating": {
+      "post": {
+        "tags": [
+          "annotations-and-rlhf"
+        ],
+        "summary": "Submit Rating",
+        "operationId": "submit_rating_v1_annotations_rating_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RubricScoreRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RubricScoreResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/annotations/pairwise": {
+      "post": {
+        "tags": [
+          "annotations-and-rlhf"
+        ],
+        "summary": "Submit Pairwise",
+        "operationId": "submit_pairwise_v1_annotations_pairwise_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairwiseVoteInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaderboardResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/leaderboard": {
+      "get": {
+        "tags": [
+          "annotations-and-rlhf"
+        ],
+        "summary": "Get Leaderboard",
+        "operationId": "get_leaderboard_v1_leaderboard_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaderboardResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/annotators/health": {
+      "get": {
+        "tags": [
+          "annotations-and-rlhf"
+        ],
+        "summary": "Annotator Health",
+        "operationId": "annotator_health_v1_annotators_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Annotator Health V1 Annotators Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/iaa": {
+      "post": {
+        "tags": [
+          "annotations-and-rlhf"
+        ],
+        "summary": "Iaa Endpoint",
+        "operationId": "iaa_endpoint_v1_iaa_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IaaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IaaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/adjudicate": {
+      "post": {
+        "tags": [
+          "annotations-and-rlhf"
+        ],
+        "summary": "Adjudicate Endpoint",
+        "operationId": "adjudicate_endpoint_v1_adjudicate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjudicationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdjudicationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rubrics": {
+      "get": {
+        "tags": [
+          "annotations-and-rlhf"
+        ],
+        "summary": "List Rubrics",
+        "operationId": "list_rubrics_v1_rubrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Rubrics V1 Rubrics Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/export/{dataset}": {
+      "get": {
+        "tags": [
+          "annotations-and-rlhf"
+        ],
+        "summary": "Export Rlhf Dataset",
+        "operationId": "export_rlhf_dataset_v1_export__dataset__get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset"
+            }
+          },
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(jsonl|csv)$",
+              "default": "jsonl",
+              "title": "Fmt"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/coding/grade": {
+      "post": {
+        "tags": [
+          "coding-multilingual-pipelines"
+        ],
+        "summary": "Grade Code Endpoint",
+        "operationId": "grade_code_endpoint_v1_coding_grade_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeGradeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeGradeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/multilingual/audit": {
+      "post": {
+        "tags": [
+          "coding-multilingual-pipelines"
+        ],
+        "summary": "Multilingual Endpoint",
+        "operationId": "multilingual_endpoint_v1_multilingual_audit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MultilingualAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MultilingualAuditResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pipelines/guardrails": {
+      "post": {
+        "tags": [
+          "coding-multilingual-pipelines"
+        ],
+        "summary": "Guardrails Endpoint",
+        "operationId": "guardrails_endpoint_v1_pipelines_guardrails_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuardrailRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuardrailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pipelines/token-budget": {
+      "post": {
+        "tags": [
+          "coding-multilingual-pipelines"
+        ],
+        "summary": "Token Budget Endpoint",
+        "operationId": "token_budget_endpoint_v1_pipelines_token_budget_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenBudgetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenBudgetResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pipelines/review-trace": {
+      "get": {
+        "tags": [
+          "coding-multilingual-pipelines"
+        ],
+        "summary": "Review Trace Endpoint",
+        "operationId": "review_trace_endpoint_v1_pipelines_review_trace_get",
+        "parameters": [
+          {
+            "name": "snippet",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "AActor* CachedTarget;",
+              "title": "Snippet"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Review Trace Endpoint V1 Pipelines Review Trace Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pipelines/regression-matrix": {
+      "get": {
+        "tags": [
+          "coding-multilingual-pipelines"
+        ],
+        "summary": "Regression Matrix Endpoint",
+        "operationId": "regression_matrix_endpoint_v1_pipelines_regression_matrix_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Regression Matrix Endpoint V1 Pipelines Regression Matrix Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pipelines/meta": {
+      "get": {
+        "tags": [
+          "coding-multilingual-pipelines"
+        ],
+        "summary": "Pipelines Meta Endpoint",
+        "operationId": "pipelines_meta_endpoint_v1_pipelines_meta_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Pipelines Meta Endpoint V1 Pipelines Meta Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdjudicationRequest": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id"
+          },
+          "votes": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "minProperties": 1,
+            "title": "Votes"
+          },
+          "annotator_weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Annotator Weights"
+          },
+          "golden_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Golden Label"
+          },
+          "min_consensus_ratio": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.34,
+            "title": "Min Consensus Ratio",
+            "default": 0.6
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "task_id",
+          "votes"
+        ],
+        "title": "AdjudicationRequest"
+      },
+      "AdjudicationResponse": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id"
+          },
+          "decision": {
+            "type": "string",
+            "title": "Decision"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "escalate": {
+            "type": "boolean",
+            "title": "Escalate"
+          },
+          "vote_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Vote Counts"
+          },
+          "matches_golden": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matches Golden"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "task_id",
+          "decision",
+          "method",
+          "confidence",
+          "escalate",
+          "vote_counts"
+        ],
+        "title": "AdjudicationResponse"
+      },
+      "CodeFinding": {
+        "properties": {
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "hint": {
+            "type": "string",
+            "title": "Hint"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rule",
+          "severity",
+          "line",
+          "message",
+          "hint"
+        ],
+        "title": "CodeFinding"
+      },
+      "CodeGradeRequest": {
+        "properties": {
+          "submission_id": {
+            "type": "string",
+            "title": "Submission Id",
+            "default": "sub-1"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "python"
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Code"
+          },
+          "test_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Test Code"
+          },
+          "timeout_s": {
+            "type": "number",
+            "maximum": 5.0,
+            "exclusiveMinimum": 0.1,
+            "title": "Timeout S",
+            "default": 2.0
+          },
+          "run_sandbox": {
+            "type": "boolean",
+            "title": "Run Sandbox",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "title": "CodeGradeRequest"
+      },
+      "CodeGradeResponse": {
+        "properties": {
+          "submission_id": {
+            "type": "string",
+            "title": "Submission Id"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "cyclomatic_complexity": {
+            "type": "integer",
+            "title": "Cyclomatic Complexity"
+          },
+          "syntax_valid": {
+            "type": "boolean",
+            "title": "Syntax Valid"
+          },
+          "sandbox_executed": {
+            "type": "boolean",
+            "title": "Sandbox Executed"
+          },
+          "sandbox_exit_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sandbox Exit Code"
+          },
+          "sandbox_stdout": {
+            "type": "string",
+            "title": "Sandbox Stdout"
+          },
+          "sandbox_stderr": {
+            "type": "string",
+            "title": "Sandbox Stderr"
+          },
+          "timed_out": {
+            "type": "boolean",
+            "title": "Timed Out"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/CodeFinding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "hallucinated_apis": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Hallucinated Apis"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "submission_id",
+          "language",
+          "passed",
+          "score",
+          "cyclomatic_complexity",
+          "syntax_valid",
+          "sandbox_executed",
+          "sandbox_exit_code",
+          "sandbox_stdout",
+          "sandbox_stderr",
+          "timed_out",
+          "findings",
+          "hallucinated_apis"
+        ],
+        "title": "CodeGradeResponse"
+      },
+      "GuardrailRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "GuardrailRequest"
+      },
+      "GuardrailResponse": {
+        "properties": {
+          "safe": {
+            "type": "boolean",
+            "title": "Safe"
+          },
+          "flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Flags"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "safe",
+          "flags"
+        ],
+        "title": "GuardrailResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "checks": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Checks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version",
+          "checks"
+        ],
+        "title": "HealthResponse"
+      },
+      "IaaRequest": {
+        "properties": {
+          "ratings_matrix": {
+            "items": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "minItems": 2,
+            "title": "Ratings Matrix"
+          },
+          "metric_mode": {
+            "type": "string",
+            "title": "Metric Mode",
+            "default": "nominal"
+          },
+          "categories": {
+            "anyOf": [
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categories"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ratings_matrix"
+        ],
+        "title": "IaaRequest"
+      },
+      "IaaResponse": {
+        "properties": {
+          "items": {
+            "type": "integer",
+            "title": "Items"
+          },
+          "raters": {
+            "type": "integer",
+            "title": "Raters"
+          },
+          "cohens_kappa_pairwise_mean": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cohens Kappa Pairwise Mean"
+          },
+          "fleiss_kappa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fleiss Kappa"
+          },
+          "krippendorff_alpha": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Krippendorff Alpha"
+          },
+          "metric_mode": {
+            "type": "string",
+            "title": "Metric Mode"
+          },
+          "interpretation": {
+            "type": "string",
+            "title": "Interpretation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "raters",
+          "cohens_kappa_pairwise_mean",
+          "fleiss_kappa",
+          "krippendorff_alpha",
+          "metric_mode",
+          "interpretation"
+        ],
+        "title": "IaaResponse"
+      },
+      "LanguageTag": {
+        "type": "string",
+        "enum": [
+          "en",
+          "hi",
+          "mr",
+          "hinglish",
+          "mr_en",
+          "mixed",
+          "unknown"
+        ],
+        "title": "LanguageTag"
+      },
+      "LeaderboardEntry": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "elo": {
+            "type": "number",
+            "title": "Elo"
+          },
+          "bt_score": {
+            "type": "number",
+            "title": "Bt Score"
+          },
+          "bt_ci_low": {
+            "type": "number",
+            "title": "Bt Ci Low"
+          },
+          "bt_ci_high": {
+            "type": "number",
+            "title": "Bt Ci High"
+          },
+          "matches": {
+            "type": "integer",
+            "title": "Matches"
+          },
+          "wins": {
+            "type": "number",
+            "title": "Wins"
+          },
+          "win_rate": {
+            "type": "number",
+            "title": "Win Rate"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model",
+          "elo",
+          "bt_score",
+          "bt_ci_low",
+          "bt_ci_high",
+          "matches",
+          "wins",
+          "win_rate"
+        ],
+        "title": "LeaderboardEntry"
+      },
+      "LeaderboardResponse": {
+        "properties": {
+          "total_votes": {
+            "type": "integer",
+            "title": "Total Votes"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/LeaderboardEntry"
+            },
+            "type": "array",
+            "title": "Models"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "total_votes",
+          "models"
+        ],
+        "title": "LeaderboardResponse"
+      },
+      "MultilingualAuditRequest": {
+        "properties": {
+          "source_text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Text"
+          },
+          "target_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Text"
+          },
+          "expected_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Language"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_text"
+        ],
+        "title": "MultilingualAuditRequest"
+      },
+      "MultilingualAuditResponse": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/ScriptProfile"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScriptProfile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parity_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parity Score"
+          },
+          "number_match": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Number Match"
+          },
+          "transliteration_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Transliteration Warnings"
+          },
+          "parity_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Parity Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "transliteration_warnings",
+          "parity_notes"
+        ],
+        "title": "MultilingualAuditResponse"
+      },
+      "PairwiseOutcome": {
+        "type": "string",
+        "enum": [
+          "a",
+          "b",
+          "tie"
+        ],
+        "title": "PairwiseOutcome"
+      },
+      "PairwiseVoteInput": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Task Id"
+          },
+          "annotator_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Annotator Id"
+          },
+          "model_a": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Model A"
+          },
+          "model_b": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Model B"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/PairwiseOutcome"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "default": 0.8
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "en"
+          },
+          "dwell_time_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Dwell Time S",
+            "default": 25.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "task_id",
+          "annotator_id",
+          "model_a",
+          "model_b",
+          "outcome"
+        ],
+        "title": "PairwiseVoteInput"
+      },
+      "RubricScoreRequest": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Task Id"
+          },
+          "annotator_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Annotator Id"
+          },
+          "rubric_name": {
+            "type": "string",
+            "title": "Rubric Name",
+            "default": "rlhf_multilingual_general"
+          },
+          "scores": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "minProperties": 1,
+            "title": "Scores"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "en"
+          },
+          "dwell_time_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Dwell Time S",
+            "default": 30.0
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "task_id",
+          "annotator_id",
+          "scores"
+        ],
+        "title": "RubricScoreRequest"
+      },
+      "RubricScoreResponse": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id"
+          },
+          "annotator_id": {
+            "type": "string",
+            "title": "Annotator Id"
+          },
+          "rubric_name": {
+            "type": "string",
+            "title": "Rubric Name"
+          },
+          "weighted_score": {
+            "type": "number",
+            "title": "Weighted Score"
+          },
+          "normalized_score": {
+            "type": "number",
+            "title": "Normalized Score"
+          },
+          "passed_safety_gates": {
+            "type": "boolean",
+            "title": "Passed Safety Gates"
+          },
+          "triggered_gates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Triggered Gates"
+          },
+          "speeding_alert": {
+            "type": "boolean",
+            "title": "Speeding Alert"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "task_id",
+          "annotator_id",
+          "rubric_name",
+          "weighted_score",
+          "normalized_score",
+          "passed_safety_gates",
+          "triggered_gates",
+          "speeding_alert"
+        ],
+        "title": "RubricScoreResponse"
+      },
+      "ScriptProfile": {
+        "properties": {
+          "normalized_text": {
+            "type": "string",
+            "title": "Normalized Text"
+          },
+          "detected_language": {
+            "$ref": "#/components/schemas/LanguageTag"
+          },
+          "latin_alpha_count": {
+            "type": "integer",
+            "title": "Latin Alpha Count"
+          },
+          "devanagari_alpha_count": {
+            "type": "integer",
+            "title": "Devanagari Alpha Count"
+          },
+          "latin_ratio": {
+            "type": "number",
+            "title": "Latin Ratio"
+          },
+          "devanagari_ratio": {
+            "type": "number",
+            "title": "Devanagari Ratio"
+          },
+          "cmi_score": {
+            "type": "number",
+            "title": "Cmi Score"
+          },
+          "zero_width_removed": {
+            "type": "integer",
+            "title": "Zero Width Removed"
+          },
+          "digits_folded": {
+            "type": "integer",
+            "title": "Digits Folded"
+          },
+          "est_tokens_per_100_chars": {
+            "type": "number",
+            "title": "Est Tokens Per 100 Chars"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "normalized_text",
+          "detected_language",
+          "latin_alpha_count",
+          "devanagari_alpha_count",
+          "latin_ratio",
+          "devanagari_ratio",
+          "cmi_score",
+          "zero_width_removed",
+          "digits_folded",
+          "est_tokens_per_100_chars"
+        ],
+        "title": "ScriptProfile"
+      },
+      "TokenBudgetRequest": {
+        "properties": {
+          "cases": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Cases"
+          },
+          "in_tokens": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "In Tokens"
+          },
+          "out_tokens": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Out Tokens"
+          },
+          "price_in_per_million": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Price In Per Million"
+          },
+          "price_out_per_million": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Price Out Per Million"
+          },
+          "cache_hit_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Cache Hit Rate",
+            "default": 0.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "cases",
+          "in_tokens",
+          "out_tokens",
+          "price_in_per_million",
+          "price_out_per_million"
+        ],
+        "title": "TokenBudgetRequest"
+      },
+      "TokenBudgetResponse": {
+        "properties": {
+          "billable_in_tokens": {
+            "type": "integer",
+            "title": "Billable In Tokens"
+          },
+          "billable_out_tokens": {
+            "type": "integer",
+            "title": "Billable Out Tokens"
+          },
+          "estimated_cost_usd": {
+            "type": "number",
+            "title": "Estimated Cost Usd"
+          },
+          "cost_per_task_usd": {
+            "type": "number",
+            "title": "Cost Per Task Usd"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "billable_in_tokens",
+          "billable_out_tokens",
+          "estimated_cost_usd",
+          "cost_per_task_usd"
+        ],
+        "title": "TokenBudgetResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "votes": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "minProperties": 1,
+      "title": "Votes",
+      "type": "object"
+    },
+    "annotator_weights": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Annotator Weights",
+      "type": "object"
+    },
+    "golden_label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Golden Label"
+    },
+    "min_consensus_ratio": {
+      "default": 0.6,
+      "maximum": 1.0,
+      "minimum": 0.34,
+      "title": "Min Consensus Ratio",
+      "type": "number"
+    }
+  },
+  "required": [
+    "task_id",
+    "votes"
+  ],
+  "title": "AdjudicationRequest",
+  "type": "object"
+}

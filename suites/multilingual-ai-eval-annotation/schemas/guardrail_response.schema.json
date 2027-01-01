@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "safe": {
+      "title": "Safe",
+      "type": "boolean"
+    },
+    "flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Flags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "safe",
+    "flags"
+  ],
+  "title": "GuardrailResponse",
+  "type": "object"
+}

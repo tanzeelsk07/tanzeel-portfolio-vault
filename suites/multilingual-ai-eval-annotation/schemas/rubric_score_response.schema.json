@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "annotator_id": {
+      "title": "Annotator Id",
+      "type": "string"
+    },
+    "rubric_name": {
+      "title": "Rubric Name",
+      "type": "string"
+    },
+    "weighted_score": {
+      "title": "Weighted Score",
+      "type": "number"
+    },
+    "normalized_score": {
+      "title": "Normalized Score",
+      "type": "number"
+    },
+    "passed_safety_gates": {
+      "title": "Passed Safety Gates",
+      "type": "boolean"
+    },
+    "triggered_gates": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Triggered Gates",
+      "type": "array"
+    },
+    "speeding_alert": {
+      "title": "Speeding Alert",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "task_id",
+    "annotator_id",
+    "rubric_name",
+    "weighted_score",
+    "normalized_score",
+    "passed_safety_gates",
+    "triggered_gates",
+    "speeding_alert"
+  ],
+  "title": "RubricScoreResponse",
+  "type": "object"
+}

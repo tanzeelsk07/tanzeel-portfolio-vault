@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "submission_id": {
+      "default": "sub-1",
+      "title": "Submission Id",
+      "type": "string"
+    },
+    "language": {
+      "default": "python",
+      "title": "Language",
+      "type": "string"
+    },
+    "code": {
+      "minLength": 1,
+      "title": "Code",
+      "type": "string"
+    },
+    "test_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Test Code"
+    },
+    "timeout_s": {
+      "default": 2.0,
+      "exclusiveMinimum": 0.1,
+      "maximum": 5.0,
+      "title": "Timeout S",
+      "type": "number"
+    },
+    "run_sandbox": {
+      "default": false,
+      "title": "Run Sandbox",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "code"
+  ],
+  "title": "CodeGradeRequest",
+  "type": "object"
+}

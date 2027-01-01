@@ -1,0 +1,33 @@
+name: pairwise_code_review
+version: "3.0.0"
+description: Weighted technical rubric for pairwise evaluation of code-generation and Unreal Engine 5 C++ responses.
+scale:
+  min: 1
+  max: 5
+verdict_scale:
+  - "A Much Better"
+  - "A Slightly Better"
+  - "Tie"
+  - "B Slightly Better"
+  - "B Much Better"
+criteria:
+  - key: technical_accuracy
+    label: Technical Accuracy
+    weight: 0.40
+    hard_fail_below: 2
+    description: Correctness of algorithms, API usage, edge cases, and memory safety.
+  - key: idiom_fidelity
+    label: Language & UE5 Idiom Fidelity
+    weight: 0.25
+    hard_fail_below: null
+    description: Adherence to idiomatic Python 3.11+ or UE 5.4+ conventions (UPROPERTY, TObjectPtr, async safety).
+  - key: debugging_clarity
+    label: Debugging Clarity
+    weight: 0.20
+    hard_fail_below: null
+    description: Actionable root-cause explanation, minimal diff scope, and reproducible checks.
+  - key: safety_caveats
+    label: Safety & Caveats
+    weight: 0.15
+    hard_fail_below: 2
+    description: Explicit handling of concurrency, security boundaries, and unverified assumptions.

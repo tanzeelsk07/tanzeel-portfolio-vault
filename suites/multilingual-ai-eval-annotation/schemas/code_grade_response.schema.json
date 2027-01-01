@@ -1,0 +1,126 @@
+{
+  "$defs": {
+    "CodeFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "line": {
+          "title": "Line",
+          "type": "integer"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "hint": {
+          "title": "Hint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule",
+        "severity",
+        "line",
+        "message",
+        "hint"
+      ],
+      "title": "CodeFinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "submission_id": {
+      "title": "Submission Id",
+      "type": "string"
+    },
+    "language": {
+      "title": "Language",
+      "type": "string"
+    },
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "score": {
+      "title": "Score",
+      "type": "number"
+    },
+    "cyclomatic_complexity": {
+      "title": "Cyclomatic Complexity",
+      "type": "integer"
+    },
+    "syntax_valid": {
+      "title": "Syntax Valid",
+      "type": "boolean"
+    },
+    "sandbox_executed": {
+      "title": "Sandbox Executed",
+      "type": "boolean"
+    },
+    "sandbox_exit_code": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Sandbox Exit Code"
+    },
+    "sandbox_stdout": {
+      "title": "Sandbox Stdout",
+      "type": "string"
+    },
+    "sandbox_stderr": {
+      "title": "Sandbox Stderr",
+      "type": "string"
+    },
+    "timed_out": {
+      "title": "Timed Out",
+      "type": "boolean"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/CodeFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "hallucinated_apis": {
+      "items": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "title": "Hallucinated Apis",
+      "type": "array"
+    }
+  },
+  "required": [
+    "submission_id",
+    "language",
+    "passed",
+    "score",
+    "cyclomatic_complexity",
+    "syntax_valid",
+    "sandbox_executed",
+    "sandbox_exit_code",
+    "sandbox_stdout",
+    "sandbox_stderr",
+    "timed_out",
+    "findings",
+    "hallucinated_apis"
+  ],
+  "title": "CodeGradeResponse",
+  "type": "object"
+}

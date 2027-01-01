@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "title": "Items",
+      "type": "integer"
+    },
+    "raters": {
+      "title": "Raters",
+      "type": "integer"
+    },
+    "cohens_kappa_pairwise_mean": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Cohens Kappa Pairwise Mean"
+    },
+    "fleiss_kappa": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Fleiss Kappa"
+    },
+    "krippendorff_alpha": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Krippendorff Alpha"
+    },
+    "metric_mode": {
+      "title": "Metric Mode",
+      "type": "string"
+    },
+    "interpretation": {
+      "title": "Interpretation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "items",
+    "raters",
+    "cohens_kappa_pairwise_mean",
+    "fleiss_kappa",
+    "krippendorff_alpha",
+    "metric_mode",
+    "interpretation"
+  ],
+  "title": "IaaResponse",
+  "type": "object"
+}

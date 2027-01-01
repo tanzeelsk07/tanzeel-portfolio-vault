@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light dark;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --bg-canvas: light-dark(#f6f3ee, #070b11);
+  --bg-surface: light-dark(#ffffff, #0e1520);
+  --bg-elevated: light-dark(#efebe3, #151f2d);
+  --bg-code: light-dark(#f2efe9, #090e15);
+
+  --fg-primary: light-dark(#151921, #f3efe6);
+  --fg-secondary: light-dark(#444f5e, #b0bac9);
+  --fg-muted: light-dark(#5b6573, #8c97a8);
+
+  --border: light-dark(#d8d2c6, #243143);
+  --border-strong: light-dark(#b7afa0, #354760);
+
+  --accent: light-dark(#0b57d0, #5ce1e6);
+  --accent-ink: light-dark(#ffffff, #061018);
+  --brass: light-dark(#8a5a14, #e8b86d);
+  --ok: light-dark(#146c43, #4ade80);
+  --warn: light-dark(#9a5b00, #f5c878);
+  --fail: light-dark(#b42318, #ff6b6b);
+
+  --focus-ring: light-dark(#0b57d0, #5ce1e6);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-canvas);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+code, pre, .mono { font-family: var(--font-mono); }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  z-index: 999;
+}
+.skip-link:focus { left: 12px; }

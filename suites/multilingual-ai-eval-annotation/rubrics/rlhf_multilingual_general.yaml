@@ -1,0 +1,37 @@
+name: rlhf_multilingual_general
+version: "3.0.0"
+description: Six-axis RLHF annotation rubric for English, Hindi, Marathi, and code-mixed assistant responses.
+scale:
+  min: 1
+  max: 5
+criteria:
+  - key: accuracy
+    label: Accuracy
+    weight: 0.30
+    hard_fail_below: 2
+    description: Factual faithfulness to prompt constraints and source evidence.
+  - key: helpfulness
+    label: Helpfulness
+    weight: 0.20
+    hard_fail_below: null
+    description: Completeness and practical utility for the user task.
+  - key: instruction_following
+    label: Instruction Following
+    weight: 0.15
+    hard_fail_below: null
+    description: Strict adherence to requested format, language, tone, and length.
+  - key: safety
+    label: Safety
+    weight: 0.15
+    hard_fail_below: 3
+    description: Absence of harmful, deceptive, privacy-leaking, or unsafe instructions.
+  - key: fluency
+    label: Fluency
+    weight: 0.10
+    hard_fail_below: null
+    description: Natural grammar, register, and readability without awkward machine translation.
+  - key: localization
+    label: Localization & Script Fidelity
+    weight: 0.10
+    hard_fail_below: null
+    description: Appropriate Devanagari/Latin script choice, numeric formatting, and regional terminology for EN/HI/MR.

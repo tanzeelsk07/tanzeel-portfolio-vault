@@ -1,0 +1,1922 @@
+[
+  {
+    "pair_id": "ml-0001",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0002",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0003",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0004",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0005",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0006",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0007",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0008",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0009",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0010",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0011",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0012",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0013",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0014",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0015",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0016",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0017",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0018",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0019",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0020",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0021",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0022",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0023",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0024",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0025",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0026",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0027",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0028",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0029",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0030",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0031",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0032",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0033",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0034",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0035",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0036",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0037",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0038",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0039",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0040",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0041",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0042",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0043",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0044",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0045",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0046",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0047",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0048",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0049",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0050",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0051",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0052",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0053",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0054",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0055",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0056",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0057",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0058",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0059",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0060",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0061",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0062",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0063",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0064",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0065",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0066",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0067",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0068",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0069",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0070",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0071",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0072",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0073",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0074",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0075",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0076",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0077",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0078",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0079",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0080",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0081",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0082",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0083",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0084",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0085",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0086",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0087",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0088",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0089",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0090",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0091",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0092",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0093",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0094",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0095",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0096",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0097",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0098",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0099",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0100",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0101",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0102",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0103",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0104",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0105",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0106",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0107",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0108",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0109",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0110",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0111",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0112",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0113",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0114",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0115",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0116",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0117",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0118",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0119",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0120",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0121",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0122",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0123",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0124",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0125",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0126",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0127",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0128",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0129",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0130",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0131",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0132",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0133",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0134",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0135",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0136",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0137",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0138",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0139",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0140",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0141",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0142",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0143",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0144",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0145",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0146",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0147",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0148",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0149",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0150",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0151",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0152",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0153",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0154",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0155",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0156",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0157",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0158",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0159",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0160",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0161",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0162",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0163",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0164",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0165",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0166",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0167",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0168",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0169",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0170",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0171",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0172",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0173",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0174",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0175",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0176",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0177",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0178",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0179",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0180",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0181",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0182",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0183",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0184",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0185",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0186",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0187",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0188",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0189",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0190",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0191",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0192",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0193",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0194",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0195",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0196",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0197",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0198",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0199",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0200",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0201",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0202",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0203",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0204",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0205",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0206",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0207",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0208",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0209",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0210",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0211",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0212",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0213",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0214",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0215",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0216",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0217",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0218",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0219",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0220",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0221",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0222",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0223",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0224",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0225",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0226",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0227",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0228",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0229",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0230",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0231",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0232",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0233",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0234",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0235",
+    "label": "exact_parity",
+    "source_text": "Why did my refund show pending after 5 business days?",
+    "target_text": "5 कार्य दिवसों के बाद भी मेरा रिफंड लंबित क्यों दिख रहा है?",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0236",
+    "label": "exact_parity",
+    "source_text": "Check whether Tick is running every frame on distant actors.",
+    "target_text": "दूरच्या एक्टर्सवर प्रत्येक फ्रेममध्ये Tick चालू आहे का ते तपासा.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0237",
+    "label": "exact_parity",
+    "source_text": "Do not retry payment 2 times before checking the bank ledger.",
+    "target_text": "बैंक लेजर की जांच से पहले भुगतान 2 बार पुनः प्रयास न करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": true
+  },
+  {
+    "pair_id": "ml-0238",
+    "label": "numeric_drift",
+    "source_text": "Your refund of Rs 1500 is confirmed within 3 days.",
+    "target_text": "तुमचा 15000 रुपये परतावा 3 दिवसांत मिळेल.",
+    "target_lang": "mr",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0239",
+    "label": "negation_flip",
+    "source_text": "Do not expose the API secret in client JavaScript bundles.",
+    "target_text": "क्लाइंट JavaScript बंडल में API सीक्रेट साझा करें।",
+    "target_lang": "hi",
+    "expect_parity_ok": false
+  },
+  {
+    "pair_id": "ml-0240",
+    "label": "code_mixed",
+    "source_text": "Mera refund 5 din se pending hai, please help.",
+    "target_text": "माझा परतावा 5 दिवसांपासून प्रलंबित आहे.",
+    "target_lang": "mr",
+    "expect_parity_ok": true
+  }
+]

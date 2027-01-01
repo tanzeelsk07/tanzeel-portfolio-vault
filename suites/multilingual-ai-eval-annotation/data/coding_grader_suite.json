@@ -1,0 +1,1082 @@
+[
+  {
+    "submission_id": "code-0001",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0002",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0003",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0004",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0005",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0006",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0007",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0008",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0009",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0010",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0011",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0012",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0013",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0014",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0015",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0016",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0017",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0018",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0019",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0020",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0021",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0022",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0023",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0024",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0025",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0026",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0027",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0028",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0029",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0030",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0031",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0032",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0033",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0034",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0035",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0036",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0037",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0038",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0039",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0040",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0041",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0042",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0043",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0044",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0045",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0046",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0047",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0048",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0049",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0050",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0051",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0052",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0053",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0054",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0055",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0056",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0057",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0058",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0059",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0060",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0061",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0062",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0063",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0064",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0065",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0066",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0067",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0068",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0069",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0070",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0071",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0072",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0073",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0074",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0075",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0076",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0077",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0078",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0079",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0080",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0081",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0082",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0083",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0084",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0085",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0086",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0087",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0088",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0089",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0090",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0091",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0092",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0093",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0094",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0095",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0096",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0097",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0098",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0099",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0100",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0101",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0102",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0103",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0104",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0105",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0106",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0107",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0108",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0109",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0110",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0111",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0112",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0113",
+    "category": "clean_optimal",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a + b\n",
+    "test_code": "assert add_items(2, 3) == 5\nassert add_items(-1, 1) == 0\n",
+    "run_sandbox": true,
+    "expected_pass": true
+  },
+  {
+    "submission_id": "code-0114",
+    "category": "buggy_logic",
+    "language": "python",
+    "code": "def add_items(a: int, b: int) -> int:\n    return a - b\n",
+    "test_code": "assert add_items(2, 3) == 5\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0115",
+    "category": "mutable_default",
+    "language": "python",
+    "code": "def collect(x: int, acc: list[int] = []) -> list[int]:\n    acc.append(x)\n    return acc\n",
+    "test_code": "assert collect(1) == [1]\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0116",
+    "category": "insecure_eval",
+    "language": "python",
+    "code": "def calc(expr: str) -> object:\n    return eval(expr)\n",
+    "test_code": "assert calc('2+2') == 4\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0117",
+    "category": "timeout_trap",
+    "language": "python",
+    "code": "def hang() -> None:\n    while True:\n        pass\nhang()\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0118",
+    "category": "hallucinated_api",
+    "language": "python",
+    "code": "import json\ndef parse(raw: str) -> dict:\n    return json.safe_loads(raw)\n",
+    "test_code": "assert True\n",
+    "run_sandbox": true,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0119",
+    "category": "cpp_raw_ptr",
+    "language": "cpp",
+    "code": "class AHero {\n  UStaticMeshComponent* Mesh;\n  void Load() { SoftRef.LoadSynchronous(); }\n};\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  },
+  {
+    "submission_id": "code-0120",
+    "category": "sql_missing_where",
+    "language": "sql",
+    "code": "DELETE FROM payments;\n",
+    "test_code": "",
+    "run_sandbox": false,
+    "expected_pass": false
+  }
+]

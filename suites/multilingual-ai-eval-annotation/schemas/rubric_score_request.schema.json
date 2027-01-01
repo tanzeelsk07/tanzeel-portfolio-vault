@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "annotator_id": {
+      "minLength": 1,
+      "title": "Annotator Id",
+      "type": "string"
+    },
+    "rubric_name": {
+      "default": "rlhf_multilingual_general",
+      "title": "Rubric Name",
+      "type": "string"
+    },
+    "scores": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "minProperties": 1,
+      "title": "Scores",
+      "type": "object"
+    },
+    "language": {
+      "default": "en",
+      "title": "Language",
+      "type": "string"
+    },
+    "dwell_time_s": {
+      "default": 30.0,
+      "minimum": 0.0,
+      "title": "Dwell Time S",
+      "type": "number"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "annotator_id",
+    "scores"
+  ],
+  "title": "RubricScoreRequest",
+  "type": "object"
+}

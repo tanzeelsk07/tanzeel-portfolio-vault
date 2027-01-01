@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: multilingual-ai-eval-annotation
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: multilingual-ai-eval-annotation
+  template:
+    metadata:
+      labels:
+        app: multilingual-ai-eval-annotation
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "8005"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: ai-eval-suite
+          image: multilingual-ai-eval-annotation:3.0.0
+          ports:
+            - containerPort: 8005
+              name: http
+          env:
+            - name: APP_ENV
+              value: production
+            - name: LOG_FORMAT
+              value: json
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8005
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8005
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 1000m
+              memory: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: multilingual-ai-eval-annotation
+spec:
+  selector:
+    app: multilingual-ai-eval-annotation
+  ports:
+    - name: http
+      port: 8005
+      targetPort: 8005
+  type: ClusterIP
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: multilingual-ai-eval-annotation
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: multilingual-ai-eval-annotation
+  minReplicas: 2
+  maxReplicas: 8
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70

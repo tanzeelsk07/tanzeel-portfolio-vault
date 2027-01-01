@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "source_text": {
+      "minLength": 1,
+      "title": "Source Text",
+      "type": "string"
+    },
+    "target_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Text"
+    },
+    "expected_language": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Language"
+    }
+  },
+  "required": [
+    "source_text"
+  ],
+  "title": "MultilingualAuditRequest",
+  "type": "object"
+}

@@ -1,0 +1,66 @@
+{
+  "$defs": {
+    "PairwiseOutcome": {
+      "enum": [
+        "a",
+        "b",
+        "tie"
+      ],
+      "title": "PairwiseOutcome",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "annotator_id": {
+      "minLength": 1,
+      "title": "Annotator Id",
+      "type": "string"
+    },
+    "model_a": {
+      "minLength": 1,
+      "title": "Model A",
+      "type": "string"
+    },
+    "model_b": {
+      "minLength": 1,
+      "title": "Model B",
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "#/$defs/PairwiseOutcome"
+    },
+    "confidence": {
+      "default": 0.8,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "language": {
+      "default": "en",
+      "title": "Language",
+      "type": "string"
+    },
+    "dwell_time_s": {
+      "default": 25.0,
+      "minimum": 0.0,
+      "title": "Dwell Time S",
+      "type": "number"
+    }
+  },
+  "required": [
+    "task_id",
+    "annotator_id",
+    "model_a",
+    "model_b",
+    "outcome"
+  ],
+  "title": "PairwiseVoteInput",
+  "type": "object"
+}

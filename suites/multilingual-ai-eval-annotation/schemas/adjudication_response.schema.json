@@ -1,0 +1,54 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "decision": {
+      "title": "Decision",
+      "type": "string"
+    },
+    "method": {
+      "title": "Method",
+      "type": "string"
+    },
+    "confidence": {
+      "title": "Confidence",
+      "type": "number"
+    },
+    "escalate": {
+      "title": "Escalate",
+      "type": "boolean"
+    },
+    "vote_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Vote Counts",
+      "type": "object"
+    },
+    "matches_golden": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Matches Golden"
+    }
+  },
+  "required": [
+    "task_id",
+    "decision",
+    "method",
+    "confidence",
+    "escalate",
+    "vote_counts"
+  ],
+  "title": "AdjudicationResponse",
+  "type": "object"
+}

@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "ratings_matrix": {
+      "items": {
+        "items": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": "array"
+      },
+      "minItems": 2,
+      "title": "Ratings Matrix",
+      "type": "array"
+    },
+    "metric_mode": {
+      "default": "nominal",
+      "title": "Metric Mode",
+      "type": "string"
+    },
+    "categories": {
+      "anyOf": [
+        {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Categories"
+    }
+  },
+  "required": [
+    "ratings_matrix"
+  ],
+  "title": "IaaRequest",
+  "type": "object"
+}

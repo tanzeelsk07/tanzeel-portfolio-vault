@@ -1,0 +1,17 @@
+groups:
+  - name: ai-eval-slo
+    rules:
+      - alert: AiEvalHighErrorRate
+        expr: rate(ai_eval_http_errors_total[5m]) / clamp_min(rate(ai_eval_http_requests_total[5m]), 1) > 0.02
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "AI Eval Suite HTTP 5xx ratio exceeds 2%"
+      - alert: AiEvalSandboxLatencyHigh
+        expr: (rate(ai_eval_http_request_duration_seconds_sum{route="/v1/coding/grade"}[5m]) / clamp_min(rate(ai_eval_http_request_duration_seconds_count{route="/v1/coding/grade"}[5m]), 1)) > 1.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Coding grader latency exceeds 1.5s"

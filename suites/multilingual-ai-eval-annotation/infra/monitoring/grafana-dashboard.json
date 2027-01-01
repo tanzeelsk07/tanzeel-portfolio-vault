@@ -1,0 +1,11 @@
+{
+  "title": "Multilingual AI Eval & Annotation Suite Telemetry",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    { "id": 1, "type": "timeseries", "title": "Requests / sec", "targets": [{ "expr": "sum(rate(ai_eval_http_requests_total[1m])) by (route)" }] },
+    { "id": 2, "type": "barchart", "title": "Annotations Saved", "targets": [{ "expr": "sum(ai_eval_annotations_total) by (kind)" }] },
+    { "id": 3, "type": "piechart", "title": "Coding Grade Outcomes", "targets": [{ "expr": "sum(ai_eval_code_grades_total) by (outcome)" }] },
+    { "id": 4, "type": "barchart", "title": "Multilingual Audits by Language", "targets": [{ "expr": "sum(ai_eval_multilingual_audits_total) by (lang)" }] }
+  ]
+}
