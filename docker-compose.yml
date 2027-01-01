@@ -1,0 +1,157 @@
+name: tanzeel-enterprise-vault
+
+# Step 1 skeleton wiring all 7 Python FastAPI services + static vault proxy.
+# Services are activated via compose profiles once their FastAPI Dockerfile/entrypoints
+# are upgraded in Steps 2–8.
+#
+#   docker compose --profile tools up --build -d     # 4 flagship tools (ports 8001-8004)
+#   docker compose --profile suites up --build -d    # 3 consolidated suites (ports 8005-8007)
+#   docker compose --profile vault up --build -d     # static portfolio UI (port 8080)
+
+x-fastapi-defaults: &fastapi-defaults
+  restart: unless-stopped
+  environment: &fastapi-env
+    LOG_FORMAT: json
+    LOG_LEVEL: INFO
+    PYTHONUNBUFFERED: "1"
+    ARTIFACTS_DIR: /app/artifacts
+  networks:
+    - vault-net
+  security_opt:
+    - no-new-privileges:true
+  healthcheck:
+    test: ["CMD", "python3", "-c", "import os,urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ[\"PORT\"]}/health', timeout=3).read()"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 15s
+
+services:
+  # ---------------------------------------------------------------------------
+  # Static Portfolio Vault (Nginx)
+  # ---------------------------------------------------------------------------
+  vault-web:
+    profiles: ["vault"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    networks:
+      - vault-net
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # 4 Main Flagship Tools (Steps 2–5)
+  # ---------------------------------------------------------------------------
+  upi-expense-reconciler:
+    <<: *fastapi-defaults
+    profiles: ["tools", "all"]
+    build:
+      context: ./tools/upi-expense-reconciler
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      <<: *fastapi-env
+      SERVICE_NAME: upi-expense-reconciler
+      PORT: "8001"
+    volumes:
+      - ./tools/upi-expense-reconciler/artifacts:/app/artifacts
+
+  json-schema-self-healer:
+    <<: *fastapi-defaults
+    profiles: ["tools", "all"]
+    build:
+      context: ./tools/json-schema-self-healer
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002"
+    environment:
+      <<: *fastapi-env
+      SERVICE_NAME: json-schema-self-healer
+      PORT: "8002"
+    volumes:
+      - ./tools/json-schema-self-healer/artifacts:/app/artifacts
+
+  rag-citation-policy-auditor:
+    <<: *fastapi-defaults
+    profiles: ["tools", "all"]
+    build:
+      context: ./tools/rag-citation-policy-auditor
+      dockerfile: Dockerfile
+    ports:
+      - "8003:8003"
+    environment:
+      <<: *fastapi-env
+      SERVICE_NAME: rag-citation-policy-auditor
+      PORT: "8003"
+    volumes:
+      - ./tools/rag-citation-policy-auditor/artifacts:/app/artifacts
+
+  wcag-design-token-studio:
+    <<: *fastapi-defaults
+    profiles: ["tools", "all"]
+    build:
+      context: ./tools/wcag-design-token-studio
+      dockerfile: Dockerfile
+    ports:
+      - "8004:8004"
+    environment:
+      <<: *fastapi-env
+      SERVICE_NAME: wcag-design-token-studio
+      PORT: "8004"
+    volumes:
+      - ./tools/wcag-design-token-studio/artifacts:/app/artifacts
+
+  # ---------------------------------------------------------------------------
+  # 3 Consolidated Enterprise Suites (Steps 6–8)
+  # ---------------------------------------------------------------------------
+  multilingual-ai-eval-annotation:
+    <<: *fastapi-defaults
+    profiles: ["suites", "all"]
+    build:
+      context: ./suites/multilingual-ai-eval-annotation
+      dockerfile: Dockerfile
+    ports:
+      - "8005:8005"
+    environment:
+      <<: *fastapi-env
+      SERVICE_NAME: multilingual-ai-eval-annotation
+      PORT: "8005"
+    volumes:
+      - ./suites/multilingual-ai-eval-annotation/artifacts:/app/artifacts
+
+  ecommerce-ops-marketing-analytics:
+    <<: *fastapi-defaults
+    profiles: ["suites", "all"]
+    build:
+      context: ./suites/ecommerce-ops-marketing-analytics
+      dockerfile: Dockerfile
+    ports:
+      - "8006:8006"
+    environment:
+      <<: *fastapi-env
+      SERVICE_NAME: ecommerce-ops-marketing-analytics
+      PORT: "8006"
+    volumes:
+      - ./suites/ecommerce-ops-marketing-analytics/artifacts:/app/artifacts
+
+  ue5-gamedev-qa-framework:
+    <<: *fastapi-defaults
+    profiles: ["suites", "all"]
+    build:
+      context: ./suites/ue5-gamedev-qa-framework
+      dockerfile: Dockerfile
+    ports:
+      - "8007:8007"
+    environment:
+      <<: *fastapi-env
+      SERVICE_NAME: ue5-gamedev-qa-framework
+      PORT: "8007"
+    volumes:
+      - ./suites/ue5-gamedev-qa-framework/artifacts:/app/artifacts
+
+networks:
+  vault-net:
+    driver: bridge
