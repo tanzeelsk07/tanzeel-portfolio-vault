@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>UE5 &amp; UEFN GameDev QA Framework — Telemetry, CI Gate &amp; Rubric Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/styles/tokens.css">
+  <link rel="stylesheet" href="web/styles/layout.css">
+  <link rel="stylesheet" href="web/styles/components.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">UE5</div>
+      <div>
+        <h1>UE5 &amp; UEFN GameDev QA Workbench</h1>
+        <p class="subtitle">Unreal Insights Telemetry · CI Regression Gate · C++/Verse Rubric · 100K Island Budget</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <label class="api-box" for="api-base-url">
+        <span>API</span>
+        <input id="api-base-url" type="url" value="http://127.0.0.1:8007" spellcheck="false" aria-label="FastAPI Base URL">
+      </label>
+      <span id="mode-pill" class="pill pill-offline" role="status" aria-live="polite">Offline Engine</span>
+      <button id="connect-api-btn" type="button" class="btn btn-secondary">Probe API</button>
+      <button id="theme-toggle-btn" type="button" class="btn btn-secondary" aria-label="Toggle color scheme">Theme</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar" role="tablist" aria-label="QA Workbench Views">
+    <button id="tab-btn-telemetry" type="button" role="tab" aria-selected="true" aria-controls="panel-telemetry">Frame-Time &amp; Hitch Timeline</button>
+    <button id="tab-btn-regression" type="button" role="tab" aria-selected="false" aria-controls="panel-regression">Build Regression Comparator</button>
+    <button id="tab-btn-rubric" type="button" role="tab" aria-selected="false" aria-controls="panel-rubric">C++ &amp; Verse Rubric Auditor</button>
+    <button id="tab-btn-uefn" type="button" role="tab" aria-selected="false" aria-controls="panel-uefn">UEFN Memory &amp; Audio Zones</button>
+  </nav>
+
+  <main class="workspace">
+    <!-- TAB 1: TELEMETRY -->
+    <section id="panel-telemetry" role="tabpanel" aria-labelledby="tab-btn-telemetry">
+      <div class="panel-inner">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <label for="trace-scenario">Trace Preset</label>
+            <select id="trace-scenario">
+              <option value="hitchy_combat">Hitchy Combat Soak (GC + PSO + Overdraw)</option>
+              <option value="balanced">Balanced 60/120 FPS Reference</option>
+              <option value="gamethread_bound">GameThread-Bound Encounter</option>
+              <option value="gpu_bound">GPU-Bound Citadel Lighting</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <label for="trace-file">Upload CSV/JSON</label>
+            <input id="trace-file" type="file" accept=".csv,.json">
+          </div>
+          <button id="run-telemetry-btn" type="button" class="btn btn-primary">Analyze Trace</button>
+        </div>
+
+        <div id="telemetry-kpis" class="kpi-grid" aria-live="polite"></div>
+
+        <div class="split-grid">
+          <article class="card">
+            <div class="card-head">
+              <h2>Frame-Time Timeline (ms)</h2>
+              <span class="mono muted">60 FPS = 16.67 ms · 120 FPS = 8.33 ms</span>
+            </div>
+            <div id="frame-chart-wrap" class="chart-wrap"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Thread / GPU Bottleneck Share</h2>
+              <span id="dominant-bottleneck" class="pill pill-info">—</span>
+            </div>
+            <div id="bottleneck-bars" class="bar-list"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 id="hitch-table-caption">Detected Hitch &amp; Spike Events</h2>
+            <span id="hitch-count-label" class="mono muted">0 events</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="hitch-table-caption" class="table-wrapper">
+            <table id="hitch-table" class="data-table">
+              <thead>
+                <tr>
+                  <th>Frame</th>
+                  <th>Frame Time</th>
+                  <th>Type</th>
+                  <th>Limiter</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: REGRESSION -->
+    <section id="panel-regression" role="tabpanel" aria-labelledby="tab-btn-regression" hidden>
+      <div class="panel-inner">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <label for="reg-candidate-select">Candidate Build</label>
+            <select id="reg-candidate-select">
+              <option value="regressed_candidate">combat-rc2 (GC + Overdraw + Memory Regression)</option>
+              <option value="balanced_noisy">combat-rc2-clean (Healthy Noisy Run)</option>
+              <option value="gpu_bound">lighting-v2 (GPU-Heavy Pass)</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <label for="reg-p95-fail">p95 Fail %</label>
+            <input id="reg-p95-fail" type="number" min="1" max="100" step="1" value="12">
+          </div>
+          <div class="toolbar-group">
+            <label for="reg-hitch-fail">Hitch Delta Fail</label>
+            <input id="reg-hitch-fail" type="number" min="1" max="50" step="1" value="3">
+          </div>
+          <button id="run-regression-btn" type="button" class="btn btn-primary">Compare Against Baseline</button>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 id="reg-summary">CI Gate Pending</h2>
+            <span id="reg-gate-pill" class="pill pill-info">—</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="reg-summary" class="table-wrapper">
+            <table id="reg-table" class="data-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Baseline</th>
+                  <th>Candidate</th>
+                  <th>Delta</th>
+                  <th>Status</th>
+                  <th>Explanation</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Actionable Gate Reasons</h2>
+          </div>
+          <ul id="reg-reasons" class="reason-list"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: RUBRIC AUDITOR -->
+    <section id="panel-rubric" role="tabpanel" aria-labelledby="tab-btn-rubric" hidden>
+      <div class="panel-inner">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <label for="rubric-lang">Language</label>
+            <select id="rubric-lang">
+              <option value="cpp">UE5 C++ (.h/.cpp)</option>
+              <option value="verse">UEFN Verse (.verse)</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <label for="rubric-preset">Preset</label>
+            <select id="rubric-preset">
+              <option value="cpp_bad_multi">C++: GC Raw Ptr + Unvalidated RPC + Sync Load</option>
+              <option value="cpp_clean_ref">C++: Clean CombatArchitecture Reference</option>
+              <option value="cpp_anim_race">C++: Anim Worker-Thread Race</option>
+              <option value="vs_bad_shop">Verse: Non-Atomic Shop + Unbounded Loop</option>
+              <option value="vs_clean_ref">Verse: Clean Safe Shop &amp; Race Timer</option>
+              <option value="vs_comment_trap">Verse: Comment-Only Trap (No False Positive)</option>
+            </select>
+          </div>
+          <button id="run-rubric-btn" type="button" class="btn btn-primary">Grade Submission</button>
+        </div>
+
+        <div class="split-grid">
+          <article class="card">
+            <div class="card-head">
+              <h2>Source Submission</h2>
+              <span class="mono muted">Comment-aware static scanner</span>
+            </div>
+            <textarea id="rubric-editor" class="code-editor" spellcheck="false" aria-label="C++ or Verse code editor"></textarea>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Rubric Verdict</h2>
+              <span id="rubric-verdict-pill" class="pill pill-info">—</span>
+            </div>
+            <div id="rubric-score-bar" class="score-summary"></div>
+            <div id="rubric-findings" class="finding-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: UEFN MEMORY & AUDIO -->
+    <section id="panel-uefn" role="tabpanel" aria-labelledby="tab-btn-uefn" hidden>
+      <div class="panel-inner">
+        <div class="split-grid">
+          <article class="card">
+            <div class="card-head">
+              <h2>UEFN 100,000-Unit Memory Budget</h2>
+              <span id="uefn-gate-pill" class="pill pill-info">—</span>
+            </div>
+            <div id="uefn-sliders" class="slider-list"></div>
+            <div class="slider-row">
+              <label for="uefn-net-slider">Client Net kbps <span id="uefn-net-val" class="mono">21.4</span></label>
+              <input id="uefn-net-slider" type="range" min="4" max="40" step="0.2" value="21.4">
+            </div>
+            <div id="uefn-summary" class="summary-strip"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Spatial Audio Attenuation &amp; Overlap Map</h2>
+              <span class="mono muted">1000m × 1000m island</span>
+            </div>
+            <div id="audio-map-wrap" class="chart-wrap"></div>
+            <ul id="uefn-findings" class="reason-list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>UE5 &amp; UEFN GameDev QA Framework v3.0.0 · Standalone open-source tooling</span>
+    <span class="mono">FastAPI :8007 · Python 3.11+ · DuckDB / PyArrow</span>
+  </footer>
+
+  <script src="web/js/demo-data.js"></script>
+  <script src="web/js/local-qa.js"></script>
+  <script src="web/js/app.js"></script>
+</body>
+</html>

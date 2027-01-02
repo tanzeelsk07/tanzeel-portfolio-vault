@@ -1,7 +1,0 @@
-{
-  "example": true,
-  "id": "vs-02",
-  "title": "Persistent Player Loadout & weak_map Schema",
-  "uefnMemoryTarget": 100000,
-  "mainSource": "loadout_persistence.verse"
-}

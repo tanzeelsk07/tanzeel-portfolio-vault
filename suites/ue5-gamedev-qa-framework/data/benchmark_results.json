@@ -1,0 +1,47 @@
+{
+  "pillar_1_telemetry": {
+    "frames_processed": 2180,
+    "throughput_frames_per_sec": 99539.3,
+    "bottleneck_accuracy": 1.0,
+    "hitch_detection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "hitch_confusion": {
+      "tp": 17,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "pillar_2_rubric_grader": {
+    "corpus_size": 22,
+    "precision": 0.9091,
+    "recall": 0.9091,
+    "f1": 0.9091,
+    "fpr": 0.0909,
+    "confusion": {
+      "tp": 10,
+      "fp": 1,
+      "fn": 1,
+      "tn": 10
+    },
+    "p50_ms": 0.1427,
+    "p95_ms": 0.3806,
+    "documented_edge_failures": [
+      "FP cpp-edge-01: Multi-line UPROPERTY macro spanning 4 lines above member pointer -> ['UE_GC_RAW_PTR']",
+      "FN cpp-bad-07: Raw pointer via typedef alias / non-U prefix (subtle static-analysis limit)"
+    ]
+  },
+  "pillar_3_regression_ci": {
+    "pairs_tested": 24,
+    "true_positive_catch_rate": 1.0,
+    "noisy_false_alarm_rate": 0.0,
+    "confusion": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 12
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "island_id": "citadel-bastion-arena",
+  "ceiling_units": 100000,
+  "warning_ratio": 0.85,
+  "tiers": {
+    "meshes": 28400,
+    "textures": 22100,
+    "vfxNiagara": 14800,
+    "devicesVerse": 9200,
+    "audio": 6400,
+    "landscapeCollision": 4100
+  },
+  "network_kbps_per_client": 21.4,
+  "network_budget_kbps": 28.0,
+  "max_simultaneous_voices": 24,
+  "audio_zones": [
+    {
+      "id": "forge",
+      "label": "Foundry Forge",
+      "x": 0.28,
+      "y": 0.52,
+      "inner": 60,
+      "outer": 180,
+      "reverb": "CavernStone",
+      "priority": 3,
+      "max_voices": 8
+    },
+    {
+      "id": "rift",
+      "label": "Glacier Rift Bridge",
+      "x": 0.72,
+      "y": 0.44,
+      "inner": 50,
+      "outer": 165,
+      "reverb": "OpenSky",
+      "priority": 2,
+      "max_voices": 6
+    },
+    {
+      "id": "sanctum",
+      "label": "Boss Sanctum",
+      "x": 0.5,
+      "y": 0.24,
+      "inner": 75,
+      "outer": 220,
+      "reverb": "CathedralHall",
+      "priority": 4,
+      "max_voices": 10
+    }
+  ]
+}

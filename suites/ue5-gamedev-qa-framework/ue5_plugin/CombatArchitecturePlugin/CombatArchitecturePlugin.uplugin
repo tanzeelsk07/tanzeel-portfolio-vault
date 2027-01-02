@@ -1,0 +1,38 @@
+{
+  "FileVersion": 3,
+  "Version": 3,
+  "VersionName": "3.0.0",
+  "FriendlyName": "Combat Architecture Plugin",
+  "Description": "Production Unreal Engine 5 C++ combat, prediction, tick-budgeting, GC safety, async streaming, Niagara overdraw, EQS cover rubric, thread-safe animation, replication, and twilight lighting modules.",
+  "Category": "Combat",
+  "CreatedBy": "Shaikh Tanzeel Hussain",
+  "EngineVersion": "5.4.0",
+  "CanContainContent": true,
+  "IsBetaVersion": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "CombatArchitecture",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "GameplayAbilities",
+      "Enabled": true
+    },
+    {
+      "Name": "EnhancedInput",
+      "Enabled": true
+    },
+    {
+      "Name": "Niagara",
+      "Enabled": true
+    },
+    {
+      "Name": "MotionWarping",
+      "Enabled": true
+    }
+  ]
+}

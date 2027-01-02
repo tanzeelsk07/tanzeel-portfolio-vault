@@ -1,7 +1,0 @@
-{
-  "example": true,
-  "id": "vs-11",
-  "title": "Spatial Audio Zone & Reverb Attenuation Map",
-  "uefnMemoryTarget": 100000,
-  "mainSource": "audio_zones.json"
-}

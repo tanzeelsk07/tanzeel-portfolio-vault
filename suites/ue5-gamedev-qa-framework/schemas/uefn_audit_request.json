@@ -1,0 +1,122 @@
+{
+  "$defs": {
+    "AudioZone": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "title": "Label",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "inner": {
+          "minimum": 0.0,
+          "title": "Inner",
+          "type": "number"
+        },
+        "outer": {
+          "exclusiveMinimum": 0.0,
+          "title": "Outer",
+          "type": "number"
+        },
+        "reverb": {
+          "title": "Reverb",
+          "type": "string"
+        },
+        "priority": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "max_voices": {
+          "default": 6,
+          "minimum": 0,
+          "title": "Max Voices",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "inner",
+        "outer",
+        "reverb"
+      ],
+      "title": "AudioZone",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "island_id": {
+      "default": "citadel-bastion-arena",
+      "title": "Island Id",
+      "type": "string"
+    },
+    "ceiling_units": {
+      "default": 100000,
+      "minimum": 1000,
+      "title": "Ceiling Units",
+      "type": "integer"
+    },
+    "warning_ratio": {
+      "default": 0.85,
+      "exclusiveMinimum": 0.0,
+      "maximum": 1.0,
+      "title": "Warning Ratio",
+      "type": "number"
+    },
+    "tiers": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Tiers",
+      "type": "object"
+    },
+    "network_kbps_per_client": {
+      "default": 18.5,
+      "minimum": 0.0,
+      "title": "Network Kbps Per Client",
+      "type": "number"
+    },
+    "network_budget_kbps": {
+      "default": 28.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Network Budget Kbps",
+      "type": "number"
+    },
+    "max_simultaneous_voices": {
+      "default": 24,
+      "minimum": 1,
+      "title": "Max Simultaneous Voices",
+      "type": "integer"
+    },
+    "audio_zones": {
+      "items": {
+        "$ref": "#/$defs/AudioZone"
+      },
+      "title": "Audio Zones",
+      "type": "array"
+    }
+  },
+  "required": [
+    "tiers"
+  ],
+  "title": "UefnAuditRequest",
+  "type": "object"
+}

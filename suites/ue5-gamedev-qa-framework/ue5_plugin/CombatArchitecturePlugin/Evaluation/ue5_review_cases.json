@@ -1,0 +1,69 @@
+{
+  "version": "3.0.0",
+  "cases": [
+    {
+      "id": "wb-1",
+      "domain": "UE5 C++",
+      "severity": "CRITICAL",
+      "rule_id": "UE_GC_RAW_PTR",
+      "defect": "Raw UObject*/AActor* member missing UPROPERTY() or TWeakObjectPtr<>",
+      "expected_fix": "Wrap owned assets in UPROPERTY() TObjectPtr<T> and non-owning actors in TWeakObjectPtr<T>"
+    },
+    {
+      "id": "wb-2",
+      "domain": "UE5 Anim",
+      "severity": "HIGH",
+      "rule_id": "UE_ANIM_THREAD_UNSAFE",
+      "defect": "Unsafe UObject/world call inside NativeThreadSafeUpdateAnimation",
+      "expected_fix": "Cache POD fields in NativeUpdateAnimation on the GameThread and read POD fields only on worker threads"
+    },
+    {
+      "id": "wb-3",
+      "domain": "UE5 IO",
+      "severity": "MEDIUM",
+      "rule_id": "UE_SYNC_LOAD_STALL",
+      "defect": "Blocking LoadSynchronous() call on hot gameplay path",
+      "expected_fix": "Use FStreamableManager::RequestAsyncLoad with a weak callback lambda"
+    },
+    {
+      "id": "wb-4",
+      "domain": "UE5 Net",
+      "severity": "CRITICAL",
+      "rule_id": "UE_SERVER_RPC_UNVALIDATED",
+      "defect": "Server RPC missing WithValidation / _Validate or HasAuthority() check",
+      "expected_fix": "Add WithValidation specifier, bounds-checked _Validate method, and HasAuthority() guard"
+    },
+    {
+      "id": "wb-5",
+      "domain": "UE5 Perf",
+      "severity": "MEDIUM",
+      "rule_id": "UE_TICK_UNTHROTTLED",
+      "defect": "bCanEverTick = true without explicit non-zero TickInterval or event-driven refactor",
+      "expected_fix": "Set bCanEverTick = false and use FTimerHandle/delegates, or specify distance-tiered TickInterval"
+    },
+    {
+      "id": "wb-6",
+      "domain": "Verse",
+      "severity": "HIGH",
+      "rule_id": "VERSE_UNBOUNDED_LOOP",
+      "defect": "loop: coroutine missing Sleep(...) yield or break exit",
+      "expected_fix": "Include bounded termination or Sleep(...) inside loop:, or compose siblings inside race:/sync:"
+    },
+    {
+      "id": "wb-7",
+      "domain": "Verse",
+      "severity": "HIGH",
+      "rule_id": "VERSE_OPTION_UNSAFE_UNWRAP",
+      "defect": "Unchecked option/map access outside failable if [...] context",
+      "expected_fix": "Guard map/array/option dereferences inside if (Val := Items[Idx]): blocks"
+    },
+    {
+      "id": "wb-8",
+      "domain": "Verse",
+      "severity": "CRITICAL",
+      "rule_id": "VERSE_SHOP_NONATOMIC",
+      "defect": "Currency mutated before balance/inventory/in-flight guard check",
+      "expected_fix": "Validate InFlight?, BagCount < BagCap, and Gold >= Cost before deducting balance"
+    }
+  ]
+}

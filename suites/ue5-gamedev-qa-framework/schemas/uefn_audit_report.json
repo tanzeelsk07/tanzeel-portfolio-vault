@@ -1,0 +1,117 @@
+{
+  "$defs": {
+    "UefnAuditFinding": {
+      "properties": {
+        "category": {
+          "enum": [
+            "MEMORY",
+            "NETWORK",
+            "AUDIO"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "PASS",
+            "WARN",
+            "FAIL"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "severity",
+        "message"
+      ],
+      "title": "UefnAuditFinding",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "island_id": {
+      "title": "Island Id",
+      "type": "string"
+    },
+    "gate": {
+      "enum": [
+        "PASS",
+        "WARN",
+        "FAIL"
+      ],
+      "title": "Gate",
+      "type": "string"
+    },
+    "used_units": {
+      "title": "Used Units",
+      "type": "integer"
+    },
+    "ceiling_units": {
+      "title": "Ceiling Units",
+      "type": "integer"
+    },
+    "headroom_units": {
+      "title": "Headroom Units",
+      "type": "integer"
+    },
+    "utilization_pct": {
+      "title": "Utilization Pct",
+      "type": "number"
+    },
+    "tier_shares_pct": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Tier Shares Pct",
+      "type": "object"
+    },
+    "top_tier": {
+      "title": "Top Tier",
+      "type": "string"
+    },
+    "network_utilization_pct": {
+      "title": "Network Utilization Pct",
+      "type": "number"
+    },
+    "audio_voice_peak": {
+      "title": "Audio Voice Peak",
+      "type": "integer"
+    },
+    "overlapping_zone_pairs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Overlapping Zone Pairs",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/UefnAuditFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "island_id",
+    "gate",
+    "used_units",
+    "ceiling_units",
+    "headroom_units",
+    "utilization_pct",
+    "tier_shares_pct",
+    "top_tier",
+    "network_utilization_pct",
+    "audio_voice_peak",
+    "overlapping_zone_pairs",
+    "findings"
+  ],
+  "title": "UefnAuditReport",
+  "type": "object"
+}

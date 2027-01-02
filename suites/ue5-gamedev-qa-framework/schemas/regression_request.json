@@ -1,0 +1,192 @@
+{
+  "$defs": {
+    "FrameSample": {
+      "properties": {
+        "frame_index": {
+          "minimum": 0,
+          "title": "Frame Index",
+          "type": "integer"
+        },
+        "frame_time_ms": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1000.0,
+          "title": "Frame Time Ms",
+          "type": "number"
+        },
+        "game_thread_ms": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Game Thread Ms",
+          "type": "number"
+        },
+        "render_thread_ms": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Render Thread Ms",
+          "type": "number"
+        },
+        "rhi_thread_ms": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Rhi Thread Ms",
+          "type": "number"
+        },
+        "gpu_time_ms": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Gpu Time Ms",
+          "type": "number"
+        },
+        "draw_calls": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Draw Calls",
+          "type": "integer"
+        },
+        "niagara_particles": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Niagara Particles",
+          "type": "integer"
+        },
+        "overdraw_ratio": {
+          "default": 1.0,
+          "minimum": 0.0,
+          "title": "Overdraw Ratio",
+          "type": "number"
+        },
+        "memory_mb": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Memory Mb",
+          "type": "number"
+        },
+        "gc_pause_ms": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Gc Pause Ms",
+          "type": "number"
+        },
+        "pso_compiles": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Pso Compiles",
+          "type": "integer"
+        },
+        "net_kbps": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Net Kbps",
+          "type": "number"
+        }
+      },
+      "required": [
+        "frame_index",
+        "frame_time_ms",
+        "game_thread_ms",
+        "render_thread_ms",
+        "rhi_thread_ms",
+        "gpu_time_ms"
+      ],
+      "title": "FrameSample",
+      "type": "object"
+    },
+    "RegressionThresholds": {
+      "properties": {
+        "p95_warn_pct": {
+          "default": 5.0,
+          "minimum": 0.0,
+          "title": "P95 Warn Pct",
+          "type": "number"
+        },
+        "p95_fail_pct": {
+          "default": 12.0,
+          "minimum": 0.0,
+          "title": "P95 Fail Pct",
+          "type": "number"
+        },
+        "p99_fail_pct": {
+          "default": 15.0,
+          "minimum": 0.0,
+          "title": "P99 Fail Pct",
+          "type": "number"
+        },
+        "low_1_fps_drop_warn_pct": {
+          "default": 5.0,
+          "minimum": 0.0,
+          "title": "Low 1 Fps Drop Warn Pct",
+          "type": "number"
+        },
+        "low_1_fps_drop_fail_pct": {
+          "default": 12.0,
+          "minimum": 0.0,
+          "title": "Low 1 Fps Drop Fail Pct",
+          "type": "number"
+        },
+        "hitch_delta_fail": {
+          "default": 3,
+          "minimum": 0,
+          "title": "Hitch Delta Fail",
+          "type": "integer"
+        },
+        "memory_warn_pct": {
+          "default": 8.0,
+          "minimum": 0.0,
+          "title": "Memory Warn Pct",
+          "type": "number"
+        },
+        "memory_fail_pct": {
+          "default": 18.0,
+          "minimum": 0.0,
+          "title": "Memory Fail Pct",
+          "type": "number"
+        },
+        "overdraw_fail_delta": {
+          "default": 1.0,
+          "minimum": 0.0,
+          "title": "Overdraw Fail Delta",
+          "type": "number"
+        }
+      },
+      "title": "RegressionThresholds",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "baseline_build_id": {
+      "default": "baseline",
+      "title": "Baseline Build Id",
+      "type": "string"
+    },
+    "candidate_build_id": {
+      "default": "candidate",
+      "title": "Candidate Build Id",
+      "type": "string"
+    },
+    "baseline_frames": {
+      "items": {
+        "$ref": "#/$defs/FrameSample"
+      },
+      "minItems": 1,
+      "title": "Baseline Frames",
+      "type": "array"
+    },
+    "candidate_frames": {
+      "items": {
+        "$ref": "#/$defs/FrameSample"
+      },
+      "minItems": 1,
+      "title": "Candidate Frames",
+      "type": "array"
+    },
+    "thresholds": {
+      "$ref": "#/$defs/RegressionThresholds"
+    }
+  },
+  "required": [
+    "baseline_frames",
+    "candidate_frames"
+  ],
+  "title": "RegressionRequest",
+  "type": "object"
+}

@@ -1,0 +1,28 @@
+replicaCount: 2
+image:
+  repository: ghcr.io/tanzeelsk07/ue5-gamedev-qa-framework
+  tag: "3.0.0"
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 8007
+env:
+  LOG_FORMAT: json
+  LOG_LEVEL: INFO
+  UEFN_MEMORY_CEILING: "100000"
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70
+ingress:
+  enabled: false
+  className: nginx
+  host: ue5-qa.internal

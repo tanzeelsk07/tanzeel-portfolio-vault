@@ -1,0 +1,25 @@
+{
+  "schema_version": "3.0.0",
+  "island_id": "citadel-bastion-arena",
+  "title": "Citadel Bastion Combat Arena",
+  "uefn_memory_ceiling_units": 100000,
+  "tick_rate_hz": 30,
+  "max_players": 16,
+  "network_bandwidth_budget_kbps_per_client": 28.0,
+  "modules": [
+    "round_manager_device.verse",
+    "loadout_persistence.verse",
+    "wave_director.verse",
+    "elim_feed_hud.verse",
+    "safe_option_audit.verse",
+    "capture_zone.verse",
+    "boss_sequencer.verse",
+    "combat_math.verse",
+    "queue_guard.verse",
+    "shop_transaction.verse"
+  ],
+  "configs": [
+    "config/memory_budget.json",
+    "config/audio_zones.json"
+  ]
+}

@@ -1,7 +1,0 @@
-{
-  "example": true,
-  "id": "vs-07",
-  "title": "Capture-Point Territory Control Device Logic",
-  "uefnMemoryTarget": 100000,
-  "mainSource": "capture_zone.verse"
-}

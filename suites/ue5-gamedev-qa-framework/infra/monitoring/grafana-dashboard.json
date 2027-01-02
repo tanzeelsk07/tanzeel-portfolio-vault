@@ -1,0 +1,30 @@
+{
+  "title": "UE5 & UEFN GameDev QA Service",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1,
+      "title": "HTTP Requests / sec",
+      "type": "timeseries",
+      "targets": [{ "expr": "rate(ue5_qa_http_requests_total[5m])" }]
+    },
+    {
+      "id": 2,
+      "title": "Frames Analyzed Total",
+      "type": "stat",
+      "targets": [{ "expr": "ue5_qa_frames_analyzed_total" }]
+    },
+    {
+      "id": 3,
+      "title": "C++ / Verse Rubric Scans",
+      "type": "stat",
+      "targets": [{ "expr": "ue5_qa_rubric_scans_total" }]
+    },
+    {
+      "id": 4,
+      "title": "CI Regression Gate Failures",
+      "type": "stat",
+      "targets": [{ "expr": "ue5_qa_regressions_failed_total" }]
+    }
+  ]
+}

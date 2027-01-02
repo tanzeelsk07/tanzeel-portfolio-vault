@@ -1,0 +1,40 @@
+{
+  "schema_version": "3.0.0",
+  "attenuation_model": "InverseSquareClamped",
+  "max_simultaneous_voices": 24,
+  "zones": [
+    {
+      "id": "forge",
+      "label": "Foundry Forge",
+      "x": 0.28,
+      "y": 0.52,
+      "inner": 60,
+      "outer": 180,
+      "reverb": "CavernStone",
+      "priority": 3,
+      "max_voices": 8
+    },
+    {
+      "id": "rift",
+      "label": "Glacier Rift Bridge",
+      "x": 0.72,
+      "y": 0.44,
+      "inner": 50,
+      "outer": 165,
+      "reverb": "OpenSky",
+      "priority": 2,
+      "max_voices": 6
+    },
+    {
+      "id": "sanctum",
+      "label": "Boss Sanctum",
+      "x": 0.50,
+      "y": 0.24,
+      "inner": 75,
+      "outer": 220,
+      "reverb": "CathedralHall",
+      "priority": 4,
+      "max_voices": 10
+    }
+  ]
+}

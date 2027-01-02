@@ -1,7 +1,0 @@
-{
-  "example": true,
-  "id": "vs-01",
-  "title": "Round Manager & Async Concurrency Fix (race: / sync:)",
-  "uefnMemoryTarget": 100000,
-  "mainSource": "round_manager_device.verse"
-}

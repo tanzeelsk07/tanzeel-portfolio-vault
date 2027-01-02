@@ -1,0 +1,228 @@
+{
+  "$defs": {
+    "HitchEvent": {
+      "properties": {
+        "frame_index": {
+          "title": "Frame Index",
+          "type": "integer"
+        },
+        "frame_time_ms": {
+          "title": "Frame Time Ms",
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "GC_SPIKE",
+            "SHADER_COMPILE",
+            "OVERDRAW_SPIKE",
+            "FRAME_HITCH"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "dominant_thread": {
+          "enum": [
+            "GameThread",
+            "RenderThread",
+            "RHI",
+            "GPU",
+            "Mixed",
+            "Balanced"
+          ],
+          "title": "Dominant Thread",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame_index",
+        "frame_time_ms",
+        "kind",
+        "dominant_thread",
+        "detail"
+      ],
+      "title": "HitchEvent",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "build_id": {
+      "default": "unnamed-build",
+      "title": "Build Id",
+      "type": "string"
+    },
+    "frame_count": {
+      "title": "Frame Count",
+      "type": "integer"
+    },
+    "avg_frame_time_ms": {
+      "title": "Avg Frame Time Ms",
+      "type": "number"
+    },
+    "min_frame_time_ms": {
+      "title": "Min Frame Time Ms",
+      "type": "number"
+    },
+    "p50_frame_time_ms": {
+      "title": "P50 Frame Time Ms",
+      "type": "number"
+    },
+    "p95_frame_time_ms": {
+      "title": "P95 Frame Time Ms",
+      "type": "number"
+    },
+    "p99_frame_time_ms": {
+      "title": "P99 Frame Time Ms",
+      "type": "number"
+    },
+    "max_frame_time_ms": {
+      "title": "Max Frame Time Ms",
+      "type": "number"
+    },
+    "avg_fps": {
+      "title": "Avg Fps",
+      "type": "number"
+    },
+    "low_1_pct_fps": {
+      "title": "Low 1 Pct Fps",
+      "type": "number"
+    },
+    "low_0_1_pct_fps": {
+      "title": "Low 0 1 Pct Fps",
+      "type": "number"
+    },
+    "over_60_budget_count": {
+      "title": "Over 60 Budget Count",
+      "type": "integer"
+    },
+    "over_60_budget_pct": {
+      "title": "Over 60 Budget Pct",
+      "type": "number"
+    },
+    "over_120_budget_count": {
+      "title": "Over 120 Budget Count",
+      "type": "integer"
+    },
+    "over_120_budget_pct": {
+      "title": "Over 120 Budget Pct",
+      "type": "number"
+    },
+    "hitch_count": {
+      "title": "Hitch Count",
+      "type": "integer"
+    },
+    "gc_hitch_count": {
+      "title": "Gc Hitch Count",
+      "type": "integer"
+    },
+    "shader_hitch_count": {
+      "title": "Shader Hitch Count",
+      "type": "integer"
+    },
+    "overdraw_spike_count": {
+      "title": "Overdraw Spike Count",
+      "type": "integer"
+    },
+    "avg_draw_calls": {
+      "title": "Avg Draw Calls",
+      "type": "number"
+    },
+    "max_draw_calls": {
+      "title": "Max Draw Calls",
+      "type": "integer"
+    },
+    "max_overdraw_ratio": {
+      "title": "Max Overdraw Ratio",
+      "type": "number"
+    },
+    "peak_memory_mb": {
+      "title": "Peak Memory Mb",
+      "type": "number"
+    },
+    "avg_net_kbps": {
+      "title": "Avg Net Kbps",
+      "type": "number"
+    },
+    "max_net_kbps": {
+      "title": "Max Net Kbps",
+      "type": "number"
+    },
+    "dominant_bottleneck": {
+      "enum": [
+        "GameThread",
+        "RenderThread",
+        "RHI",
+        "GPU",
+        "Mixed",
+        "Balanced"
+      ],
+      "title": "Dominant Bottleneck",
+      "type": "string"
+    },
+    "bottleneck_breakdown": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "propertyNames": {
+        "enum": [
+          "GameThread",
+          "RenderThread",
+          "RHI",
+          "GPU",
+          "Mixed",
+          "Balanced"
+        ]
+      },
+      "title": "Bottleneck Breakdown",
+      "type": "object"
+    },
+    "hitches": {
+      "items": {
+        "$ref": "#/$defs/HitchEvent"
+      },
+      "title": "Hitches",
+      "type": "array"
+    },
+    "parse_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Parse Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "frame_count",
+    "avg_frame_time_ms",
+    "min_frame_time_ms",
+    "p50_frame_time_ms",
+    "p95_frame_time_ms",
+    "p99_frame_time_ms",
+    "max_frame_time_ms",
+    "avg_fps",
+    "low_1_pct_fps",
+    "low_0_1_pct_fps",
+    "over_60_budget_count",
+    "over_60_budget_pct",
+    "over_120_budget_count",
+    "over_120_budget_pct",
+    "hitch_count",
+    "gc_hitch_count",
+    "shader_hitch_count",
+    "overdraw_spike_count",
+    "avg_draw_calls",
+    "max_draw_calls",
+    "max_overdraw_ratio",
+    "peak_memory_mb",
+    "avg_net_kbps",
+    "max_net_kbps",
+    "dominant_bottleneck",
+    "bottleneck_breakdown",
+    "hitches"
+  ],
+  "title": "TelemetryReport",
+  "type": "object"
+}

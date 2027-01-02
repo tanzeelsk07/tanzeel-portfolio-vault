@@ -1,0 +1,145 @@
+{
+  "$defs": {
+    "FrameSample": {
+      "properties": {
+        "frame_index": {
+          "minimum": 0,
+          "title": "Frame Index",
+          "type": "integer"
+        },
+        "frame_time_ms": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1000.0,
+          "title": "Frame Time Ms",
+          "type": "number"
+        },
+        "game_thread_ms": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Game Thread Ms",
+          "type": "number"
+        },
+        "render_thread_ms": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Render Thread Ms",
+          "type": "number"
+        },
+        "rhi_thread_ms": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Rhi Thread Ms",
+          "type": "number"
+        },
+        "gpu_time_ms": {
+          "maximum": 1000.0,
+          "minimum": 0.0,
+          "title": "Gpu Time Ms",
+          "type": "number"
+        },
+        "draw_calls": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Draw Calls",
+          "type": "integer"
+        },
+        "niagara_particles": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Niagara Particles",
+          "type": "integer"
+        },
+        "overdraw_ratio": {
+          "default": 1.0,
+          "minimum": 0.0,
+          "title": "Overdraw Ratio",
+          "type": "number"
+        },
+        "memory_mb": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Memory Mb",
+          "type": "number"
+        },
+        "gc_pause_ms": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Gc Pause Ms",
+          "type": "number"
+        },
+        "pso_compiles": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Pso Compiles",
+          "type": "integer"
+        },
+        "net_kbps": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Net Kbps",
+          "type": "number"
+        }
+      },
+      "required": [
+        "frame_index",
+        "frame_time_ms",
+        "game_thread_ms",
+        "render_thread_ms",
+        "rhi_thread_ms",
+        "gpu_time_ms"
+      ],
+      "title": "FrameSample",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "build_id": {
+      "default": "local-capture",
+      "title": "Build Id",
+      "type": "string"
+    },
+    "frames": {
+      "items": {
+        "$ref": "#/$defs/FrameSample"
+      },
+      "minItems": 1,
+      "title": "Frames",
+      "type": "array"
+    },
+    "budget_60_ms": {
+      "default": 16.67,
+      "exclusiveMinimum": 0.0,
+      "title": "Budget 60 Ms",
+      "type": "number"
+    },
+    "budget_120_ms": {
+      "default": 8.33,
+      "exclusiveMinimum": 0.0,
+      "title": "Budget 120 Ms",
+      "type": "number"
+    },
+    "hitch_multiplier": {
+      "default": 1.75,
+      "exclusiveMinimum": 1.0,
+      "title": "Hitch Multiplier",
+      "type": "number"
+    },
+    "max_draw_calls_budget": {
+      "default": 2500,
+      "minimum": 100,
+      "title": "Max Draw Calls Budget",
+      "type": "integer"
+    },
+    "max_overdraw_budget": {
+      "default": 3.5,
+      "exclusiveMinimum": 0.0,
+      "title": "Max Overdraw Budget",
+      "type": "number"
+    }
+  },
+  "required": [
+    "frames"
+  ],
+  "title": "TelemetryAnalyzeRequest",
+  "type": "object"
+}

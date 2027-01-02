@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "RubricFinding": {
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "line": {
+          "title": "Line",
+          "type": "integer"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "excerpt": {
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "remediation": {
+          "title": "Remediation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "severity",
+        "line",
+        "title",
+        "excerpt",
+        "remediation"
+      ],
+      "title": "RubricFinding",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "filename": {
+      "title": "Filename",
+      "type": "string"
+    },
+    "language": {
+      "enum": [
+        "cpp",
+        "verse"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "score": {
+      "title": "Score",
+      "type": "number"
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "NEEDS_REVISION",
+        "REJECT"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/RubricFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "lines_scanned": {
+      "title": "Lines Scanned",
+      "type": "integer"
+    },
+    "blocking_count": {
+      "title": "Blocking Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "filename",
+    "language",
+    "score",
+    "verdict",
+    "findings",
+    "lines_scanned",
+    "blocking_count"
+  ],
+  "title": "RubricGradeReport",
+  "type": "object"
+}

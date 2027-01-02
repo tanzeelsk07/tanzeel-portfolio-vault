@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light dark;
+
+  --bg-page: light-dark(#f4f6f9, #090d14);
+  --bg-surface: light-dark(#ffffff, #111824);
+  --bg-subtle: light-dark(#edf1f7, #172131);
+  --bg-code: light-dark(#f6f8fb, #0b1019);
+
+  --border-subtle: light-dark(#d8dfe9, #243044);
+  --border-strong: light-dark(#b7c4d6, #364761);
+
+  --text-primary: light-dark(#101828, #f2f5fa);
+  --text-secondary: light-dark(#475467, #9db0c9);
+  --text-muted: light-dark(#667085, #7b8fa9);
+
+  --accent: light-dark(#0f62fe, #5ce1e6);
+  --accent-contrast: light-dark(#ffffff, #07131a);
+  --brass: light-dark(#9a6700, #e8b86d);
+
+  --pass: light-dark(#067647, #3ddc97);
+  --pass-bg: light-dark(#ecfdf3, #0f2920);
+  --warn: light-dark(#b54708, #f7b955);
+  --warn-bg: light-dark(#fffaeb, #2c210b);
+  --fail: light-dark(#b42318, #ff6b6b);
+  --fail-bg: light-dark(#fef3f2, #321317);
+  --info: light-dark(#175cd3, #66b2ff);
+  --info-bg: light-dark(#eff8ff, #10233b);
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --shadow-card: light-dark(0 1px 3px rgba(16, 24, 40, 0.08), 0 4px 18px rgba(0, 0, 0, 0.35));
+
+  scrollbar-color: light-dark(#9aa7ba, #3b4b63) light-dark(#edf1f7, #0b1019);
+  accent-color: var(--accent);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}

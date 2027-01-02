@@ -1,0 +1,1344 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "UE5 & UEFN GameDev QA Framework API",
+    "description": "Unreal Insights frame-time telemetry analysis (1%/0.1% lows, bottlenecks, hitches), build regression CI gates, UEFN 100K memory/audio audits, and C++/Verse static rubric grading.",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Metrics",
+        "operationId": "metrics_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telemetry/analyze": {
+      "post": {
+        "tags": [
+          "qa"
+        ],
+        "summary": "Telemetry Analyze",
+        "operationId": "telemetry_analyze_v1_telemetry_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryAnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/regression/compare": {
+      "post": {
+        "tags": [
+          "qa"
+        ],
+        "summary": "Regression Compare",
+        "operationId": "regression_compare_v1_regression_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegressionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegressionReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/uefn/audit": {
+      "post": {
+        "tags": [
+          "qa"
+        ],
+        "summary": "Uefn Audit",
+        "operationId": "uefn_audit_v1_uefn_audit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UefnAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UefnAuditReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rubric/grade": {
+      "post": {
+        "tags": [
+          "qa"
+        ],
+        "summary": "Rubric Grade",
+        "operationId": "rubric_grade_v1_rubric_grade_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RubricGradeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RubricGradeReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rubric/rules": {
+      "get": {
+        "tags": [
+          "qa"
+        ],
+        "summary": "Rubric Rules",
+        "operationId": "rubric_rules_v1_rubric_rules_get",
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "cpp",
+                    "verse"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RubricRule"
+                  },
+                  "title": "Response Rubric Rules V1 Rubric Rules Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AudioZone": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "default": ""
+          },
+          "x": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Y"
+          },
+          "inner": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Inner"
+          },
+          "outer": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Outer"
+          },
+          "reverb": {
+            "type": "string",
+            "title": "Reverb"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Priority",
+            "default": 1
+          },
+          "max_voices": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Max Voices",
+            "default": 6
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "x",
+          "y",
+          "inner",
+          "outer",
+          "reverb"
+        ],
+        "title": "AudioZone"
+      },
+      "FrameSample": {
+        "properties": {
+          "frame_index": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Frame Index"
+          },
+          "frame_time_ms": {
+            "type": "number",
+            "maximum": 1000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Frame Time Ms"
+          },
+          "game_thread_ms": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Game Thread Ms"
+          },
+          "render_thread_ms": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Render Thread Ms"
+          },
+          "rhi_thread_ms": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Rhi Thread Ms"
+          },
+          "gpu_time_ms": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Gpu Time Ms"
+          },
+          "draw_calls": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Draw Calls",
+            "default": 0
+          },
+          "niagara_particles": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Niagara Particles",
+            "default": 0
+          },
+          "overdraw_ratio": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Overdraw Ratio",
+            "default": 1.0
+          },
+          "memory_mb": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Memory Mb",
+            "default": 0.0
+          },
+          "gc_pause_ms": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Gc Pause Ms",
+            "default": 0.0
+          },
+          "pso_compiles": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Pso Compiles",
+            "default": 0
+          },
+          "net_kbps": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Net Kbps",
+            "default": 0.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "frame_index",
+          "frame_time_ms",
+          "game_thread_ms",
+          "render_thread_ms",
+          "rhi_thread_ms",
+          "gpu_time_ms"
+        ],
+        "title": "FrameSample"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status",
+            "default": "ok"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "uptime_seconds": {
+            "type": "number",
+            "title": "Uptime Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "service",
+          "version",
+          "uptime_seconds"
+        ],
+        "title": "HealthResponse"
+      },
+      "HitchEvent": {
+        "properties": {
+          "frame_index": {
+            "type": "integer",
+            "title": "Frame Index"
+          },
+          "frame_time_ms": {
+            "type": "number",
+            "title": "Frame Time Ms"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "GC_SPIKE",
+              "SHADER_COMPILE",
+              "OVERDRAW_SPIKE",
+              "FRAME_HITCH"
+            ],
+            "title": "Kind"
+          },
+          "dominant_thread": {
+            "type": "string",
+            "enum": [
+              "GameThread",
+              "RenderThread",
+              "RHI",
+              "GPU",
+              "Mixed",
+              "Balanced"
+            ],
+            "title": "Dominant Thread"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "frame_index",
+          "frame_time_ms",
+          "kind",
+          "dominant_thread",
+          "detail"
+        ],
+        "title": "HitchEvent"
+      },
+      "MetricDelta": {
+        "properties": {
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "baseline": {
+            "type": "number",
+            "title": "Baseline"
+          },
+          "candidate": {
+            "type": "number",
+            "title": "Candidate"
+          },
+          "delta": {
+            "type": "number",
+            "title": "Delta"
+          },
+          "delta_pct": {
+            "type": "number",
+            "title": "Delta Pct"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "WARN",
+              "FAIL"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metric",
+          "baseline",
+          "candidate",
+          "delta",
+          "delta_pct",
+          "status",
+          "reason"
+        ],
+        "title": "MetricDelta"
+      },
+      "RegressionReport": {
+        "properties": {
+          "baseline_build_id": {
+            "type": "string",
+            "title": "Baseline Build Id"
+          },
+          "candidate_build_id": {
+            "type": "string",
+            "title": "Candidate Build Id"
+          },
+          "gate": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "WARN",
+              "FAIL"
+            ],
+            "title": "Gate"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "deltas": {
+            "items": {
+              "$ref": "#/components/schemas/MetricDelta"
+            },
+            "type": "array",
+            "title": "Deltas"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "baseline_report": {
+            "$ref": "#/components/schemas/TelemetryReport"
+          },
+          "candidate_report": {
+            "$ref": "#/components/schemas/TelemetryReport"
+          }
+        },
+        "type": "object",
+        "required": [
+          "baseline_build_id",
+          "candidate_build_id",
+          "gate",
+          "summary",
+          "deltas",
+          "reasons",
+          "baseline_report",
+          "candidate_report"
+        ],
+        "title": "RegressionReport"
+      },
+      "RegressionRequest": {
+        "properties": {
+          "baseline_build_id": {
+            "type": "string",
+            "title": "Baseline Build Id",
+            "default": "baseline"
+          },
+          "candidate_build_id": {
+            "type": "string",
+            "title": "Candidate Build Id",
+            "default": "candidate"
+          },
+          "baseline_frames": {
+            "items": {
+              "$ref": "#/components/schemas/FrameSample"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Baseline Frames"
+          },
+          "candidate_frames": {
+            "items": {
+              "$ref": "#/components/schemas/FrameSample"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Candidate Frames"
+          },
+          "thresholds": {
+            "$ref": "#/components/schemas/RegressionThresholds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "baseline_frames",
+          "candidate_frames"
+        ],
+        "title": "RegressionRequest"
+      },
+      "RegressionThresholds": {
+        "properties": {
+          "p95_warn_pct": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "P95 Warn Pct",
+            "default": 5.0
+          },
+          "p95_fail_pct": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "P95 Fail Pct",
+            "default": 12.0
+          },
+          "p99_fail_pct": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "P99 Fail Pct",
+            "default": 15.0
+          },
+          "low_1_fps_drop_warn_pct": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Low 1 Fps Drop Warn Pct",
+            "default": 5.0
+          },
+          "low_1_fps_drop_fail_pct": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Low 1 Fps Drop Fail Pct",
+            "default": 12.0
+          },
+          "hitch_delta_fail": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Hitch Delta Fail",
+            "default": 3
+          },
+          "memory_warn_pct": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Memory Warn Pct",
+            "default": 8.0
+          },
+          "memory_fail_pct": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Memory Fail Pct",
+            "default": 18.0
+          },
+          "overdraw_fail_delta": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Overdraw Fail Delta",
+            "default": 1.0
+          }
+        },
+        "type": "object",
+        "title": "RegressionThresholds"
+      },
+      "RubricFinding": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "CRITICAL",
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ],
+            "title": "Severity"
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "excerpt": {
+            "type": "string",
+            "title": "Excerpt"
+          },
+          "remediation": {
+            "type": "string",
+            "title": "Remediation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rule_id",
+          "severity",
+          "line",
+          "title",
+          "excerpt",
+          "remediation"
+        ],
+        "title": "RubricFinding"
+      },
+      "RubricGradeReport": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "cpp",
+              "verse"
+            ],
+            "title": "Language"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "NEEDS_REVISION",
+              "REJECT"
+            ],
+            "title": "Verdict"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/RubricFinding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "lines_scanned": {
+            "type": "integer",
+            "title": "Lines Scanned"
+          },
+          "blocking_count": {
+            "type": "integer",
+            "title": "Blocking Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "language",
+          "score",
+          "verdict",
+          "findings",
+          "lines_scanned",
+          "blocking_count"
+        ],
+        "title": "RubricGradeReport"
+      },
+      "RubricGradeRequest": {
+        "properties": {
+          "language": {
+            "type": "string",
+            "enum": [
+              "cpp",
+              "verse"
+            ],
+            "title": "Language"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename",
+            "default": "snippet"
+          }
+        },
+        "type": "object",
+        "required": [
+          "language",
+          "code"
+        ],
+        "title": "RubricGradeRequest"
+      },
+      "RubricRule": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "cpp",
+              "verse"
+            ],
+            "title": "Language"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "CRITICAL",
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ],
+            "title": "Severity"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "penalty": {
+            "type": "number",
+            "title": "Penalty"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "remediation": {
+            "type": "string",
+            "title": "Remediation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rule_id",
+          "language",
+          "severity",
+          "title",
+          "penalty",
+          "description",
+          "remediation"
+        ],
+        "title": "RubricRule"
+      },
+      "TelemetryAnalyzeRequest": {
+        "properties": {
+          "build_id": {
+            "type": "string",
+            "title": "Build Id",
+            "default": "local-capture"
+          },
+          "frames": {
+            "items": {
+              "$ref": "#/components/schemas/FrameSample"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Frames"
+          },
+          "budget_60_ms": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Budget 60 Ms",
+            "default": 16.67
+          },
+          "budget_120_ms": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Budget 120 Ms",
+            "default": 8.33
+          },
+          "hitch_multiplier": {
+            "type": "number",
+            "exclusiveMinimum": 1.0,
+            "title": "Hitch Multiplier",
+            "default": 1.75
+          },
+          "max_draw_calls_budget": {
+            "type": "integer",
+            "minimum": 100.0,
+            "title": "Max Draw Calls Budget",
+            "default": 2500
+          },
+          "max_overdraw_budget": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Max Overdraw Budget",
+            "default": 3.5
+          }
+        },
+        "type": "object",
+        "required": [
+          "frames"
+        ],
+        "title": "TelemetryAnalyzeRequest"
+      },
+      "TelemetryReport": {
+        "properties": {
+          "build_id": {
+            "type": "string",
+            "title": "Build Id",
+            "default": "unnamed-build"
+          },
+          "frame_count": {
+            "type": "integer",
+            "title": "Frame Count"
+          },
+          "avg_frame_time_ms": {
+            "type": "number",
+            "title": "Avg Frame Time Ms"
+          },
+          "min_frame_time_ms": {
+            "type": "number",
+            "title": "Min Frame Time Ms"
+          },
+          "p50_frame_time_ms": {
+            "type": "number",
+            "title": "P50 Frame Time Ms"
+          },
+          "p95_frame_time_ms": {
+            "type": "number",
+            "title": "P95 Frame Time Ms"
+          },
+          "p99_frame_time_ms": {
+            "type": "number",
+            "title": "P99 Frame Time Ms"
+          },
+          "max_frame_time_ms": {
+            "type": "number",
+            "title": "Max Frame Time Ms"
+          },
+          "avg_fps": {
+            "type": "number",
+            "title": "Avg Fps"
+          },
+          "low_1_pct_fps": {
+            "type": "number",
+            "title": "Low 1 Pct Fps"
+          },
+          "low_0_1_pct_fps": {
+            "type": "number",
+            "title": "Low 0 1 Pct Fps"
+          },
+          "over_60_budget_count": {
+            "type": "integer",
+            "title": "Over 60 Budget Count"
+          },
+          "over_60_budget_pct": {
+            "type": "number",
+            "title": "Over 60 Budget Pct"
+          },
+          "over_120_budget_count": {
+            "type": "integer",
+            "title": "Over 120 Budget Count"
+          },
+          "over_120_budget_pct": {
+            "type": "number",
+            "title": "Over 120 Budget Pct"
+          },
+          "hitch_count": {
+            "type": "integer",
+            "title": "Hitch Count"
+          },
+          "gc_hitch_count": {
+            "type": "integer",
+            "title": "Gc Hitch Count"
+          },
+          "shader_hitch_count": {
+            "type": "integer",
+            "title": "Shader Hitch Count"
+          },
+          "overdraw_spike_count": {
+            "type": "integer",
+            "title": "Overdraw Spike Count"
+          },
+          "avg_draw_calls": {
+            "type": "number",
+            "title": "Avg Draw Calls"
+          },
+          "max_draw_calls": {
+            "type": "integer",
+            "title": "Max Draw Calls"
+          },
+          "max_overdraw_ratio": {
+            "type": "number",
+            "title": "Max Overdraw Ratio"
+          },
+          "peak_memory_mb": {
+            "type": "number",
+            "title": "Peak Memory Mb"
+          },
+          "avg_net_kbps": {
+            "type": "number",
+            "title": "Avg Net Kbps"
+          },
+          "max_net_kbps": {
+            "type": "number",
+            "title": "Max Net Kbps"
+          },
+          "dominant_bottleneck": {
+            "type": "string",
+            "enum": [
+              "GameThread",
+              "RenderThread",
+              "RHI",
+              "GPU",
+              "Mixed",
+              "Balanced"
+            ],
+            "title": "Dominant Bottleneck"
+          },
+          "bottleneck_breakdown": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "GameThread",
+                "RenderThread",
+                "RHI",
+                "GPU",
+                "Mixed",
+                "Balanced"
+              ]
+            },
+            "type": "object",
+            "title": "Bottleneck Breakdown"
+          },
+          "hitches": {
+            "items": {
+              "$ref": "#/components/schemas/HitchEvent"
+            },
+            "type": "array",
+            "title": "Hitches"
+          },
+          "parse_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Parse Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "frame_count",
+          "avg_frame_time_ms",
+          "min_frame_time_ms",
+          "p50_frame_time_ms",
+          "p95_frame_time_ms",
+          "p99_frame_time_ms",
+          "max_frame_time_ms",
+          "avg_fps",
+          "low_1_pct_fps",
+          "low_0_1_pct_fps",
+          "over_60_budget_count",
+          "over_60_budget_pct",
+          "over_120_budget_count",
+          "over_120_budget_pct",
+          "hitch_count",
+          "gc_hitch_count",
+          "shader_hitch_count",
+          "overdraw_spike_count",
+          "avg_draw_calls",
+          "max_draw_calls",
+          "max_overdraw_ratio",
+          "peak_memory_mb",
+          "avg_net_kbps",
+          "max_net_kbps",
+          "dominant_bottleneck",
+          "bottleneck_breakdown",
+          "hitches"
+        ],
+        "title": "TelemetryReport"
+      },
+      "UefnAuditFinding": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "MEMORY",
+              "NETWORK",
+              "AUDIO"
+            ],
+            "title": "Category"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "WARN",
+              "FAIL"
+            ],
+            "title": "Severity"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "severity",
+          "message"
+        ],
+        "title": "UefnAuditFinding"
+      },
+      "UefnAuditReport": {
+        "properties": {
+          "island_id": {
+            "type": "string",
+            "title": "Island Id"
+          },
+          "gate": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "WARN",
+              "FAIL"
+            ],
+            "title": "Gate"
+          },
+          "used_units": {
+            "type": "integer",
+            "title": "Used Units"
+          },
+          "ceiling_units": {
+            "type": "integer",
+            "title": "Ceiling Units"
+          },
+          "headroom_units": {
+            "type": "integer",
+            "title": "Headroom Units"
+          },
+          "utilization_pct": {
+            "type": "number",
+            "title": "Utilization Pct"
+          },
+          "tier_shares_pct": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Tier Shares Pct"
+          },
+          "top_tier": {
+            "type": "string",
+            "title": "Top Tier"
+          },
+          "network_utilization_pct": {
+            "type": "number",
+            "title": "Network Utilization Pct"
+          },
+          "audio_voice_peak": {
+            "type": "integer",
+            "title": "Audio Voice Peak"
+          },
+          "overlapping_zone_pairs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Overlapping Zone Pairs"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/UefnAuditFinding"
+            },
+            "type": "array",
+            "title": "Findings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "island_id",
+          "gate",
+          "used_units",
+          "ceiling_units",
+          "headroom_units",
+          "utilization_pct",
+          "tier_shares_pct",
+          "top_tier",
+          "network_utilization_pct",
+          "audio_voice_peak",
+          "overlapping_zone_pairs",
+          "findings"
+        ],
+        "title": "UefnAuditReport"
+      },
+      "UefnAuditRequest": {
+        "properties": {
+          "island_id": {
+            "type": "string",
+            "title": "Island Id",
+            "default": "citadel-bastion-arena"
+          },
+          "ceiling_units": {
+            "type": "integer",
+            "minimum": 1000.0,
+            "title": "Ceiling Units",
+            "default": 100000
+          },
+          "warning_ratio": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Warning Ratio",
+            "default": 0.85
+          },
+          "tiers": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Tiers"
+          },
+          "network_kbps_per_client": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Network Kbps Per Client",
+            "default": 18.5
+          },
+          "network_budget_kbps": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Network Budget Kbps",
+            "default": 28.0
+          },
+          "max_simultaneous_voices": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Max Simultaneous Voices",
+            "default": 24
+          },
+          "audio_zones": {
+            "items": {
+              "$ref": "#/components/schemas/AudioZone"
+            },
+            "type": "array",
+            "title": "Audio Zones"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tiers"
+        ],
+        "title": "UefnAuditRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

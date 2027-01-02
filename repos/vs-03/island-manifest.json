@@ -1,7 +1,0 @@
-{
-  "example": true,
-  "id": "vs-03",
-  "title": "Guard Spawner Wave Director & Escalation Curve",
-  "uefnMemoryTarget": 100000,
-  "mainSource": "wave_director.verse"
-}

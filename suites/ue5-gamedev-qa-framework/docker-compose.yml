@@ -1,0 +1,26 @@
+name: ue5-gamedev-qa-framework
+
+services:
+  ue5-qa-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8007:8007"
+    environment:
+      SERVICE_NAME: ue5-gamedev-qa-framework
+      PORT: "8007"
+      LOG_LEVEL: INFO
+      LOG_FORMAT: json
+      ARTIFACTS_DIR: /app/artifacts
+    volumes:
+      - ./artifacts:/app/artifacts
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8007/health', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped

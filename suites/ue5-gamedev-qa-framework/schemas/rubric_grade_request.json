@@ -1,0 +1,27 @@
+{
+  "properties": {
+    "language": {
+      "enum": [
+        "cpp",
+        "verse"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "code": {
+      "title": "Code",
+      "type": "string"
+    },
+    "filename": {
+      "default": "snippet",
+      "title": "Filename",
+      "type": "string"
+    }
+  },
+  "required": [
+    "language",
+    "code"
+  ],
+  "title": "RubricGradeRequest",
+  "type": "object"
+}

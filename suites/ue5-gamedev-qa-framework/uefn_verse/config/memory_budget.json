@@ -1,0 +1,23 @@
+{
+  "schema_version": "3.0.0",
+  "ceiling_units": 100000,
+  "warning_ratio": 0.85,
+  "tiers": {
+    "meshes": 28400,
+    "textures": 22100,
+    "vfxNiagara": 14800,
+    "devicesVerse": 9200,
+    "audio": 6400,
+    "landscapeCollision": 4100
+  },
+  "asset_breakdown": [
+    { "name": "CitadelKeepModularKit", "tier": "meshes", "units": 15200 },
+    { "name": "RuinedPillarsAndDebris", "tier": "meshes", "units": 13200 },
+    { "name": "StoneTrimAtlas4K", "tier": "textures", "units": 14100 },
+    { "name": "EmberArmorPBRSet", "tier": "textures", "units": 8000 },
+    { "name": "BossSlashAndEmberVFX", "tier": "vfxNiagara", "units": 14800 },
+    { "name": "ArenaLogicDevices", "tier": "devicesVerse", "units": 9200 },
+    { "name": "SpatialAmbientBeds", "tier": "audio", "units": 6400 },
+    { "name": "OuterRidgeCollision", "tier": "landscapeCollision", "units": 4100 }
+  ]
+}

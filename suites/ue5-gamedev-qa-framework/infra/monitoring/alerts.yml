@@ -1,0 +1,17 @@
+groups:
+  - name: ue5_qa_alerts
+    rules:
+      - alert: Ue5RegressionGateFailures
+        expr: increase(ue5_qa_regressions_failed_total[15m]) >= 3
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Repeated UE5 build regression CI failures detected
+      - alert: Ue5QaApiDown
+        expr: up{job="ue5-qa-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: ue5-qa-api health target unreachable
