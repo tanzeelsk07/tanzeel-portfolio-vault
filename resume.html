@@ -4,254 +4,209 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shaikh Tanzeel Hussain — AI Trainer &amp; Software Engineer Resume</title>
-  <meta name="description" content="Print-ready resume for Shaikh Tanzeel Hussain — AI Trainer and Software Engineer with 36 months of AI evaluation experience and 51 interactive UE5/UEFN/AI/UI showcase demos.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpolygon points='18,2 32,10 32,26 18,34 4,26 4,10' fill='%230c131d' stroke='%23e8b86d' stroke-width='2'/%3E%3Ccircle cx='18' cy='18' r='4' fill='%23e8b86d'/%3E%3C/svg%3E">
+  <meta name="description" content="Print-ready 3-page resume for Shaikh Tanzeel Hussain — AI Trainer and Software Engineer with 36 months of AI evaluation experience and 7 production Python FastAPI platforms across 17 domains.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #111827;
-      --muted: #4b5563;
-      --rule: #cbd5e1;
-      --accent: #8b5e1a;
-      --accent-bg: #faf5e9;
+      --ink: #0f172a;
+      --muted: #475467;
+      --rule: #d0d5dd;
+      --accent: #0f62fe;
       --paper: #ffffff;
-      --screen-bg: #0c131d;
+      --screen-bg: #0f1520;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       color: var(--ink);
       background: var(--screen-bg);
-      line-height: 1.46;
-      font-size: 9.6pt;
+      line-height: 1.45;
+      font-size: 9.4pt;
     }
     .toolbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: #06090e;
-      border-bottom: 1px solid rgba(232,184,109,0.4);
-      color: #f6f1e7;
+      background: #090d14;
+      border-bottom: 1px solid #1f2a3d;
+      color: #f2f5fa;
       padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
       flex-wrap: wrap;
+      gap: 10px;
     }
     .tb-btn {
-      padding: 7px 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      border-radius: 2px;
-      border: 1px solid rgba(232,184,109,0.55);
-      background: #152132;
-      color: #f5c878;
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #30405a;
+      background: #141c2b;
+      color: #f2f5fa;
+      font-size: 12.5px;
+      font-weight: 500;
       text-decoration: none;
       cursor: pointer;
     }
-    .tb-btn--gold {
-      background: #e8b86d;
-      color: #06090e;
-      font-weight: 600;
+    .tb-btn--primary {
+      background: #5ce1e6;
+      color: #051319;
+      border-color: #5ce1e6;
     }
     .page-sheet {
-      width: min(860px, calc(100% - 28px));
-      margin: 24px auto 40px;
+      max-width: 210mm;
+      margin: 20px auto;
+      padding: 16mm 18mm;
       background: var(--paper);
-      padding: 34px 42px;
-      box-shadow: 0 22px 60px rgba(0,0,0,0.45);
-      border-top: 5px solid var(--accent);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
     }
-    .note-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 7px 11px;
-      background: var(--accent-bg);
-      border: 1px solid #d6b67a;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 7.2pt;
-      color: #6d470e;
-      margin-bottom: 14px;
-    }
-    header h1 {
-      margin: 0;
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 20.5pt;
-      letter-spacing: 0.03em;
-      color: #0b1220;
-    }
-    .subtitle {
-      font-size: 11pt;
-      font-weight: 600;
-      color: var(--accent);
-      margin: 2px 0 6px;
-    }
-    .contact {
-      font-size: 8.5pt;
-      color: var(--muted);
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #0b1220;
-    }
+    h1 { margin: 0; font-size: 20pt; letter-spacing: -0.02em; }
+    .subtitle { font-size: 11pt; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .contact { font-size: 8.4pt; color: var(--muted); margin-top: 6px; padding-bottom: 10px; border-bottom: 1.5px solid var(--ink); }
     h2 {
-      font-size: 9.6pt;
+      font-size: 10.2pt;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: #0b1220;
-      margin: 15px 0 7px;
+      letter-spacing: 0.06em;
+      margin: 14px 0 6px;
       padding-bottom: 3px;
       border-bottom: 1px solid var(--rule);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+      color: var(--ink);
     }
-    h2 span.ex {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 6.8pt;
-      color: var(--accent);
-      letter-spacing: 0.06em;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin-bottom: 6px; }
-    th, td { text-align: left; padding: 4px 7px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-    th { font-size: 7.3pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #f8fafc; }
-    .role-head { display: flex; justify-content: space-between; font-weight: 600; margin-top: 9px; gap: 12px; }
-    .role-sub { font-size: 8.6pt; color: var(--accent); margin-bottom: 2px; }
-    ul { margin: 3px 0 6px; padding-left: 17px; }
-    li { margin-bottom: 2.5px; font-size: 8.9pt; }
-    .page-break { break-before: page; page-break-before: always; margin-top: 24px; padding-top: 12px; border-top: 1px dashed var(--rule); }
-    .page-tag { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 7.1pt; color: var(--accent); margin-bottom: 8px; }
-    @page { size: A4; margin: 12mm 13mm; }
+    table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 8.6pt; }
+    th, td { border-bottom: 1px solid var(--rule); padding: 5px 6px; text-align: left; vertical-align: top; }
+    th { font-size: 7.8pt; text-transform: uppercase; color: var(--muted); }
+    .role-head { display: flex; justify-content: space-between; font-weight: 700; margin-top: 8px; font-size: 9.2pt; }
+    .role-sub { font-size: 8.4pt; color: var(--muted); margin-bottom: 3px; }
+    ul { margin: 2px 0 6px; padding-left: 16px; font-size: 8.6pt; }
+    li { margin-bottom: 3px; }
+    .page-break { page-break-before: always; margin-top: 22px; padding-top: 10px; border-top: 1px dashed var(--rule); }
+    .page-tag { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 7.4pt; color: var(--muted); margin-bottom: 6px; }
+    code { font-family: "JetBrains Mono", monospace; font-size: 8pt; background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
     @media print {
-      body { background: #fff; font-size: 9pt; }
-      .toolbar { display: none !important; }
-      .page-sheet { width: 100%; margin: 0; padding: 0; box-shadow: none; border-top: none; }
-      .page-break { border-top: none; margin-top: 0; padding-top: 0; }
-      a { color: inherit; text-decoration: none; }
+      body { background: #fff; }
+      .toolbar { display: none; }
+      .page-sheet { margin: 0; padding: 12mm 14mm; box-shadow: none; max-width: none; }
+      .page-break { border-top: 0; margin-top: 0; padding-top: 0; }
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#f5c878;border:1px solid #e8b86d;padding:2px 8px;">RESUME + SHOWCASE</span>
-      <span style="font-size:0.84rem;color:#cbd5e1;">Print-ready 3-page layout sourced from attached Resume PDF</span>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5ce1e6;border:1px solid #30405a;padding:2px 8px;border-radius:4px;">RESUME · 3 PAGES</span>
+      <span style="font-size:12.5px;color:#cbd5e1;">Print-ready layout · Shaikh Tanzeel Hussain</span>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="tb-btn" href="index.html">← Portfolio</a>
-      <button type="button" class="tb-btn tb-btn--gold" onclick="window.print()">Print / Save as PDF</button>
+    <div style="display:flex;gap:8px;">
+      <a class="tb-btn" href="/">← Portfolio</a>
+      <a class="tb-btn" href="/repo">Repo Explorer</a>
+      <button type="button" class="tb-btn tb-btn--primary" onclick="window.print()">Print / Save PDF</button>
     </div>
   </div>
 
   <article class="page-sheet">
     <!-- PAGE 1 -->
-    <div class="note-strip">
-      <span>PROFILE DATA: FROM ATTACHED RESUME PDF</span>
-      <span>UE5 / UEFN / VFX DEMOS: ORIGINAL EXAMPLE SHOWCASE BUILDS</span>
-    </div>
-
     <header>
       <h1>Shaikh Tanzeel Hussain</h1>
-      <div class="subtitle">AI Trainer and Software Engineer</div>
+      <div class="subtitle">AI Trainer &amp; Software Engineer</div>
       <div class="contact">
-        Delhi, India · Phone available upon request · shaikhtanzeel21@gmail.com · Languages: English, Hindi &amp; Marathi · GitHub: Connect your URL after login
+        Delhi, India (Remote) · shaikhtanzeel21@gmail.com · Languages: English, Hindi &amp; Marathi · GitHub: github.com/tanzeelsk07
       </div>
     </header>
 
-    <p style="margin:0 0 10px;font-size:9.1pt;">
-      I test AI-generated code and check whether customer messages match payment records and contract terms. My work combines Python and SQL testing with English and Hindi data annotation and interface reviews. Companion portfolio vault (<code>index.html</code>) adds 51 original interactive showcase builds across UE5 C++, UEFN/Verse, Agentic AI Evaluation, and UI/UX.
+    <p style="margin:10px 0 8px;font-size:8.9pt;">
+      I test AI-generated code and verify whether customer messages match payment records and contract terms. My work combines Python, SQL, and automated QA with English, Hindi, and Marathi evaluation and interface accessibility reviews. Companion engineering vault hosts <strong>7 standalone Python 3.11+ FastAPI platforms and suites</strong> covering 17 domains with 93–97% branch coverage and offline-first browser workbenches.
     </p>
 
-    <h2>Software Engineering <span class="ex">RESUME PDF</span></h2>
+    <h2>Software Engineering &amp; Cloud</h2>
     <table>
-      <thead><tr><th style="width:24%;">Area</th><th>Skills and Tools</th></tr></thead>
+      <thead><tr><th style="width:24%;">Area</th><th>Skills &amp; Tools</th></tr></thead>
       <tbody>
-        <tr><td><strong>Languages and APIs</strong></td><td>Python, SQL, JavaScript, TypeScript, FastAPI, REST APIs and JSON schema validation.</td></tr>
-        <tr><td><strong>Interfaces</strong></td><td>React, HTML, CSS and Figma. Review error messages, accessibility and mobile navigation.</td></tr>
-        <tr><td><strong>Data quality</strong></td><td>SQLite, PostgreSQL, pandas, Excel and reconciliation of payment records across sources.</td></tr>
-        <tr><td><strong>Testing</strong></td><td>pytest, Jest, Git, Docker and GitHub Actions. Write regression tests for duplicate rows, missing values and rounding errors.</td></tr>
+        <tr><td><strong>Languages &amp; APIs</strong></td><td>Python 3.11+, SQL, JavaScript/TypeScript, FastAPI, Pydantic v2, OpenAPI 3.1, typed <code>httpx</code> SDKs, UE5 C++, UEFN Verse.</td></tr>
+        <tr><td><strong>Interfaces &amp; A11y</strong></td><td>HTML/CSS/JS, React, Figma, WCAG 2.1, APCA Lc, OKLCH remediation, CVD simulation, W3C DTCG token exports.</td></tr>
+        <tr><td><strong>Data &amp; Warehouses</strong></td><td>SQLite WAL, DuckDB, PostgreSQL, PyArrow/Parquet, pandas, multi-bank UPI reconciliation, cohort/RFM/attribution analytics.</td></tr>
+        <tr><td><strong>Testing &amp; DevOps</strong></td><td>pytest (branch cov), Hypothesis fuzzing, Locust load testing, ruff, mypy --strict, Docker, K8s/Helm, Prometheus/Grafana, GitHub Actions, Vercel.</td></tr>
       </tbody>
     </table>
 
-    <h2>AI Training and Evaluation <span class="ex">RESUME PDF</span></h2>
+    <h2>AI Training &amp; Evaluation</h2>
     <table>
       <thead><tr><th style="width:24%;">Area</th><th>Capabilities</th></tr></thead>
       <tbody>
-        <tr><td><strong>Training data</strong></td><td>Write prompts and reference answers, label examples in English and Hindi, remove duplicates and document ambiguous cases.</td></tr>
-        <tr><td><strong>Response ranking</strong></td><td>Compare candidate answers against a scoring rubric and explain preferences for reinforcement learning from human feedback (RLHF).</td></tr>
-        <tr><td><strong>Model checks</strong></td><td>Use held-out data, precision, recall and confusion matrices to identify errors in text classification.</td></tr>
-        <tr><td><strong>Source verification</strong></td><td>Check retrieved text against each claim. Flag missing exceptions, invented deadlines and answers that need more evidence.</td></tr>
+        <tr><td><strong>Training Data &amp; IAA</strong></td><td>Rubric writing, EN/HI/MR/Hinglish annotation, Cohen/Fleiss/Krippendorff IAA, consensus adjudication &amp; drift alerts.</td></tr>
+        <tr><td><strong>Response Ranking</strong></td><td>Pairwise RLHF evaluation, Elo &amp; Bradley-Terry leaderboards with safety gates and structured failure explanations.</td></tr>
+        <tr><td><strong>Coding AI Evaluation</strong></td><td>Python AST static analysis, sandboxed timeout unit grading, Draft 2020-12 JSON healing, UE5 C++/Verse rubric scanning.</td></tr>
+        <tr><td><strong>Source Verification</strong></td><td>Sentence/claim grounding across English, Hindi, Marathi &amp; Hinglish; legal/consumer policy packs and abstention checks.</td></tr>
       </tbody>
     </table>
 
-    <h2>Selected Projects and Work Sample <span class="ex">RESUME + EXAMPLE VAULT</span></h2>
-    <div class="role-head"><span>Refund assistant evaluation</span><span>Aug – Oct 2026</span></div>
-    <p style="margin:2px 0 6px;font-size:8.9pt;">Tests 40 synthetic replies against payment records, a policy, and a UI checklist. Python checks flagged all 12 planted errors and passed the 28 unchanged replies (counts describe test data only). Mirrored interactively in <code>demos/ai-06.html</code>.</p>
-
-    <div class="role-head"><span>Refund status and consumer rights</span><span>Jan – Apr 2026</span></div>
-    <p style="margin:2px 0 6px;font-size:8.9pt;">Redesigned a refund screen in Figma after reviewing three shopping apps. Five student testers found the refund date without help in the revised design. Concept illustrated in <code>demos/ux-14.html</code>.</p>
-
-    <div class="role-head"><span>UPI expense tracker</span><span>Oct – Dec 2024</span></div>
-    <p style="margin:2px 0 6px;font-size:8.9pt;">Built a Python and SQLite tracker. Tested duplicates and reversals in eight cases and checked monthly totals against Excel.</p>
-
-    <div class="role-head"><span>51-Demo Technical Showcase Vault (Example Builds)</span><span>Template Vault</span></div>
-    <p style="margin:2px 0 4px;font-size:8.9pt;">Original interactive HTML/Canvas/JS demonstrations + local blueprint repositories covering UE5 C++ &amp; GAS (<code>ue-01..12</code>), UEFN/Verse (<code>vs-01..12</code>), Agentic AI Evaluation (<code>ai-01..12</code>), and Fantasy UI/UX (<code>ux-01..15</code>). Clearly labeled as original showcase builds.</p>
+    <h2>Production Python Platforms &amp; Suites (v3.0.0)</h2>
+    <table>
+      <thead><tr><th style="width:30%;">Platform / Suite</th><th>Architecture &amp; Verified Output</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UPI Expense Reconciler</strong><br><code>/workbenches/upi</code></td><td>Multi-bank Indian fintech parser, 7 mismatch detectors, SQLite WAL + DuckDB, FastAPI <code>:8001</code> · <code>7,614.8 rows/sec</code>, F1/MCC <code>1.0000</code>, <code>96.01%</code> cov.</td></tr>
+        <tr><td><strong>JSON Schema Self-Healer</strong><br><code>/workbenches/json-healer</code></td><td>Fault-tolerant LLM JSON lexer/parser, Draft 2020-12 healer, RFC 6902 patch emitter, coding-AI eval, <code>:8002</code> · <code>94.24%</code> branch cov.</td></tr>
+        <tr><td><strong>RAG Citation &amp; Policy Auditor</strong><br><code>/workbenches/rag-auditor</code></td><td>EN/HI/MR/Hinglish claim verifier + Consumer Rights, SaaS legal &amp; AI grounding YAML packs, <code>:8003</code> · <code>95.88%</code> branch cov.</td></tr>
+        <tr><td><strong>WCAG / APCA / OKLCH Studio</strong><br><code>/workbenches/wcag-studio</code></td><td>WCAG 2.1, APCA Lc, OKLCH auto-fix, CVD filters, W3C DTCG exporters &amp; UI gallery, <code>:8004</code> · <code>1,680.1 pairs/sec</code>, <code>96.03%</code> cov.</td></tr>
+        <tr><td><strong>Multilingual AI Eval Suite</strong><br><code>/workbenches/ai-eval</code></td><td>RLHF Elo/Bradley-Terry, IAA statistics, AST coding grader, EN/HI/MR CMI parity, <code>:8005</code> · drift/grader F1 <code>1.0</code>, <code>93.45%</code> cov.</td></tr>
+        <tr><td><strong>E-Commerce Ops &amp; Marketing</strong><br><code>/workbenches/ecom-ops</code></td><td>Ticket intent/SLA predictor, Consumer Rights refund engine, DuckDB warehouse, attribution &amp; A/B/SRM, <code>:8006</code> · intent F1 <code>0.9002</code>, <code>95.33%</code> cov.</td></tr>
+        <tr><td><strong>UE5 &amp; UEFN GameDev QA</strong><br><code>/workbenches/ue5-qa</code></td><td>Unreal Insights FPS/hitch analyzer, regression CI gate, UEFN 100K auditor, C++/Verse rubric grader &amp; UE5.4 plugin, <code>:8007</code> · <code>99,539 fps</code>, <code>96.70%</code> cov.</td></tr>
+      </tbody>
+    </table>
 
     <!-- PAGE 2 -->
     <div class="page-break">
       <div class="page-tag"><span>SHAIKH TANZEEL HUSSAIN — RESUME</span><span>PAGE 2 OF 3</span></div>
 
-      <h2>AI Training Experience (36 Months · Dec 2023 – Nov 2026) <span class="ex">RESUME PDF</span></h2>
-      <p style="margin:0 0 8px;font-size:8.8pt;color:var(--muted);border-left:3px solid var(--accent);padding-left:10px;">Three years of project work across three part-time roles, a two-month internship, and an eight-month contract.</p>
+      <h2>AI Training Experience (36 Months · Dec 2023 – Nov 2026)</h2>
+      <p style="margin:0 0 8px;font-size:8.5pt;color:var(--muted);border-left:3px solid var(--accent);padding-left:10px;">Three years of project work across three part-time roles, a two-month internship, and an eight-month contract.</p>
 
       <div class="role-head"><span>Turing</span><span>Apr – Nov 2026 (8 months)</span></div>
       <div class="role-sub">Software Engineer and Coding AI Trainer, remote contract</div>
       <ul>
-        <li>Wrote 120 Python and SQL challenges with reference solutions. Added tests for empty inputs, duplicate rows and missing values to catch plausible but incorrect answers.</li>
-        <li>Ran both model versions on the same cases with pytest. Isolated 17 regressions involving missing values and added them to the repeatable test suite.</li>
+        <li>Wrote 120 Python and SQL challenges with reference solutions and tests for empty inputs, duplicate rows, and missing values.</li>
+        <li>Ran model versions on identical suites with pytest, isolating 17 missing-value regressions for repeatable checks.</li>
       </ul>
 
       <div class="role-head"><span>iMerit</span><span>Aug 2025 – Mar 2026 (8 months)</span></div>
       <div class="role-sub">UI/UX AI Trainer, part-time, Pune</div>
       <ul>
-        <li>Reviewed 180 AI-generated mobile screens in Figma. Scored each one for readable labels, contrast, navigation and the clarity of error messages.</li>
-        <li>Wrote paired examples of payment errors. Reviewers used them to distinguish messages with a clear next step from those that only repeated the error.</li>
+        <li>Reviewed 180 AI-generated mobile screens in Figma for readable labels, contrast, navigation, and error-message clarity.</li>
+        <li>Authored paired payment-error examples separating actionable next steps from vague error repeats.</li>
       </ul>
 
       <div class="role-head"><span>Scale AI</span><span>Jun – Jul 2025 (2 months)</span></div>
       <div class="role-sub">Product Operations Intern, finance AI training, Pune</div>
       <ul>
-        <li>Compared 300 sample payment records with bank settlements in Excel. Flagged 12 mismatches and grouped them by cause for the finance team.</li>
-        <li>Converted the 12 mismatches into labelled cases. Rejected responses that described pending refunds as completed payments.</li>
+        <li>Compared 300 sample payment records with bank settlements, flagging 12 mismatches grouped by root cause.</li>
+        <li>Turned mismatches into labeled cases rejecting responses describing pending refunds as completed payments.</li>
       </ul>
 
       <div class="role-head"><span>Surge AI</span><span>Sep 2024 – May 2025 (9 months)</span></div>
       <div class="role-sub">Legal AI Trainer, part-time, remote</div>
       <ul>
-        <li>Annotated 95 sample agreements for deadlines, cancellation terms and exceptions. Linked each reference answer to the clause that supported it.</li>
-        <li>Compared summaries against the original clauses. Flagged missing exceptions and added examples where a correct answer must acknowledge that no deadline is stated.</li>
+        <li>Annotated 95 sample agreements for deadlines, cancellation terms, and exceptions linked to supporting clauses.</li>
+        <li>Flagged missing exceptions in summaries and added abstention cases when no deadline is stated.</li>
       </ul>
 
       <div class="role-head"><span>Appen</span><span>Dec 2023 – Aug 2024 (9 months)</span></div>
       <div class="role-sub">AI Data Annotator, part-time, remote</div>
       <ul>
-        <li>Labelled 600 English and Hindi support queries about UPI transfers, refunds and duplicate debits. Wrote short explanations for ambiguous cases.</li>
-        <li>Removed duplicate prompts with Python before splitting the dataset. Documented 24 ambiguous cases for reviewers to resolve together.</li>
+        <li>Labeled 600 English and Hindi support queries on UPI transfers, refunds, and duplicate debits with ambiguity notes.</li>
+        <li>Deduplicated prompt splits with Python and documented 24 ambiguous cases for reviewer consensus.</li>
       </ul>
 
-      <h2>Education <span class="ex">RESUME PDF</span></h2>
+      <h2>Education</h2>
       <table>
-        <thead><tr><th>Programme and Institution</th><th style="text-align:right;">Duration</th></tr></thead>
+        <thead><tr><th>Programme &amp; Institution</th><th style="text-align:right;">Duration</th></tr></thead>
         <tbody>
-          <tr><td><strong>PG Diploma in UI UX Design</strong><br>AND Academy — Online programme in user research, prototyping and UI design.</td><td style="text-align:right;white-space:nowrap;">Aug 2025 – Oct 2026</td></tr>
-          <tr><td><strong>B.B.A. LL.B. (Honours), five-year integrated degree</strong><br>Symbiosis Law School, Pune — CGPA 8.4/10. Financial accounting &amp; contract law applied to disputes and refund terms.</td><td style="text-align:right;white-space:nowrap;">Sep 2020 – Jun 2025</td></tr>
-          <tr><td><strong>Diploma in Programming</strong><br>Indian Institute of Technology Madras — Databases and web application development.</td><td style="text-align:right;white-space:nowrap;">Sep 2023 – Aug 2024</td></tr>
+          <tr><td><strong>PG Diploma in UI UX Design</strong> — AND Academy (user research, prototyping &amp; UI systems)</td><td style="text-align:right;white-space:nowrap;">Aug 2025 – Oct 2026</td></tr>
+          <tr><td><strong>B.B.A. LL.B. (Honours)</strong> — Symbiosis Law School, Pune · CGPA 8.4/10 (accounting &amp; contract law)</td><td style="text-align:right;white-space:nowrap;">Sep 2020 – Jun 2025</td></tr>
+          <tr><td><strong>Diploma in Programming</strong> — Indian Institute of Technology Madras (databases &amp; web apps)</td><td style="text-align:right;white-space:nowrap;">Sep 2023 – Aug 2024</td></tr>
           <tr><td><strong>Class XII, CBSE Commerce with Mathematics</strong> — Delhi Public School Pune (89%)</td><td style="text-align:right;white-space:nowrap;">Apr 2018 – Jul 2020</td></tr>
           <tr><td><strong>Class X, CBSE</strong> — Delhi Public School Pune (92%)</td><td style="text-align:right;white-space:nowrap;">Apr 2017 – Mar 2018</td></tr>
         </tbody>
@@ -262,7 +217,7 @@
     <div class="page-break">
       <div class="page-tag"><span>SHAIKH TANZEEL HUSSAIN — RESUME</span><span>PAGE 3 OF 3</span></div>
 
-      <h2>Professional Certifications <span class="ex">RESUME PDF</span></h2>
+      <h2>Professional Certifications</h2>
       <table>
         <thead><tr><th>Certification</th><th style="text-align:right;">Date</th></tr></thead>
         <tbody>
@@ -273,11 +228,11 @@
         </tbody>
       </table>
 
-      <h2>Course and Specialisation Certificates <span class="ex">RESUME PDF</span></h2>
+      <h2>Specialisation Certificates</h2>
       <table>
-        <thead><tr><th>Certificate and Provider</th><th style="text-align:right;">Date</th></tr></thead>
+        <thead><tr><th>Certificate &amp; Provider</th><th style="text-align:right;">Date</th></tr></thead>
         <tbody>
-          <tr><td><strong>Generative AI with Large Language Models</strong> — DeepLearning.AI and AWS</td><td style="text-align:right;">Jul 2026</td></tr>
+          <tr><td><strong>Generative AI with Large Language Models</strong> — DeepLearning.AI &amp; AWS</td><td style="text-align:right;">Jul 2026</td></tr>
           <tr><td><strong>Generative AI for UI UX Design Specialization</strong> — IBM</td><td style="text-align:right;">May 2026</td></tr>
           <tr><td><strong>Google UX Design Professional Certificate</strong> — Google</td><td style="text-align:right;">Aug 2025 – Jan 2026</td></tr>
           <tr><td><strong>AI Applications in Marketing and Finance</strong> — University of Pennsylvania</td><td style="text-align:right;">May 2025</td></tr>
@@ -286,21 +241,16 @@
         </tbody>
       </table>
 
-      <h2>Related Coursework <span class="ex">RESUME PDF</span></h2>
+      <h2>Selected Coursework</h2>
       <table>
-        <thead><tr><th>Course and Institution</th><th style="text-align:right;">Date</th></tr></thead>
+        <thead><tr><th>Course &amp; Institution</th><th style="text-align:right;">Date</th></tr></thead>
         <tbody>
-          <tr><td><strong>Advanced Contracts, Tendering and Public Procurement</strong> — National Law School of India University</td><td style="text-align:right;">2025</td></tr>
+          <tr><td><strong>Advanced Contracts, Tendering and Public Procurement</strong> — NLSIU</td><td style="text-align:right;">2025</td></tr>
           <tr><td><strong>Create High-Fidelity Designs and Prototypes in Figma</strong> — Google</td><td style="text-align:right;">Jul – Sep 2024</td></tr>
           <tr><td><strong>Using Databases with Python</strong> — University of Michigan</td><td style="text-align:right;">Jan – Apr 2024</td></tr>
           <tr><td><strong>Excel Skills for Business: Essentials</strong> — Macquarie University</td><td style="text-align:right;">Jun – Aug 2023</td></tr>
         </tbody>
       </table>
-
-      <div class="note-strip" style="margin-top:20px;">
-        <span>NOTE: NO CERTIFICATE IDs OR FAKE URLs ADDED</span>
-        <span>Verify contact info &amp; add real GitHub/LinkedIn links before final submission</span>
-      </div>
     </div>
   </article>
 </body>

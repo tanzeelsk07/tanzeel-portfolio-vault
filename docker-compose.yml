@@ -1,12 +1,11 @@
 name: tanzeel-enterprise-vault
 
-# Step 1 skeleton wiring all 7 Python FastAPI services + static vault proxy.
-# Services are activated via compose profiles once their FastAPI Dockerfile/entrypoints
-# are upgraded in Steps 2–8.
+# Orchestrates all 7 standalone Python FastAPI services (ports 8001-8007) + optional static web proxy.
 #
 #   docker compose --profile tools up --build -d     # 4 flagship tools (ports 8001-8004)
 #   docker compose --profile suites up --build -d    # 3 consolidated suites (ports 8005-8007)
-#   docker compose --profile vault up --build -d     # static portfolio UI (port 8080)
+#   docker compose --profile all up --build -d       # all 7 FastAPI services
+#   docker compose --profile vault up --build -d     # static frontend proxy (port 8080)
 
 x-fastapi-defaults: &fastapi-defaults
   restart: unless-stopped

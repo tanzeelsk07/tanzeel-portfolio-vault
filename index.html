@@ -3,403 +3,230 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shaikh Tanzeel Hussain — Unreal Engine Developer (EXAMPLE Portfolio &amp; 51-Demo Vault)</title>
-  <meta name="description" content="EXAMPLE dark-fantasy AAA engineering portfolio template for Shaikh Tanzeel Hussain featuring 51 standalone interactive UE5, UEFN/Verse, Agentic AI Evaluation, and UI/UX demos plus local source repositories.">
-  <meta property="og:title" content="Shaikh Tanzeel Hussain — EXAMPLE UE5, UEFN &amp; Agentic AI Portfolio">
-  <meta property="og:description" content="51 standalone live demos, 51 browsable source repositories, downloadable ZIPs, real-time VFX astrolabe, and printable UE5 Developer EXAMPLE resume.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Shaikh Tanzeel Hussain — AI Trainer &amp; Software Engineer | 7 Production Platforms</title>
+  <meta name="description" content="Engineering portfolio of Shaikh Tanzeel Hussain featuring 7 production-grade Python FastAPI platforms and consolidated suites spanning 17 domains: Fintech, LLMs, RAG, Accessibility, Multilingual AI Eval, E-Commerce Analytics, and Unreal Engine 5 / UEFN QA.">
+  <link rel="canonical" href="https://tanzeel-portfolio-vault.vercel.app/">
+  <meta property="og:title" content="Shaikh Tanzeel Hussain — 7 Python FastAPI Platforms &amp; 17-Domain Engineering Portfolio">
+  <meta property="og:description" content="Offline-first interactive workbenches, typed Python SDKs, DuckDB/SQLite warehouses, Docker/K8s/Helm, and 93–97% branch-covered test suites.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpolygon points='18,2 32,10 32,26 18,34 4,26 4,10' fill='%230c131d' stroke='%23e8b86d' stroke-width='2'/%3E%3Ccircle cx='18' cy='18' r='4' fill='%23ff6b35'/%3E%3C/svg%3E">
+  <meta property="og:image" content="https://tanzeel-portfolio-vault.vercel.app/assets/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shaikh Tanzeel Hussain",
+    "jobTitle": "AI Trainer and Software Engineer",
+    "email": "mailto:shaikhtanzeel21@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Delhi", "addressCountry": "IN" },
+    "knowsLanguage": ["en", "hi", "mr"],
+    "sameAs": ["https://github.com/tanzeelsk07"]
+  }
+  </script>
 </head>
 <body>
-  <a href="#main-title" class="skip-link">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Clear Separation: Resume History vs Example Showcase Builds -->
-  <div class="example-strip" role="note" aria-label="Portfolio attribution notice">
-    <div class="container">
-      <span class="example-stamp">RESUME + EXAMPLE SHOWCASE</span>
-      <span><strong>Profile history, education, certifications &amp; projects</strong> are sourced from the attached resume PDF. All <strong>51 interactive UE5, UEFN/Verse, Agentic AI &amp; UI/UX demos</strong> and local blueprint repositories are <strong>original EXAMPLE showcase builds</strong> created for this portfolio vault.</span>
-    </div>
-  </div>
-
-  <!-- Sticky Header Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="#hero" aria-label="Shaikh Tanzeel Hussain Example Portfolio Home">
-        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
-          <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#0c131d" stroke="#e8b86d" stroke-width="1.5"/>
-          <polygon points="18,8 26,18 18,28 10,18" fill="none" stroke="#5ce1e6" stroke-width="1.2"/>
-          <circle cx="18" cy="18" r="3" fill="#ff6b35"/>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-name">SHAIKH TANZEEL HUSSAIN</span>
-          <span class="brand-sub">EXAMPLE · UE5 / UEFN / AI / UI</span>
-        </span>
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">ST</span>
+        <span>Shaikh Tanzeel Hussain</span>
       </a>
-
       <nav aria-label="Primary">
         <ul class="nav-links" id="nav-links">
-          <li><a href="#role-fit">Role Fit</a></li>
-          <li><a href="#labs">Interactive Labs</a></li>
-          <li><a href="#vault">Vault (51)</a></li>
+          <li><a href="#platforms">Platforms (7)</a></li>
+          <li><a href="#domains">17 Domains</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
           <li><a href="#credentials">Credentials</a></li>
-          <li><a href="repo.html?id=ue-01">Repo Explorer</a></li>
+          <li><a href="/repo">Repo Explorer</a></li>
         </ul>
       </nav>
-
       <div class="nav-actions">
-        <a class="btn btn--primary btn--sm" href="resume.html">Example Resume</a>
-        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f6f1e7" stroke-width="2" aria-hidden="true">
-            <path d="M3 6h18M3 12h18M3 18h18"/>
-          </svg>
-        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="theme-toggle" aria-label="Toggle color scheme">Theme</button>
+        <a class="btn btn-primary btn-sm" href="/resume">Resume</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">☰</button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Hero Section with Bespoke Plate + Real-Time Runic Astrolabe Canvas -->
-    <section class="hero" id="hero" aria-label="Hero showcase">
-      <img src="assets/ue5-citadel.jpg" alt="" class="hero-bg-plate" aria-hidden="true">
-      <div class="hero-vignette" aria-hidden="true"></div>
-      <canvas id="hero-vfx-canvas" class="hero-canvas" aria-label="Interactive runic astrolabe particle canvas — move pointer or click to emit shockwave"></canvas>
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="badge badge-ok">36 months AI training · 7 Python FastAPI services · Ready for remote roles</span>
+            <h1>Shaikh Tanzeel Hussain</h1>
+            <p class="hero-role">AI Trainer &amp; Software Engineer — Evaluation, Fintech, Multilingual NLP &amp; UE5 Tooling</p>
+            <p class="lead">
+              I test AI-generated code, ground LLM answers against contracts and payment ledgers, and ship strictly typed Python backends paired with offline-ready browser workbenches across <strong>17 engineering and domain tracks</strong>.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="#platforms">Explore 7 Workbenches →</a>
+              <a class="btn btn-secondary" href="/repo">Browse Source Explorer</a>
+              <a class="btn btn-secondary" href="/resume">Printable Resume (PDF)</a>
+              <a class="btn btn-secondary" href="https://github.com/tanzeelsk07/tanzeel-portfolio-vault" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
 
-      <div class="container hero-content">
-        <div>
-          <div class="hero-kicker">
-            <span class="example-stamp">AI TRAINER · SOFTWARE ENGINEER</span>
-            <span>DELHI, INDIA · REMOTE</span>
-          </div>
-          <h1 id="main-title" class="hero-title" tabindex="-1">Shaikh Tanzeel Hussain</h1>
-          <p class="hero-role">AI Trainer &amp; Software Engineer — UE5 / UEFN / AI Eval / UI-UX Showcase</p>
-          <p class="hero-lead">
-            I test AI-generated code and check whether customer messages match payment records and contract terms — combining Python &amp; SQL testing with English, Hindi, and Marathi evaluation plus <strong>51 original interactive UE5, UEFN/Verse, Agentic AI, and UI/UX showcase demos (Example Builds)</strong>.
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn--primary" href="#vault">Explore 51 Live Demos →</a>
-            <a class="btn btn--cyan" href="repo.html?id=ue-01">Open Repo Vault</a>
-            <a class="btn btn--ghost" href="resume.html">Printable Resume</a>
-            <button type="button" class="btn btn--ghost" id="open-about-btn" command="show-modal" commandfor="about-dialog">Attribution &amp; Info</button>
-          </div>
-          <div class="hero-metrics">
-            <div class="metric-chip"><strong>51</strong><span>Showcase Demos (Example)</span></div>
-            <div class="metric-chip"><strong>51</strong><span>Local Source Repos + ZIPs</span></div>
-            <div class="metric-chip"><strong>15/15</strong><span>Role Criteria Mapped</span></div>
-            <div class="metric-chip"><strong>36 mo</strong><span>AI Training (Resume PDF)</span></div>
-          </div>
+          <aside class="summary-card" aria-label="Engineering profile summary">
+            <h2>Profile Snapshot</h2>
+            <ul class="spec-list">
+              <li><span class="spec-key">Base</span><span>Delhi, India · Remote</span></li>
+              <li><span class="spec-key">Contact</span><span><a href="mailto:shaikhtanzeel21@gmail.com">shaikhtanzeel21@gmail.com</a></span></li>
+              <li><span class="spec-key">Languages</span><span>English, Hindi &amp; Marathi</span></li>
+              <li><span class="spec-key">Stack</span><span>Python 3.11+, FastAPI, Pydantic v2, SQLite WAL, DuckDB, PyArrow, Docker, K8s/Helm, UE5 C++, UEFN Verse</span></li>
+              <li><span class="spec-key">Standards</span><span><code>ruff</code>, <code>mypy --strict</code>, <code>pytest --cov-branch</code>, Hypothesis, Locust, OpenAPI 3.1</span></li>
+            </ul>
+          </aside>
         </div>
 
-        <aside class="panel panel--ornate hero-dossier" aria-label="Target role summary card">
-          <div class="dossier-head">
-            <h2 class="dossier-title">CANDIDATE &amp; ROLE DOSSIER</h2>
-            <span class="example-stamp example-stamp--cyan">VERIFIED + EXAMPLE</span>
-          </div>
-          <ul class="dossier-list">
-            <li><span class="dossier-label">Position</span><span class="dossier-val">AI Trainer &amp; Software Engineer · Targeting Unreal Engine Developer (Remote)</span></li>
-            <li><span class="dossier-label">Contact</span><span class="dossier-val">Delhi, India · shaikhtanzeel21@gmail.com</span></li>
-            <li><span class="dossier-label">Core Stack</span><span class="dossier-val">Python, SQL, JS/TS, FastAPI, pytest, Figma, RLHF, Source Verification + UE5/Verse showcase builds.</span></li>
-            <li><span class="dossier-label">Languages</span><span class="dossier-val">English, Hindi &amp; Marathi (from attached Resume PDF).</span></li>
-            <li><span class="dossier-label">Status</span><span class="dossier-val">Ready to publish — connect GitHub whenever ready to push this repo live.</span></li>
-          </ul>
-          <p class="dossier-hint">VFX TIP: Move cursor over the canvas to deflect ember sparks · click anywhere to emit a radial runic shockwave.</p>
-        </aside>
-      </div>
-
-      <!-- Live Hero VFX Control Bar -->
-      <div class="vfx-bar">
-        <div class="container vfx-bar-inner">
-          <div class="preset-group" role="group" aria-label="VFX preset switcher">
-            <span class="vfx-label">VFX Preset:</span>
-            <button type="button" class="preset-btn" data-vfx-preset="ember" aria-pressed="true">Ember Forge</button>
-            <button type="button" class="preset-btn" data-vfx-preset="glacier" aria-pressed="false">Glacier Rift</button>
-            <button type="button" class="preset-btn" data-vfx-preset="aether" aria-pressed="false">Aether Storm</button>
-            <button type="button" class="preset-btn" id="vfx-pause-btn">Pause Motion</button>
-          </div>
-          <div class="telemetry-group">
-            <span>FPS: <strong id="vfx-fps">--</strong></span>
-            <span>Particles: <strong id="vfx-particles">180</strong></span>
-            <span>IST: <strong id="vfx-clock">--:--:-- IST</strong></span>
-          </div>
+        <div class="kpi-strip" aria-label="Portfolio engineering metrics">
+          <div class="kpi"><strong>7</strong><span>FastAPI platforms &amp; suites</span></div>
+          <div class="kpi"><strong>17</strong><span>Verified domain tracks</span></div>
+          <div class="kpi"><strong>7.90 MB</strong><span>Clean tracked source (0 bloat)</span></div>
+          <div class="kpi"><strong>93–97%</strong><span>Branch coverage across all 7</span></div>
+          <div class="kpi"><strong>36 mo</strong><span>AI training history (Dec 2023–Nov 2026)</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Section 1: Role Fit Spotlight -->
-    <section class="section reveal" id="role-fit">
+    <section class="section" id="platforms">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-eyebrow">
-              <span>Role Fit Spotlight</span>
-              <span class="example-stamp example-stamp--subtle">EXAMPLE MAPPING</span>
-            </div>
-            <h2 class="section-title">Unreal Engine Developer — Requirement Coverage</h2>
-            <p class="section-desc">Every Scope, Required, and Preferred item mapped directly to working standalone demos and local repository blueprints (illustrative template mapping).</p>
+            <p class="section-kicker">Interactive Workbenches</p>
+            <h2>4 Flagship Platforms &amp; 3 Consolidated Suites</h2>
+            <p class="section-desc">Each project is a standalone MIT-licensed Python 3.11+ FastAPI service with an offline-first browser workbench, typed <code>httpx</code> SDK, CLI, OpenAPI 3.1 spec, and multi-tier scale generator.</p>
           </div>
-          <a class="btn btn--ghost" href="resume.html">View Role-Tailored Resume →</a>
+          <span class="badge badge-accent" id="project-count-label">Showing 7 of 7</span>
         </div>
 
-        <div class="role-fit-grid">
-          <article class="panel panel--ornate fit-card">
-            <div class="fit-card-head">
-              <h3>Scope of Work (Example)</h3>
-              <span class="fit-score">5 / 5 Mapped</span>
-            </div>
-            <ul class="fit-list" id="fit-scope-list"></ul>
-          </article>
-          <article class="panel panel--ornate fit-card">
-            <div class="fit-card-head">
-              <h3>Required Qualifications (Example)</h3>
-              <span class="fit-score">6 / 6 Mapped</span>
-            </div>
-            <ul class="fit-list" id="fit-req-list"></ul>
-          </article>
-          <article class="panel panel--ornate fit-card">
-            <div class="fit-card-head">
-              <h3>Preferred Qualifications (Example)</h3>
-              <span class="fit-score">4 / 4 Mapped</span>
-            </div>
-            <ul class="fit-list" id="fit-pref-list"></ul>
-          </article>
+        <div class="controls-bar">
+          <div class="filter-pills" id="domain-filters" role="group" aria-label="Filter platforms by domain"></div>
+          <label for="project-search" class="visually-hidden">Search platforms</label>
+          <input id="project-search" class="search-input" type="search" placeholder="Search platforms, metrics, or stack…">
         </div>
 
-        <!-- 4 Bespoke Dark-Fantasy Domain Plates (click to filter vault) -->
-        <div class="domain-plates" id="domain-plates" aria-label="Filter proof vault by domain"></div>
+        <div class="project-grid" id="project-grid" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- Section 2: Featured Interactive Labs -->
-    <section class="section section--alt reveal" id="labs">
+    <section class="section section-alt" id="domains">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-eyebrow">
-              <span>Quick-Play Technical Labs</span>
-              <span class="example-stamp example-stamp--subtle">EXAMPLE SANDBOXES</span>
-            </div>
-            <h2 class="section-title">Live AI-Training Workbench, Niagara Lab &amp; Eval Matrix</h2>
-            <p class="section-desc">Test core engineering capabilities inline right here, or launch full standalone builds from the 51-proof vault below.</p>
+            <p class="section-kicker">Traceability Matrix</p>
+            <h2>17-Domain Coverage Map</h2>
+            <p class="section-desc">Every domain listed on the resume maps directly to tested code, reproducible benchmarks, and live interactive tooling.</p>
           </div>
         </div>
-
-        <div class="labs-grid">
-          <!-- micro1-Style AI C++ Evaluation Workbench -->
-          <article class="panel panel--ornate lab-panel">
-            <div class="lab-head">
-              <h3>AI C++ Code Evaluation Workbench <span class="example-stamp example-stamp--subtle">EXAMPLE</span></h3>
-              <a class="btn btn--sm btn--ghost" href="demos/ue-12.html">Full Demo →</a>
-            </div>
-            <div class="tab-strip" role="tablist" aria-label="Code evaluation cases" id="wb-inline-tabs"></div>
-            <p id="wb-inline-prompt" style="margin:0;font-size:0.88rem;color:#dce4ef;"></p>
-            <pre class="code-block code-frame" id="wb-inline-code"></pre>
-            <div class="choice-list" id="wb-inline-choices"></div>
-            <div class="rubric-box" id="wb-inline-rubric" hidden></div>
-          </article>
-
-          <!-- Real-Time Niagara Mini-Lab -->
-          <article class="panel panel--ornate lab-panel">
-            <div class="lab-head">
-              <h3>Niagara Particle Mini-Lab <span class="example-stamp example-stamp--subtle">EXAMPLE</span></h3>
-              <a class="btn btn--sm btn--ghost" href="demos/ue-06.html">Full Lab →</a>
-            </div>
-            <canvas id="mini-niagara-canvas" class="niagara-canvas" width="560" height="315" aria-label="Interactive Niagara particle mini simulation"></canvas>
-            <div class="slider-grid">
-              <label class="slider-field" for="mn-rate">Spawn Rate: <strong id="mn-rate-lbl">8</strong>
-                <input id="mn-rate" type="range" min="2" max="18" value="8">
-              </label>
-              <label class="slider-field" for="mn-turb">Turbulence: <strong id="mn-turb-lbl">0.22</strong>
-                <input id="mn-turb" type="range" min="0" max="55" value="22">
-              </label>
-            </div>
-            <label class="slider-field" for="mn-ramp">Color Ramp
-              <select id="mn-ramp" class="search-input" style="padding:6px 10px;">
-                <option value="ember">Ember Forge (Brass → Molten Orange)</option>
-                <option value="glacier">Glacier Rift (Ivory → Arcane Cyan)</option>
-                <option value="aether">Aether Storm (Cyan → Gilded Gold)</option>
-              </select>
-            </label>
-            <div class="readout-row">
-              <span>Particles: <strong id="mn-count">0</strong></span>
-              <span>Draws: <strong id="mn-draws">1</strong></span>
-              <span>Est. Overdraw: <strong id="mn-over">0.00x</strong></span>
-            </div>
-          </article>
-        </div>
-
-        <!-- 40-Case Synthetic Regression Eval Matrix -->
-        <article class="panel panel--ornate matrix-panel">
-          <div class="lab-head">
-            <h3>40-Case Synthetic Regression Eval Matrix <span class="example-stamp example-stamp--subtle">28 PASSED · 12 FLAGGED (EXAMPLE)</span></h3>
-            <a class="btn btn--sm btn--ghost" href="demos/ai-06.html">Full Matrix →</a>
-          </div>
-          <p style="margin:6px 0 0;font-size:0.86rem;color:var(--ink-stone);">Click any cell (<code>01–40</code>) to inspect synthetic test-suite outcomes distinguishing unchanged golden fixtures from caught planted bugs.</p>
-          <div class="matrix-grid" id="matrix-inline-grid"></div>
-          <div class="rubric-box" id="matrix-inline-info"></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Section 3: Complete 51-Proof Vault -->
-    <section class="section section--deferred reveal" id="vault">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">
-              <span>Complete Proof Vault</span>
-              <span class="example-stamp example-stamp--subtle">51 STANDALONE DEMOS · 51 REPOS</span>
-            </div>
-            <h2 class="section-title">Searchable Engineering &amp; Fantasy UI Archive (Example)</h2>
-            <p class="section-desc">Every proof card links to both a working standalone interactive page (<code>demos/&lt;id&gt;.html</code>) and a local GitHub-style source repository explorer (<code>repo.html?id=&lt;id&gt;</code>) with downloadable ZIP archives.</p>
-          </div>
-        </div>
-
-        <div class="vault-controls">
-          <div class="filter-pills" id="vault-filters" role="group" aria-label="Filter proofs by domain"></div>
-          <div class="search-wrap">
-            <label for="vault-search" class="visually-hidden">Search 51 example proofs</label>
-            <input type="search" id="vault-search" class="search-input" placeholder="Search ID, skill, or topic (e.g. Niagara, Verse, GAS, WCAG)…">
-          </div>
-        </div>
-
-        <p class="vault-status" id="vault-status" aria-live="polite"></p>
-        <div class="proof-grid" id="proof-grid"></div>
-      </div>
-    </section>
-
-    <!-- Section 4: AI Training Experience Role Deck (From Resume PDF) -->
-    <section class="section section--alt section--deferred reveal" id="experience">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">
-              <span>Experience Timeline</span>
-              <span class="example-stamp example-stamp--cyan">RESUME PDF · 36 MONTHS</span>
-            </div>
-            <h2 class="section-title">AI Training Experience (Dec 2023 – Nov 2026)</h2>
-            <p class="section-desc">Three years of project work across Turing, iMerit, Scale AI, Surge AI, and Appen — each tab paired with an interactive evaluation decision sample.</p>
-          </div>
-        </div>
-
-        <div class="exp-deck">
-          <div class="exp-tabs" id="exp-tabs" role="tablist" aria-label="AI training roles from resume"></div>
-          <article class="panel panel--ornate exp-detail" id="exp-detail" role="tabpanel"></article>
+        <div tabindex="0" role="region" aria-label="17-domain coverage matrix" class="table-wrapper">
+          <table class="data-table" id="domain-matrix">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Domain</th>
+                <th>Mapped Platform(s) / Suite(s)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: Technical Skills Matrix -->
-    <section class="section section--deferred reveal" id="skills">
+    <section class="section" id="experience">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-eyebrow">
-              <span>Technical Capabilities</span>
-              <span class="example-stamp example-stamp--cyan">RESUME + SHOWCASE</span>
-            </div>
-            <h2 class="section-title">Skills &amp; Toolchain Overview</h2>
+            <p class="section-kicker">Career History</p>
+            <h2>AI Training Experience (Dec 2023 – Nov 2026)</h2>
+            <p class="section-desc">36 months across five AI-training organizations — three part-time roles, one two-month internship, and one eight-month remote contract.</p>
           </div>
         </div>
-        <div class="skills-grid" id="skills-grid"></div>
+        <div class="exp-layout">
+          <div class="exp-tabs" id="exp-tabs" role="tablist" aria-label="Work experience roles"></div>
+          <article class="exp-panel" id="exp-panel" role="tabpanel"></article>
+        </div>
       </div>
     </section>
 
-    <!-- Section 6: Education, Certifications & Resume Projects -->
-    <section class="section section--alt section--deferred reveal" id="credentials">
+    <section class="section section-alt" id="credentials">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-eyebrow">
-              <span>Education &amp; Credentials</span>
-              <span class="example-stamp example-stamp--cyan">FROM ATTACHED RESUME PDF</span>
-            </div>
-            <h2 class="section-title">Education, Certifications &amp; Selected Work</h2>
-            <p class="section-desc">Sourced directly from the attached resume PDF — zero fabricated certificate IDs or unverified URLs.</p>
+            <p class="section-kicker">Background</p>
+            <h2>Education, Certifications &amp; Coursework</h2>
+            <p class="section-desc">Sourced directly from resume records with zero fabricated certificate IDs or unverified links.</p>
           </div>
         </div>
         <div class="cred-grid">
-          <article class="panel cred-col">
+          <article class="cred-card">
             <h3>Education</h3>
-            <ul class="cred-list" id="cred-edu"></ul>
+            <ul class="cred-list">
+              <li><strong>PG Diploma in UI UX Design</strong> — AND Academy<span class="cred-meta">Aug 2025 – Oct 2026</span></li>
+              <li><strong>B.B.A. LL.B. (Honours)</strong> — Symbiosis Law School, Pune (CGPA 8.4/10)<span class="cred-meta">Sep 2020 – Jun 2025</span></li>
+              <li><strong>Diploma in Programming</strong> — IIT Madras<span class="cred-meta">Sep 2023 – Aug 2024</span></li>
+              <li><strong>Class XII (CBSE Commerce w/ Maths)</strong> — DPS Pune (89%)<span class="cred-meta">Apr 2018 – Jul 2020</span></li>
+              <li><strong>Class X (CBSE)</strong> — DPS Pune (92%)<span class="cred-meta">Apr 2017 – Mar 2018</span></li>
+            </ul>
           </article>
-          <article class="panel cred-col">
-            <h3>Certifications &amp; Specialisations</h3>
-            <ul class="cred-list" id="cred-cert"></ul>
-          </article>
-          <article class="panel cred-col">
-            <h3>Selected Projects &amp; Coursework</h3>
-            <ul class="cred-list" id="cred-award"></ul>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- Section 7: Live Real-World Python CLI + Web Apps -->
-    <section class="section reveal" id="real-world-tools">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow"><span>Real-World Utilities</span><span class="example-stamp example-stamp--cyan">PYTHON CLI + LIVE WEB APP</span></div>
-            <h2 class="section-title">Production-Grade Open-Source Tools</h2>
-            <p class="section-desc">Zero-dependency Python 3 CLIs with passing unit test suites paired with instant interactive browser apps inside <code>tools/</code>.</p>
-          </div>
-        </div>
-        <div class="skills-grid">
-          <article class="panel panel--ornate skill-card"><h3><span>UPI Expense Reconciler</span><span class="example-stamp example-stamp--cyan">SQLITE + PY</span></h3><p>Detects 7 mismatch classes (duplicate debits, reversed-but-settled, pending vs settled, rounding, missing/orphan rows) with CSV/JSON/MD export.</p><div class="proof-actions"><a class="btn btn--primary" href="tools/upi-expense-reconciler/index.html">Open Live App →</a><a class="btn btn--ghost" href="https://github.com/tanzeelsk07/tanzeel-portfolio-vault/tree/main/tools/upi-expense-reconciler">Python Source →</a></div></article>
-          <article class="panel panel--ornate skill-card"><h3><span>JSON Schema Self-Healer</span><span class="example-stamp example-stamp--cyan">CLI + WEB</span></h3><p>Repairs broken LLM JSON (fences, smart quotes, comments, Python literals, trailing commas, unclosed braces) and validates JSON Schema.</p><div class="proof-actions"><a class="btn btn--primary" href="tools/json-schema-self-healer/index.html">Open Live App →</a><a class="btn btn--ghost" href="https://github.com/tanzeelsk07/tanzeel-portfolio-vault/tree/main/tools/json-schema-self-healer">Python Source →</a></div></article>
-          <article class="panel panel--ornate skill-card"><h3><span>RAG Citation Policy Auditor</span><span class="example-stamp example-stamp--cyan">CLI + WEB</span></h3><p>Sentence-level claim verifier detecting invented deadlines/numbers and missing policy exceptions with groundedness % scoring.</p><div class="proof-actions"><a class="btn btn--primary" href="tools/rag-citation-policy-auditor/index.html">Open Live App →</a><a class="btn btn--ghost" href="https://github.com/tanzeelsk07/tanzeel-portfolio-vault/tree/main/tools/rag-citation-policy-auditor">Python Source →</a></div></article>
-          <article class="panel panel--ornate skill-card"><h3><span>WCAG 2.2 Token Studio</span><span class="example-stamp example-stamp--cyan">CLI + WEB</span></h3><p>Editable N×N luminance contrast matrix, live CVD colorblindness filters, and CSS/Tailwind v4/W3C JSON exports.</p><div class="proof-actions"><a class="btn btn--primary" href="tools/wcag-design-token-studio/index.html">Open Live App →</a><a class="btn btn--ghost" href="https://github.com/tanzeelsk07/tanzeel-portfolio-vault/tree/main/tools/wcag-design-token-studio">Python Source →</a></div></article>
+          <article class="cred-card">
+            <h3>Professional Certifications</h3>
+            <ul class="cred-list">
+              <li><strong>Google Cloud Associate Cloud Engineer</strong><span class="cred-meta">Sep 2026</span></li>
+              <li><strong>Google Cloud Generative AI Leader</strong><span class="cred-meta">Mar 2026</span></li>
+              <li><strong>AWS Certified AI Practitioner</strong><span class="cred-meta">Nov 2025</span></li>
+              <li><strong>GitHub Foundations</strong><span class="cred-meta">Feb 2025</span></li>
+            </ul>
+          </article>
+
+          <article class="cred-card">
+            <h3>Specialisations &amp; Coursework</h3>
+            <ul class="cred-list">
+              <li><strong>Generative AI with LLMs</strong> — DeepLearning.AI &amp; AWS<span class="cred-meta">Jul 2026</span></li>
+              <li><strong>Generative AI for UI UX Design</strong> — IBM<span class="cred-meta">May 2026</span></li>
+              <li><strong>Google UX Design Professional Certificate</strong> — Google<span class="cred-meta">Aug 2025 – Jan 2026</span></li>
+              <li><strong>AI Applications in Marketing &amp; Finance</strong> — UPenn<span class="cred-meta">May 2025</span></li>
+              <li><strong>AI &amp; Law</strong> — Lund University<span class="cred-meta">Dec 2024</span></li>
+              <li><strong>Advanced Contracts, Tendering &amp; Public Procurement</strong> — NLSIU<span class="cred-meta">2025</span></li>
+              <li><strong>Using Databases with Python</strong> — Univ. of Michigan<span class="cred-meta">Jan – Apr 2024</span></li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Native Modal Dialog for Attribution & Info -->
-  <dialog id="about-dialog" class="obsidian-dialog" closedby="any" aria-labelledby="about-dialog-title">
-    <div class="dialog-inner">
-      <div class="dialog-head">
-        <h1 id="about-dialog-title">About This Portfolio Vault</h1>
-        <form method="dialog">
-          <button type="submit" class="btn btn--sm btn--ghost" autofocus>Close</button>
-        </form>
-      </div>
-      <p style="color:#dce3ee;font-size:0.9rem;">This site combines verified resume history for <strong>Shaikh Tanzeel Hussain</strong> (sourced from the attached PDF) with <strong>51 original interactive showcase builds</strong> covering UE5 C++, UEFN/Verse, Agentic AI Evaluation, and dark-fantasy UI/UX.</p>
-      <ul style="color:var(--ink-stone);font-size:0.86rem;display:grid;gap:6px;padding-inline-start:18px;">
-        <li><strong>Verified Profile Data:</strong> Turing, iMerit, Scale AI, Surge AI, Appen, Education, Certifications, Coursework, Languages (EN/HI/MR), and 3 Resume Projects.</li>
-        <li><strong>Original Showcase Builds:</strong> All <code>demos/&lt;id&gt;.html</code> apps, <code>repos/&lt;id&gt;/</code> blueprints, <code>downloads/&lt;id&gt;.zip</code> archives, and bespoke key-art plates are labeled <strong>EXAMPLE</strong> showcase builds.</li>
-        <li>See <code>README.md</code> for GitHub upload and custom-domain HTTPS deployment steps.</li>
-      </ul>
-    </div>
-  </dialog>
-
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <span class="example-stamp" style="margin-block-end:8px;">RESUME + EXAMPLE SHOWCASE</span>
-          <div style="font-family:var(--font-display);font-size:1.05rem;color:var(--ink-ivory);letter-spacing:0.06em;">Shaikh Tanzeel Hussain</div>
-          <div style="font-size:0.8rem;color:var(--ink-stone);">Delhi, India · shaikhtanzeel21@gmail.com · Connect GitHub to publish live</div>
-        </div>
-        <div class="footer-links">
-          <a href="#role-fit">Role Fit</a>
-          <a href="#vault">51 Live Demos</a>
-          <a href="repo.html?id=ue-01">Repo Explorer</a>
-          <a href="resume.html">Printable Resume</a>
-        </div>
+    <div class="container footer-inner">
+      <span>© 2027 Shaikh Tanzeel Hussain · Delhi, India · MIT License</span>
+      <div class="footer-links">
+        <a href="#platforms">Platforms</a>
+        <a href="/repo">Repo Explorer</a>
+        <a href="/resume">Resume</a>
+        <a href="https://github.com/tanzeelsk07" rel="noopener">GitHub</a>
       </div>
-      <p class="footer-disclaimer">
-        Profile details, 36-month AI-training timeline, education, certifications, and resume projects come from the attached resume PDF. Interactive UE5, UEFN/Verse, Agentic AI, and fantasy UI/UX demos (51 builds + 51 local repo blueprints) are clearly labeled original EXAMPLE showcase builds. No fabricated certificate IDs or unverified GitHub URLs.
-      </p>
     </div>
   </footer>
 
-  <script src="data.js"></script>
-  <script src="vfx.js"></script>
-  <script src="app.js"></script>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>

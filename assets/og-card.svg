@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#090d14"/>
+  <rect x="44" y="44" width="1112" height="542" rx="16" fill="#0f1520" stroke="#223047" stroke-width="2"/>
+  <text x="92" y="132" fill="#5ce1e6" font-family="ui-monospace, SFMono-Regular, monospace" font-size="22" letter-spacing="2">PYTHON 3.11+ · FASTAPI · DUCKDB · UE5 / UEFN</text>
+  <text x="92" y="246" fill="#f3f6fb" font-family="Inter, system-ui, sans-serif" font-size="68" font-weight="700">Shaikh Tanzeel Hussain</text>
+  <text x="92" y="316" fill="#a2b2c9" font-family="Inter, system-ui, sans-serif" font-size="32">AI Trainer &amp; Software Engineer — 7 Production Platforms Across 17 Domains</text>
+  <line x1="92" y1="382" x2="1108" y2="382" stroke="#223047" stroke-width="2"/>
+  <text x="92" y="454" fill="#f3f6fb" font-family="ui-monospace, SFMono-Regular, monospace" font-size="36" font-weight="600">7 FastAPI Services</text>
+  <text x="515" y="454" fill="#f3f6fb" font-family="ui-monospace, SFMono-Regular, monospace" font-size="36" font-weight="600">17 Domains</text>
+  <text x="820" y="454" fill="#3ddc97" font-family="ui-monospace, SFMono-Regular, monospace" font-size="36" font-weight="600">93–97% Cov</text>
+  <text x="92" y="512" fill="#7d90aa" font-family="Inter, system-ui, sans-serif" font-size="22">Offline-first interactive workbenches · Typed SDKs · Docker / K8s / Helm · Delhi, India</text>
+</svg>

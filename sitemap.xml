@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tanzeel-portfolio-vault.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://tanzeel-portfolio-vault.vercel.app/repo</loc><priority>0.8</priority></url>
+  <url><loc>https://tanzeel-portfolio-vault.vercel.app/resume</loc><priority>0.9</priority></url>
+  <url><loc>https://tanzeel-portfolio-vault.vercel.app/workbenches/upi</loc><priority>0.8</priority></url>
+  <url><loc>https://tanzeel-portfolio-vault.vercel.app/workbenches/json-healer</loc><priority>0.8</priority></url>
+  <url><loc>https://tanzeel-portfolio-vault.vercel.app/workbenches/rag-auditor</loc><priority>0.8</priority></url>
+  <url><loc>https://tanzeel-portfolio-vault.vercel.app/workbenches/wcag-studio</loc><priority>0.8</priority></url>
+  <url><loc>https://tanzeel-portfolio-vault.vercel.app/workbenches/ai-eval</loc><priority>0.8</priority></url>
+  <url><loc>https://tanzeel-portfolio-vault.vercel.app/workbenches/ecom-ops</loc><priority>0.8</priority></url>
+  <url><loc>https://tanzeel-portfolio-vault.vercel.app/workbenches/ue5-qa</loc><priority>0.8</priority></url>
+</urlset>

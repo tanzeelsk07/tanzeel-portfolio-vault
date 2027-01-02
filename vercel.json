@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "buildCommand": "node scripts/build_vercel.mjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/workbenches/upi", "destination": "/tools/upi-expense-reconciler/index.html" },
+    { "source": "/workbenches/json-healer", "destination": "/tools/json-schema-self-healer/index.html" },
+    { "source": "/workbenches/rag-auditor", "destination": "/tools/rag-citation-policy-auditor/index.html" },
+    { "source": "/workbenches/wcag-studio", "destination": "/tools/wcag-design-token-studio/index.html" },
+    { "source": "/workbenches/ai-eval", "destination": "/suites/multilingual-ai-eval-annotation/index.html" },
+    { "source": "/workbenches/ecom-ops", "destination": "/suites/ecommerce-ops-marketing-analytics/index.html" },
+    { "source": "/workbenches/ue5-qa", "destination": "/suites/ue5-gamedev-qa-framework/index.html" },
+    { "source": "/workbenches/upi/web/:path*", "destination": "/tools/upi-expense-reconciler/web/:path*" },
+    { "source": "/workbenches/json-healer/web/:path*", "destination": "/tools/json-schema-self-healer/web/:path*" },
+    { "source": "/workbenches/rag-auditor/web/:path*", "destination": "/tools/rag-citation-policy-auditor/web/:path*" },
+    { "source": "/workbenches/wcag-studio/web/:path*", "destination": "/tools/wcag-design-token-studio/web/:path*" },
+    { "source": "/workbenches/ai-eval/web/:path*", "destination": "/suites/multilingual-ai-eval-annotation/web/:path*" },
+    { "source": "/workbenches/ecom-ops/web/:path*", "destination": "/suites/ecommerce-ops-marketing-analytics/web/:path*" },
+    { "source": "/workbenches/ue5-qa/web/:path*", "destination": "/suites/ue5-gamedev-qa-framework/web/:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/data/projects/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    }
+  ]
+}

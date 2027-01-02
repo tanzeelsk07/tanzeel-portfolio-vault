@@ -1,4 +1,4 @@
-name: CI — Python Enterprise Vault
+name: CI — 7-Service Enterprise Vault
 
 on:
   push:
@@ -35,43 +35,19 @@ jobs:
       - name: Install CI verification tools
         run: |
           python -m pip install --upgrade pip
-          pip install ruff mypy pytest hypothesis fastapi httpx pydantic
+          pip install ruff mypy pytest pytest-cov hypothesis fastapi httpx pydantic pyyaml types-pyyaml python-multipart duckdb pyarrow
 
-      - name: Lint with ruff
+      - name: Lint, typecheck & test all 7 services
         run: |
           set -e
-          for d in tools/* suites/*; do
-            if [ -d "$d/src" ]; then
-              echo "::group::ruff check $d"
-              ruff check "$d/src" "$d/tests"
-              echo "::endgroup::"
-            fi
+          for d in tools/upi-expense-reconciler tools/json-schema-self-healer tools/rag-citation-policy-auditor tools/wcag-design-token-studio suites/multilingual-ai-eval-annotation suites/ecommerce-ops-marketing-analytics suites/ue5-gamedev-qa-framework; do
+            echo "::group::$d"
+            (cd "$d" && ruff check . && mypy --strict src && pytest -q tests)
+            echo "::endgroup::"
           done
 
-      - name: Strict typecheck with mypy
-        run: |
-          set -e
-          for d in tools/* suites/*; do
-            if [ -d "$d/src" ]; then
-              echo "::group::mypy --strict $d/src"
-              MYPYPATH="$d/src" mypy --strict "$d/src"
-              echo "::endgroup::"
-            fi
-          done
-
-      - name: Run pytest across all services
-        run: |
-          set -e
-          for d in tools/* suites/*; do
-            if [ -d "$d/tests" ]; then
-              echo "::group::pytest $d/tests"
-              PYTHONPATH="$d/src:$d" pytest -q "$d/tests"
-              echo "::endgroup::"
-            fi
-          done
-
-  verify-vault:
-    name: Vault Integrity Check
+  verify-vault-and-vercel:
+    name: Vault Integrity & Vercel Frontend Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -82,10 +58,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Measure clean source sizes
-        run: python scripts/measure_codebase.py
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
 
-      - name: Run tools/verify_vault.py
+      - name: Verify clean source sizes (1–5 MB strict)
+        run: python scripts/measure_codebase.py --strict
+
+      - name: Verify vault structure, standalone wording & links
         run: python tools/verify_vault.py
-        # NOTE: In Step 1, downloads/*.zip were deleted while tools/verify_vault.py
-        # remains untouched per the Step 1 hard stop rule; Step 9 updates verify_vault.py.
+
+      - name: Check JS syntax & build Vercel dist/ bundle
+        run: |
+          node --check app.js
+          node --check config.js
+          node --check scripts/build_vercel.mjs
+          node scripts/build_vercel.mjs
