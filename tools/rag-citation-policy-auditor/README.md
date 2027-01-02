@@ -2,10 +2,14 @@
 
 **Multilingual (English, Hindi, Marathi, Hinglish) RAG citation grounding engine, Legal & Consumer Rights Policy DSL, and SQLite WAL compliance audit platform.**
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-OpenAPI%203.1-009688.svg)](https://fastapi.tiangolo.com/)
-[![Policy DSL](https://img.shields.io/badge/Policy%20DSL-YAML%20%2F%20JSON-orange.svg)](policies/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![CI](https://github.com/tanzeelsk07/rag-citation-policy-auditor/actions/workflows/ci.yml/badge.svg)](https://github.com/tanzeelsk07/rag-citation-policy-auditor/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=flat-square)](./pyproject.toml)
+[![Ruff](https://img.shields.io/badge/Code_Style-ruff-d7ff64?style=flat-square)](./ruff.toml)
+[![mypy strict](https://img.shields.io/badge/Types-mypy_strict-2a6db0?style=flat-square)](./pyproject.toml)
+[![Branch Coverage](https://img.shields.io/badge/Branch_Coverage-95.9%25-067647?style=flat-square)](./tests)
+[![License: MIT](https://img.shields.io/badge/License-MIT-067647?style=flat-square)](./LICENSE)
+[![Scale Dataset v1.0.0](https://img.shields.io/badge/Release-Scale_Dataset_v1.0.0-6e40c9?style=flat-square)](https://github.com/tanzeelsk07/rag-citation-policy-auditor/releases/tag/v1.0.0)
+[![Live Workbench](https://img.shields.io/badge/Live_Workbench-Open_App-0f62fe?style=flat-square)](https://tanzeelhussain.dev/workbenches/rag-auditor)
 
 ---
 

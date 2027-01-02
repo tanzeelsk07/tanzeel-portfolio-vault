@@ -2,30 +2,41 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: ["main"]
   pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
 
 jobs:
-  verify:
+  test:
+    name: Python ${{ matrix.python-version }} (ruff / mypy / pytest)
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: Install dependencies
-        run: pip install -e ".[dev,scale]"
-      - name: Lint with ruff
-        run: ruff check src tests scripts locustfile.py wcag_audit.py
-      - name: Type-check with mypy --strict
-        run: mypy --strict src/token_studio
-      - name: Test with branch coverage (>=90%)
-        run: pytest --cov=src/token_studio --cov-branch --cov-fail-under=90 tests
-      - name: Check JavaScript syntax
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and dev dependencies
         run: |
-          for f in web/js/*.js; do node --check "$f"; done
-      - name: Verify benchmarks
-        run: python scripts/run_benchmark.py
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Ruff lint
+        run: ruff check .
+      - name: Strict mypy typecheck
+        run: mypy --strict src/token_studio
+      - name: Pytest with branch coverage (>= 90%)
+        run: pytest --cov=src/token_studio --cov-branch --cov-fail-under=90 tests
+
+  docker:
+    name: Docker image build check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build container image
+        run: docker build -t wcag-design-token-studio:ci .

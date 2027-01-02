@@ -1,0 +1,207 @@
+{
+  "owner": "tanzeelsk07",
+  "vercel_base_url": "https://tanzeel-portfolio.vercel.app",
+  "release_tag": "v1.0.0",
+  "max_release_asset_bytes": 1932735283,
+  "repos": [
+    {
+      "name": "tanzeelsk07",
+      "kind": "profile",
+      "source_dir": "github-stack/profile-tanzeelsk07",
+      "description": "Engineering profile, domain index, and links to 7 standalone Python FastAPI platforms and live Vercel workbenches.",
+      "homepage_path": "",
+      "topics": [
+        "python",
+        "fastapi",
+        "ai-evaluation",
+        "llm-engineering",
+        "fintech",
+        "multilingual-nlp",
+        "accessibility",
+        "unreal-engine-5"
+      ],
+      "pinned_candidate": false
+    },
+    {
+      "name": "tanzeel-portfolio-vault",
+      "kind": "hub",
+      "source_dir": ".",
+      "description": "Vercel-hosted engineering showcase, 17-domain traceability matrix, ATS resume, and 7 interactive offline-first workbenches.",
+      "homepage_path": "",
+      "topics": [
+        "vercel",
+        "python",
+        "fastapi",
+        "duckdb",
+        "ai-training",
+        "portfolio",
+        "developer-tools",
+        "unreal-engine-5",
+        "accessibility",
+        "multilingual-nlp"
+      ],
+      "pinned_candidate": false
+    },
+    {
+      "name": "upi-expense-reconciler",
+      "kind": "standalone",
+      "slug": "upi",
+      "source_dir": "tools/upi-expense-reconciler",
+      "description": "Multi-bank Indian UPI settlement reconciler with SQLite WAL ledger, DuckDB warehouse, FastAPI, typed SDK, and anomaly workbench.",
+      "homepage_path": "/workbenches/upi",
+      "topics": [
+        "python",
+        "fastapi",
+        "fintech",
+        "upi",
+        "reconciliation",
+        "sqlite",
+        "duckdb",
+        "data-quality",
+        "pydantic",
+        "docker"
+      ],
+      "benchmark": "7,614.8 rows/sec | F1/MCC 1.0000",
+      "coverage": "96.01% branch cov",
+      "pinned_candidate": true
+    },
+    {
+      "name": "json-schema-self-healer",
+      "kind": "standalone",
+      "slug": "json-healer",
+      "source_dir": "tools/json-schema-self-healer",
+      "description": "Deterministic LLM JSON lexer, Draft 2020-12 schema healer, RFC 6902 patch emitter, and coding-AI tool-call evaluator.",
+      "homepage_path": "/workbenches/json-healer",
+      "topics": [
+        "python",
+        "llm",
+        "json-schema",
+        "rfc6902",
+        "structured-output",
+        "fastapi",
+        "coding-ai",
+        "parser",
+        "hypothesis",
+        "docker"
+      ],
+      "benchmark": "Draft 2020-12 + RFC 6902 | 1.1M scale plan",
+      "coverage": "94.24% branch cov",
+      "pinned_candidate": true
+    },
+    {
+      "name": "rag-citation-policy-auditor",
+      "kind": "standalone",
+      "slug": "rag-auditor",
+      "source_dir": "tools/rag-citation-policy-auditor",
+      "description": "EN/HI/MR/Hinglish RAG citation grounding engine with Indian Consumer Rights, SaaS legal contract, and AI safety YAML policy DSL.",
+      "homepage_path": "/workbenches/rag-auditor",
+      "topics": [
+        "python",
+        "rag",
+        "nlp",
+        "multilingual",
+        "hindi",
+        "marathi",
+        "legal-tech",
+        "consumer-rights",
+        "fastapi",
+        "sqlite"
+      ],
+      "benchmark": "EN / HI / MR / Hinglish | 3 YAML policy packs",
+      "coverage": "95.88% branch cov",
+      "pinned_candidate": true
+    },
+    {
+      "name": "wcag-design-token-studio",
+      "kind": "standalone",
+      "slug": "wcag-studio",
+      "source_dir": "tools/wcag-design-token-studio",
+      "description": "Color-science accessibility engine (WCAG 2.1, APCA Lc, OKLCH auto-remediation, CVD simulation) and W3C DTCG token exporter.",
+      "homepage_path": "/workbenches/wcag-studio",
+      "topics": [
+        "python",
+        "accessibility",
+        "wcag",
+        "apca",
+        "oklch",
+        "design-tokens",
+        "dtcg",
+        "color-science",
+        "fastapi",
+        "ui-ux"
+      ],
+      "benchmark": "1,680.1 pairs/sec | 76.89% remediated (n=1,800)",
+      "coverage": "96.03% branch cov",
+      "pinned_candidate": false
+    },
+    {
+      "name": "multilingual-ai-eval-annotation",
+      "kind": "standalone",
+      "slug": "ai-eval",
+      "source_dir": "suites/multilingual-ai-eval-annotation",
+      "description": "RLHF Elo/Bradley-Terry leaderboard, Cohen/Fleiss/Krippendorff IAA engine, AST coding-AI grader, and EN/HI/MR parity toolkit.",
+      "homepage_path": "/workbenches/ai-eval",
+      "topics": [
+        "python",
+        "rlhf",
+        "ai-evaluation",
+        "data-annotation",
+        "inter-annotator-agreement",
+        "multilingual-nlp",
+        "hindi",
+        "marathi",
+        "fastapi",
+        "pytest"
+      ],
+      "benchmark": "Drift/Grader F1 1.0000 | EN/HI/MR F1 0.8571",
+      "coverage": "93.45% branch cov",
+      "pinned_candidate": true
+    },
+    {
+      "name": "ecommerce-ops-marketing-analytics",
+      "kind": "standalone",
+      "slug": "ecom-ops",
+      "source_dir": "suites/ecommerce-ops-marketing-analytics",
+      "description": "Support triage, SLA breach prediction, Consumer Rights refund engine, DuckDB warehouse, multi-touch attribution, and A/B/SRM stats.",
+      "homepage_path": "/workbenches/ecom-ops",
+      "topics": [
+        "python",
+        "ecommerce",
+        "customer-support",
+        "marketing-analytics",
+        "attribution",
+        "ab-testing",
+        "duckdb",
+        "consumer-rights",
+        "fastapi",
+        "analytics"
+      ],
+      "benchmark": "Intent F1 0.9002 | SLA F1 0.8693 | SRM F1 1.0",
+      "coverage": "95.33% branch cov",
+      "pinned_candidate": true
+    },
+    {
+      "name": "ue5-gamedev-qa-framework",
+      "kind": "standalone",
+      "slug": "ue5-qa",
+      "source_dir": "suites/ue5-gamedev-qa-framework",
+      "description": "Unreal Insights FPS/hitch analyzer, regression CI gate, UEFN 100K auditor, C++/Verse rubric grader, and unified UE5.4 plugin.",
+      "homepage_path": "/workbenches/ue5-qa",
+      "topics": [
+        "unreal-engine-5",
+        "uefn",
+        "verse",
+        "cpp",
+        "game-development",
+        "telemetry",
+        "qa-automation",
+        "python",
+        "fastapi",
+        "duckdb"
+      ],
+      "benchmark": "99,539.3 fps | Rubric F1 0.9091 | 10.5M plan",
+      "coverage": "96.70% branch cov",
+      "pinned_candidate": true
+    }
+  ]
+}

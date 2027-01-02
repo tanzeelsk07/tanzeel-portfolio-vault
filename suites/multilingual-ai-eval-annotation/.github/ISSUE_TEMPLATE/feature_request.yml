@@ -1,0 +1,24 @@
+name: Feature request
+description: Propose an enhancement, benchmark, or integration
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What engineering or operational gap does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the API, CLI, schema, or UI change.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: "- [ ] Unit + property tests\n- [ ] mypy --strict passes\n- [ ] Docs updated"

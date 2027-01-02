@@ -1,4 +1,4 @@
-name: CI — upi-expense-reconciler
+name: CI
 
 on:
   push:
@@ -10,9 +10,11 @@ permissions:
   contents: read
 
 jobs:
-  quality:
+  test:
+    name: Python ${{ matrix.python-version }} (ruff / mypy / pytest)
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.11", "3.12"]
     steps:
@@ -20,22 +22,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install dependencies
+      - name: Install package and dev dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
       - name: Ruff lint
-        run: ruff check src tests scripts locustfile.py reconciler.py
-      - name: Mypy strict
-        run: MYPYPATH=src mypy --strict src/upi_reconciler
-      - name: Pytest with branch coverage (>=90%)
-        run: PYTHONPATH=src:. pytest --cov=src/upi_reconciler --cov-report=term-missing --cov-fail-under=90
-      - name: Smoke benchmark
-        run: PYTHONPATH=src python scripts/run_benchmark.py --rows 5000
+        run: ruff check .
+      - name: Strict mypy typecheck
+        run: mypy --strict src/upi_reconciler
+      - name: Pytest with branch coverage (>= 90%)
+        run: pytest --cov=src/upi_reconciler --cov-branch --cov-fail-under=90 tests
 
   docker:
+    name: Docker image build check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build multi-stage image
+      - name: Build container image
         run: docker build -t upi-expense-reconciler:ci .

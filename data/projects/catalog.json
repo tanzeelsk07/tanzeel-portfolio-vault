@@ -39,7 +39,7 @@
           "value": "3.05M rows (enterprise)"
         }
       ],
-      "tree_count": 146
+      "tree_count": 151
     },
     {
       "slug": "json-healer",
@@ -76,7 +76,7 @@
           "value": "RFC 6902 + Draft 2020-12"
         }
       ],
-      "tree_count": 121
+      "tree_count": 126
     },
     {
       "slug": "rag-auditor",
@@ -114,7 +114,7 @@
           "value": "600K cases (~1.5 GB)"
         }
       ],
-      "tree_count": 114
+      "tree_count": 119
     },
     {
       "slug": "wcag-studio",
@@ -150,7 +150,7 @@
           "value": "96.03%"
         }
       ],
-      "tree_count": 111
+      "tree_count": 116
     },
     {
       "slug": "ai-eval",
@@ -190,7 +190,7 @@
           "value": "4.0M rows (~1.91 GB)"
         }
       ],
-      "tree_count": 113
+      "tree_count": 120
     },
     {
       "slug": "ecom-ops",
@@ -229,7 +229,7 @@
           "value": "1.397e-09"
         }
       ],
-      "tree_count": 106
+      "tree_count": 113
     },
     {
       "slug": "ue5-qa",
@@ -266,7 +266,7 @@
           "value": "10.5M rows (~1.75 GB)"
         }
       ],
-      "tree_count": 135
+      "tree_count": 142
     }
   ]
 }

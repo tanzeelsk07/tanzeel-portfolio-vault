@@ -2,6 +2,15 @@
 
 Production platform uniting customer support triage, SLA breach prediction, Indian Consumer Rights refund & marketing-copy compliance, DuckDB/SQLite WAL warehousing, 5-model multi-touch attribution, and frequentist + Bayesian A/B experimentation.
 
+[![CI](https://github.com/tanzeelsk07/ecommerce-ops-marketing-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/tanzeelsk07/ecommerce-ops-marketing-analytics/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=flat-square)](./pyproject.toml)
+[![Ruff](https://img.shields.io/badge/Code_Style-ruff-d7ff64?style=flat-square)](./ruff.toml)
+[![mypy strict](https://img.shields.io/badge/Types-mypy_strict-2a6db0?style=flat-square)](./pyproject.toml)
+[![Branch Coverage](https://img.shields.io/badge/Branch_Coverage-95.3%25-067647?style=flat-square)](./tests)
+[![License: MIT](https://img.shields.io/badge/License-MIT-067647?style=flat-square)](./LICENSE)
+[![Scale Dataset v1.0.0](https://img.shields.io/badge/Release-Scale_Dataset_v1.0.0-6e40c9?style=flat-square)](https://github.com/tanzeelsk07/ecommerce-ops-marketing-analytics/releases/tag/v1.0.0)
+[![Live Workbench](https://img.shields.io/badge/Live_Workbench-Open_App-0f62fe?style=flat-square)](https://tanzeelhussain.dev/workbenches/ecom-ops)
+
 ## Capabilities
 
 - **Support Triage & SLA Risk (`support/`):** Explainable 6-class intent & urgency classifier (`DELIVERY_DELAY`, `WRONG_OR_DAMAGED_ITEM`, `REFUND_PENDING`, `FRAUD_OR_CHARGEBACK`, `WARRANTY_CLAIM`, `ACCOUNT_OR_PAYMENT`) with secondary-intent tracking and calibrated logistic SLA breach prediction.
