@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,13 +35,20 @@ EXCLUDED_COPY_DIRS = {
 }
 
 
-def run_cmd(cmd: list[str], *, cwd: Path | None = None, execute: bool = False) -> str:
+def run_cmd(cmd: list[str], *, cwd: Path | None = None, execute: bool = False, allow_fail: bool = False) -> tuple[int, str, str]:
     pretty = " ".join(cmd)
     if not execute:
         print(f"[DRY-RUN] (cwd={cwd or ROOT}) $ {pretty}")
-        return ""
-    res = subprocess.run(cmd, cwd=cwd, check=True, text=True, capture_output=True)
-    return res.stdout.strip()
+        return (0, "", "")
+    res = subprocess.run(cmd, cwd=cwd, check=False, text=True, capture_output=True)
+    if res.returncode != 0:
+        detail = (res.stderr or res.stdout or "").strip()
+        if allow_fail:
+            print(f"[WARN] Command exited {res.returncode}: {pretty}\n       {detail}")
+            return (res.returncode, res.stdout.strip(), res.stderr.strip())
+        print(f"[ERROR] Command exited {res.returncode}: {pretty}\n        {detail}")
+        raise subprocess.CalledProcessError(res.returncode, cmd, output=res.stdout, stderr=res.stderr)
+    return (0, res.stdout.strip(), res.stderr.strip())
 
 
 def update_vercel_urls(base_url: str, manifest: dict[str, object], execute: bool) -> None:
@@ -170,6 +178,7 @@ def publish_release(owner: str, repo: dict[str, object], profile: str, tag: str,
 def repo_exists(full_name: str) -> bool:
     res = subprocess.run(
         ["gh", "repo", "view", full_name, "--json", "name"],
+        check=False,
         text=True,
         capture_output=True,
     )
@@ -201,6 +210,7 @@ def main() -> int:
     if args.vercel_url:
         update_vercel_urls(base_url, manifest, execute)
 
+    results: list[dict[str, str]] = []
     for repo in repos:
         name = str(repo["name"])
         full = f"{owner}/{name}"
@@ -211,11 +221,21 @@ def main() -> int:
 
         exists = repo_exists(full) if execute else False
         print(f"\n--- {full} ({repo['kind']}, exists={exists}) ---")
+        create_status = "existed"
         if not exists:
-            run_cmd(["gh", "repo", "create", full, "--public", "--description", desc, "--homepage", hp], execute=execute)
+            rc_c, _, _ = run_cmd(
+                ["gh", "repo", "create", full, "--public", "--description", desc, "--homepage", hp],
+                execute=execute,
+                allow_fail=True,
+            )
+            create_status = "created" if rc_c == 0 else f"create_failed({rc_c})"
+            if execute and rc_c == 0:
+                time.sleep(1.5)
         else:
             print(f"[SKIP] {full} already exists — skipping `gh repo create`.")
-        run_cmd(
+
+        edit_status = "dry-run"
+        rc_e, _, _ = run_cmd(
             [
                 "gh",
                 "repo",
@@ -232,8 +252,22 @@ def main() -> int:
                 *[arg for t in topics for arg in ("--add-topic", t)],
             ],
             execute=execute,
+            allow_fail=True,
         )
+        if execute:
+            if rc_e == 0:
+                edit_status = "ok"
+            else:
+                # Try setting topics via REST PUT in case only repo settings flags were restricted
+                topic_args = [arg for t in topics for arg in ("-f", f"names[]={t}")]
+                rc_t, _, _ = run_cmd(
+                    ["gh", "api", "-X", "PUT", f"repos/{full}/topics", *topic_args],
+                    execute=True,
+                    allow_fail=True,
+                )
+                edit_status = f"warn_edit({rc_e})_topics({'ok' if rc_t == 0 else f'fail:{rc_t}'})"
 
+        push_status = "hub-existing"
         if repo["kind"] != "hub":
             if execute:
                 with tempfile.TemporaryDirectory() as tmp:
@@ -245,14 +279,30 @@ def main() -> int:
                     run_cmd(["git", "add", "-A"], cwd=stage, execute=True)
                     run_cmd(["git", "commit", "-m", f"feat: clean standalone release of {name} v3.0.0"], cwd=stage, execute=True)
                     run_cmd(["git", "remote", "add", "origin", f"https://github.com/{full}.git"], cwd=stage, execute=True)
-                    run_cmd(["git", "push", "--force", "-u", "origin", "main"], cwd=stage, execute=True)
+                    rc_p, _, _ = run_cmd(
+                        ["git", "push", "--force", "-u", "origin", "main"],
+                        cwd=stage,
+                        execute=True,
+                        allow_fail=True,
+                    )
+                    push_status = "pushed" if rc_p == 0 else f"push_failed({rc_p})"
             else:
                 print(f"[DRY-RUN] Stage clean copy of {src_dir.relative_to(ROOT)} (excluding .venv/artifacts/caches) -> git push --force origin main ({full})")
+                push_status = "dry-run"
 
         if args.publish_releases and repo["kind"] == "standalone":
             publish_release(owner, repo, args.profile, release_tag, execute)
 
-    if not execute:
+        results.append({"repo": full, "create": create_status, "edit": edit_status, "push": push_status})
+
+    if execute:
+        print("\n=== PUBLISH SUMMARY ===")
+        for item in results:
+            print(f"  {item['repo']}: create={item['create']}, edit={item['edit']}, push={item['push']}")
+        failed_pushes = [i for i in results if i["push"].startswith("push_failed") or i["create"].startswith("create_failed")]
+        if failed_pushes:
+            return 1
+    else:
         print("\nDry-run complete. Re-run with `--execute` after reviewing every planned action.")
     return 0
 
