@@ -73,6 +73,9 @@ for (const wb of WORKBENCHES) {
     .replaceAll('src="./web/', `src="/${wb.dir}/web/`)
     .replaceAll('src="web/', `src="/${wb.dir}/web/`);
   fs.writeFileSync(path.join(dstDir, "index.html"), patchedHtml, "utf8");
+  const wbDir = path.join(DIST, "workbenches");
+  fs.mkdirSync(wbDir, { recursive: true });
+  fs.writeFileSync(path.join(wbDir, `${wb.slug}.html`), patchedHtml, "utf8");
 
   copyDir(path.join(srcDir, "web"), path.join(dstDir, "web"));
 }

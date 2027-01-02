@@ -167,6 +167,15 @@ def publish_release(owner: str, repo: dict[str, object], profile: str, tag: str,
     )
 
 
+def repo_exists(full_name: str) -> bool:
+    res = subprocess.run(
+        ["gh", "repo", "view", full_name, "--json", "name"],
+        text=True,
+        capture_output=True,
+    )
+    return res.returncode == 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Safely publish all 9 tanzeelsk07 GitHub repositories.")
     mode = parser.add_mutually_exclusive_group()
@@ -200,8 +209,12 @@ def main() -> int:
         topics = [str(t) for t in repo.get("topics", [])]  # type: ignore[attr-defined]
         src_dir = ROOT / str(repo["source_dir"])
 
-        print(f"\n--- {full} ({repo['kind']}) ---")
-        run_cmd(["gh", "repo", "create", full, "--public", "--description", desc, "--homepage", hp], execute=execute)
+        exists = repo_exists(full) if execute else False
+        print(f"\n--- {full} ({repo['kind']}, exists={exists}) ---")
+        if not exists:
+            run_cmd(["gh", "repo", "create", full, "--public", "--description", desc, "--homepage", hp], execute=execute)
+        else:
+            print(f"[SKIP] {full} already exists — skipping `gh repo create`.")
         run_cmd(
             [
                 "gh",
@@ -227,12 +240,14 @@ def main() -> int:
                     stage = Path(tmp) / name
                     copy_clean_tree(src_dir, stage)
                     run_cmd(["git", "init", "-b", "main"], cwd=stage, execute=True)
+                    run_cmd(["git", "config", "user.name", "Shaikh Tanzeel Hussain"], cwd=stage, execute=True)
+                    run_cmd(["git", "config", "user.email", "shaikhtanzeel21@gmail.com"], cwd=stage, execute=True)
                     run_cmd(["git", "add", "-A"], cwd=stage, execute=True)
-                    run_cmd(["git", "commit", "-m", f"feat: initial standalone release of {name} v3.0.0"], cwd=stage, execute=True)
+                    run_cmd(["git", "commit", "-m", f"feat: clean standalone release of {name} v3.0.0"], cwd=stage, execute=True)
                     run_cmd(["git", "remote", "add", "origin", f"https://github.com/{full}.git"], cwd=stage, execute=True)
-                    run_cmd(["git", "push", "-u", "origin", "main"], cwd=stage, execute=True)
+                    run_cmd(["git", "push", "--force", "-u", "origin", "main"], cwd=stage, execute=True)
             else:
-                print(f"[DRY-RUN] Stage clean copy of {src_dir.relative_to(ROOT)} (excluding .venv/artifacts/caches) -> git push origin main ({full})")
+                print(f"[DRY-RUN] Stage clean copy of {src_dir.relative_to(ROOT)} (excluding .venv/artifacts/caches) -> git push --force origin main ({full})")
 
         if args.publish_releases and repo["kind"] == "standalone":
             publish_release(owner, repo, args.profile, release_tag, execute)

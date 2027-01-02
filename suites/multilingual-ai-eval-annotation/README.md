@@ -9,7 +9,7 @@ Production RLHF evaluation platform, pure-Python Inter-Annotator Agreement (IAA)
 [![Branch Coverage](https://img.shields.io/badge/Branch_Coverage-93.5%25-067647?style=flat-square)](./tests)
 [![License: MIT](https://img.shields.io/badge/License-MIT-067647?style=flat-square)](./LICENSE)
 [![Scale Dataset v1.0.0](https://img.shields.io/badge/Release-Scale_Dataset_v1.0.0-6e40c9?style=flat-square)](https://github.com/tanzeelsk07/multilingual-ai-eval-annotation/releases/tag/v1.0.0)
-[![Live Workbench](https://img.shields.io/badge/Live_Workbench-Open_App-0f62fe?style=flat-square)](https://tanzeelhussain.dev/workbenches/ai-eval)
+[![Live Workbench](https://img.shields.io/badge/Live_Workbench-Open_App-0f62fe?style=flat-square)](https://tanzeelhussain.vercel.app/workbenches/ai-eval)
 
 ## Capabilities
 

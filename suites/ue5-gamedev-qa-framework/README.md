@@ -9,7 +9,7 @@ Standalone performance telemetry, build-regression CI gating, UEFN 100K island a
 [![Branch Coverage](https://img.shields.io/badge/Branch_Coverage-96.7%25-067647?style=flat-square)](./tests)
 [![License: MIT](https://img.shields.io/badge/License-MIT-067647?style=flat-square)](./LICENSE)
 [![Scale Dataset v1.0.0](https://img.shields.io/badge/Release-Scale_Dataset_v1.0.0-6e40c9?style=flat-square)](https://github.com/tanzeelsk07/ue5-gamedev-qa-framework/releases/tag/v1.0.0)
-[![Live Workbench](https://img.shields.io/badge/Live_Workbench-Open_App-0f62fe?style=flat-square)](https://tanzeelhussain.dev/workbenches/ue5-qa)
+[![Live Workbench](https://img.shields.io/badge/Live_Workbench-Open_App-0f62fe?style=flat-square)](https://tanzeelhussain.vercel.app/workbenches/ue5-qa)
 
 ## Capabilities
 - **Unreal Insights Telemetry Analyzer (`src/ue5_qa/telemetry/analyzer.py`):** Parses CSV/JSON frame traces with header aliasing; computes average FPS, **1% low / 0.1% low FPS**, `p50`/`p95`/`p99` frame times, `GameThread`/`RenderThread`/`RHI`/`GPU`/`Mixed`/`Balanced` bottleneck classification, `16.67 ms` (60 FPS) & `8.33 ms` (120 FPS) budget breaches, and GC / PSO shader-compile / Niagara overdraw hitch spikes.
